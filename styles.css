@@ -298,10 +298,16 @@ html:lang(ja) .story h1{font-size:clamp(1.8rem,3.35vw,2.85rem)}
  .account{gap:7px}
 }
 
-[data-page=about] .reader h1{text-wrap:balance}
-[data-page=about] .prose img{max-height:440px}
-[data-page=about] .prose img[src$="/childhood.jpg"]{aspect-ratio:946/1442}
-[data-page=about] .prose img[src$="/office.jpg"]{aspect-ratio:1080/1441}
-[data-page=about] .prose img[src$="/desktop.jpg"]{aspect-ratio:640/481}
-[data-page=about] .prose hr~p{font-size:.92rem;line-height:1.9;color:var(--muted)}
-@media(max-width:700px){[data-page=about] .prose img{max-height:360px}}
+
+.memoir.reader{width:min(720px,100% - 32px);padding:24px 0 48px;font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
+.memoir.reader h1{font-size:24px;line-height:1.4;margin:16px 0 12px;letter-spacing:normal}
+.memoir .article-meta{font-size:14px;color:var(--dim);margin-bottom:24px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.memoir .article-meta a{color:#576b95}
+[data-theme=dark] .memoir .article-meta a{color:#a6c6ff}
+.memoir .prose{font:inherit}
+html:not([data-theme=dark]) .memoir,html:not([data-theme=dark]) .memoir .prose{color:#222}
+.memoir .prose p{margin:1em 0}
+.memoir .prose img{height:auto;max-width:100%;max-height:none;margin:16px auto;border-radius:0}
+.memoir .prose hr{border-top:1px solid var(--line);margin:.5em auto;transform:scaleY(.5)}
+html:lang(zh) .story h1{font-size:min(3.65vw,48px)}
+@media(max-width:700px){html:lang(zh) .story h1{font-size:min(7.8vw,39px)}}

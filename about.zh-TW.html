@@ -1,60 +1,79 @@
 <!doctype html>
-<html lang="zh-TW" data-page="about"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>寫了 13 年遊戲程式碼，我又當了一回新手 · 程式設計師牛哥</title><meta name="description" content="我是牛哥。小時候週末準點去鄰居家打遊戲，後來我爸把我從網咖撈回來，給我買了臺沒聯網的電腦。如今我自己做遊戲，盼著別人打完一局還想再來。"><link rel="alternate" hreflang="zh-CN" href="about.html"><link rel="alternate" hreflang="zh-TW" href="about.zh-TW.html"><link rel="alternate" hreflang="en" href="about.en.html"><link rel="alternate" hreflang="ja" href="about.ja.html"><link rel="icon" href="assets/ox.svg"><script>try{if(localStorage.getItem('ng-theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script><link rel="stylesheet" href="styles.css?v=7"><script type="application/json" id="strings">{"open":"展開導航","collapse":"收起導航","copied":"已複製，去微信搜尋吧","manual":"請手動複製選中的名稱","empty":"沒有找到相關文章，換個關鍵詞試試。","error":"文章載入失敗，請關閉後重試。","loading":"正在載入文章…","invalid":"請填正數投放額、正整數人數和非負收入。金額最多兩位小數，每項不超過一萬億。","small":"不足 0.01","even":"剛好收回投放費","profit":"扣除投放費後剩餘 ","loss":"距回本還差 ","unit":" 元","cac":"單個玩家成本 ","arpu":"人均淨收入 ","roas":"廣告支出回報率（ROAS）","searchFile":"search.zh-TW.js?v=7"}</script><script defer src="app.js?v=5"></script></head>
+<html lang="zh-TW" data-page="about"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>我小時候靠鄰居家遊戲機續命，長大後靠寫程式碼翻盤：一個網癮少年的自嘲與覺醒 · 程式設計師牛哥</title><meta name="description" content="小時候一到週末就去鄰居家打遊戲。現在自己做《道长不会死》，還給裡頭的橘貓糯米做了個小院。"><link rel="alternate" hreflang="zh-CN" href="about.html"><link rel="alternate" hreflang="zh-TW" href="about.zh-TW.html"><link rel="alternate" hreflang="en" href="about.en.html"><link rel="alternate" hreflang="ja" href="about.ja.html"><link rel="icon" href="assets/ox.svg"><script>try{if(localStorage.getItem('ng-theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script><link rel="stylesheet" href="styles.css?v=8"><script type="application/json" id="strings">{"open":"展開導航","collapse":"收起導航","copied":"已複製，去微信搜尋吧","manual":"請手動複製選中的名稱","empty":"沒有找到相關文章，換個關鍵詞試試。","error":"文章載入失敗，請關閉後重試。","loading":"正在載入文章…","invalid":"請填正數投放額、正整數人數和非負收入。金額最多兩位小數，每項不超過一萬億。","small":"不足 0.01","even":"剛好收回投放費","profit":"扣除投放費後剩餘 ","loss":"距回本還差 ","unit":" 元","cac":"單個玩家成本 ","arpu":"人均淨收入 ","roas":"廣告支出回報率（ROAS）","searchFile":"search.zh-TW.js?v=8"}</script><script defer src="app.js?v=5"></script></head>
 <body><header><div class="wrap bar"><a class="logo" href="index.zh-TW.html"><img src="assets/ox.svg" alt="" width="44" height="44">程式設計師牛哥</a><nav id="nav" aria-label="主導航"><a href="index.zh-TW.html" >首頁</a><a href="archive.zh-TW.html" >文章歸檔</a><a href="tools.zh-TW.html" >工具箱</a><a href="about.zh-TW.html" aria-current="page">關於我</a></nav><div class="actions"><button class="square" id="find" aria-label="搜尋文章" title="搜尋文章 ( / )"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button><details class="language"><summary title="切換語言" aria-label="切換語言 · 繁體中文"><svg aria-hidden="true" class="ico globe" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>繁中</span></summary><div><a lang="zh-CN" hreflang="zh-CN" href="about.html" >简体中文</a><a lang="zh-TW" hreflang="zh-TW" href="about.zh-TW.html" aria-current="true">繁體中文</a><a lang="en" hreflang="en" href="about.en.html" >English</a><a lang="ja" hreflang="ja" href="about.ja.html" >日本語</a></div></details><button class="square" id="theme" aria-label="切換深淺色"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="btn wxBtn" data-wx aria-label="關注公眾號"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>關注公眾號</span></button><button class="square" id="menu" aria-label="展開導航" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="ico menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
-<main><div class="progress"></div><article class="reader"><div class="meta"><span class="tag tag3">獨立開發</span><time>2026-12-27</time><span class="time"><svg aria-hidden="true" class="ico clock" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>6 分鐘閱讀</span></div><h1>寫了 13 年遊戲程式碼，我又當了一回新手</h1><div class="author"><img src="assets/author.jpg" width="36" height="36" alt="">程式設計師牛哥</div><div class="prose"><p>大家好，我是牛哥，寫了 13 年遊戲程式碼。</p>
-<p>小時候，為了打個遊戲，我們幾個還得裝作路過。</p>
-<p>有個小夥伴，爸媽管得特別嚴。那天他把我們幾個叫過去，安排得明明白白。</p>
-<blockquote>
-<p>“你們先出去裝作路過，等我媽走了再進來。”</p>
-</blockquote>
-<p>結果他媽還沒走，我們四個已經坐在屋裡打上了。被抓到那一瞬間，四個人都像在等法院宣判，誰也不敢動。</p>
-<p>我出生在江蘇中部的一座小城。家裡做生意，爸媽忙。隔壁鄰居家有臺遊戲機。每到週末，我就跟上班一樣，準點去人家家裡報到。插上卡，開打，《吞食天地》《三國志》，一玩起來，爸媽沒空陪我這件事也就忘了。遊戲裡，起碼我能當主角。</p>
-<p><img loading="lazy" src="assets/inline/childhood.jpg" alt="小時候的合影，兩個孩子戴著帽子站在樹旁"></p>
-<p>後來換了個小夥伴家玩，他家有個規矩，誰輸了，罰十局二十局不能玩。</p>
-<p>我後來管這叫「童年版的社會信用體系」。</p>
-<h2 id="part-1">我爸把我從網咖撈回來，第二天給我買了臺電腦</h2>
-<p>上了高中，我迷上了《夢幻西遊》。逃課去網咖，半夜等爸媽睡著了再爬起來上線打怪。有一回，我爸媽跑了好幾家網咖，才把我撈出來。</p>
-<p>那次我爸沒打我。第二天，他給我買了臺電腦。</p>
-<p><strong>沒聯網。</strong></p>
-<p>你說我當時要這臺電腦幹嗎？我想玩《夢幻西遊》啊。</p>
-<p><img loading="lazy" src="assets/inline/desktop.jpg" alt="公眾號原文配圖，一臺顯示著藍天草地桌面的老電腦"></p>
-<p>上不了網，我就折騰怎麼裝遊戲。後來連重灌系統、防毒也學會了。有天看見電腦老師桌上有本《電腦愛好者》，我也去買。又發現一本《電腦迷》，這個好，還送光碟，裡面有一堆小遊戲。</p>
-<p>慢慢地，班裡誰的電腦藍色畫面了，系統崩了，都來找我。連 QQ 被盜了也來找我。</p>
-<p>高考我考得一般。畢竟高一高二都在練級，高三才回城補課。倒是選專業沒怎麼糾結，選了計算機相關的專業。</p>
-<p>那時候心裡還憋著一股勁。別人說你打遊戲沒出息，我偏要用這件事證明我有出息。</p>
-<p>到了大學，我還是經常在電腦前坐到凌晨。這回是在 DOS 視窗裡用 C 語言寫些小程式、小遊戲。還啃過一本《計算機圖形學》，看不懂，覺得酷。</p>
-<p>我計算機考試的成績挺好，可後來真正讓我靠寫程式吃上飯的本事，大多是課外自己摸索出來的。那會兒沒有 AI，碰到問題就翻論壇，照著人家說的辦法試。有時一個問題耗上好幾個晚上，眼睛熬得通紅。</p>
-<p><img loading="lazy" src="assets/inline/books.jpeg" alt="牛哥書架上的《演算法導論》《程式設計珠璣》和《程式碼大全》"></p>
-<p><em>這是我書架的一角。</em></p>
-<h2 id="part-2">我可能還是更喜歡玩遊戲</h2>
-<p>畢業找工作，看見遊戲公司招人，我直接就衝了。</p>
-<p>真進去幹了一陣子，我就有點動搖了。我喜歡的可能還是玩遊戲。做遊戲也太累了。</p>
-<p><img loading="lazy" src="assets/inline/office.jpg" alt="在辦公室戴著眼鏡的牛哥"></p>
-<p>那陣子壓力大，我胖得特別快。不過一個個專案做下來，碰見以前沒做過的東西，我也漸漸知道上哪兒查、找誰問，出了岔子怎麼把爛攤子收回來。再加上趕上了手遊爆發的那幾年，收入也慢慢上來了。</p>
-<p>以前有個親戚說我一年掙不到二十萬。後來他就不怎麼評價我了。</p>
-<p>按我上大學那會兒的想法，寫到這兒，應該挺解氣的。</p>
-<p>可這幾年，我一直挺羨慕那些參與過遊戲大作的人。哪怕片尾那長長的一串名單裡，就佔了小小的一行。以後再玩到這兒，能指給人家看，哎，這裡頭有我。</p>
-<p>我做過不少能掙錢的專案。輪到我自己，想挑一款出來，說這是我一直想做的遊戲，我倒要想半天。</p>
-<p>2023 年重讀《DOOM 啟世錄》，我在部落格裡寫過這麼一句話。</p>
-<blockquote>
-<p>我們不是天才，也成不了卡馬克，但是我們最起碼要有自己的作品，自己的一點點小成就，這樣說起來我們也是不枉此生。</p>
-</blockquote>
-<p>隔了幾年再看，還是這點心思。</p>
-<h2 id="part-3">輪到我自己做遊戲了</h2>
-<p>有一天，我開啟自己一款小遊戲的後臺。當天有 36 個玩家，只有 3 個人觸發了廣告。</p>
-<p>剩下那 33 個人呢？</p>
-<p>寫了 13 年遊戲程式碼，我答不上來。</p>
-<p>可能有人還在等載入就關了，有人玩了十幾秒覺得沒意思。也可能人家玩得挺好，就是沒看上我給的那份獎勵。光看這兩個數，連有幾個人進了第一局，我都說不準。</p>
-<p>以前在公司，程式寫好了，有同事接著往下做。現在我得自己去看，玩家到底在哪兒停下來的。最簡單的辦法，找個沒玩過的人，把手機遞過去。難就難在你得坐在旁邊，忍住別說「你點這裡」。</p>
-<p>我現在用 AI 做小遊戲，也在做《道长不会死》。裡頭有隻橘貓叫糯米，我給它做了個小院。小院怎麼做，我會。可人家今天關了遊戲，明天還會不會惦記這隻貓，想回來看看？</p>
-<p>這事兒我還在琢磨。</p>
-<p>有件事我想跟剛入行的朋友說。一個問題查到第三天還沒解決，很容易把「這段程式我還沒弄明白」想成「我是不是不適合幹這個」。</p>
-<p>這兩句話差得挺遠。第一句還能接著往下查。第二句一出來，倒像是要拿這一個問題，給自己往後十幾年下個結論。</p>
-<p>如果你也想做點自己的東西，下了班就剩一兩個小時，今晚可以先做十秒鐘的遊戲。一隻怪撲過來，手指往左一劃，剛好躲過去。明天把手機遞給朋友，看他躲過這一下，會不會自己再來一次。</p>
-<p>小時候去小夥伴家打遊戲，我巴不得他趕緊把手柄遞給我。</p>
-<p>現在我把手機遞給別人，就盼著他打完一局，別急著還我。</p>
+<main><div class="progress"></div><article class="reader memoir"><h1>我小時候靠鄰居家遊戲機續命，長大後靠寫程式碼翻盤：一個網癮少年的自嘲與覺醒</h1>
+       <div class="article-meta">公眾號：程序员牛哥 · 作者：牛哥茶館 · 釋出時間：2025-12-14 07:30:00 +08:00 · <a href="https://mp.weixin.qq.com/s/I8kJNpIUYrHmwQ20t2oDHg" target="_blank" rel="noreferrer">原文連結</a></div>
+       <div class="prose"><p>大家好，我是程序员牛哥。</p>
+<p>我出生在江蘇中部的一座小城。小時候家裡做生意，父母忙到飛起——忙到什麼程度呢？</p>
+<section><img loading="lazy" src="assets/inline/childhood.jpg" width="253" height="386" alt=""></section>
+
+<p><br></p>
+
+<p>我小時候最大的陪伴，不是玩具，不是故事書，是<strong>隔壁鄰居家的遊戲機</strong>。</p>
+<p>每到週末，我像去上班一樣準點報道，開機、插卡、開打：《吞食天地》《三國志》……那時候我第一次意識到一件事：現實裡沒人陪你，但遊戲裡，起碼你能當主角。</p>
+<section><img loading="lazy" src="assets/inline/console.jpg" width="298" height="383" alt=""></section>
+
+<p><br></p>
+
+<p>從那一刻開始，我這輩子大機率就跟“遊戲”綁死了。</p>
 <hr>
-<p><em>小時候的故事，我在 2025 年 12 月寫過一回。<a href="https://mp.weixin.qq.com/s/I8kJNpIUYrHmwQ20t2oDHg">讀公眾號原文《我小時候靠鄰居家遊戲機續命，長大後靠寫程式碼翻盤》</a></em></p>
-<p><a href="doom.zh-TW.html">重讀《DOOM 啟世錄》</a> · <a href="players.zh-TW.html">小遊戲上線了，第一批玩家從哪來？</a> · <a href="independence.zh-TW.html">我為什麼看重獨立解決問題的能力</a></p>
-</div><div class="end"><strong>程式設計師牛哥</strong><button class="btn wxBtn" data-wx aria-label="關注公眾號"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>關注公眾號</span></button></div><a class="after" href="players.zh-TW.html">繼續閱讀<strong>小遊戲上線了，第一批玩家從哪來？</strong></a></article></main><footer><div class="wrap"><a class="logo" href="index.zh-TW.html"><img src="assets/ox.svg" alt="" width="44" height="44">程式設計師牛哥</a><span>© 2026 程式設計師牛哥</span><a href="archive.zh-TW.html">文章歸檔</a><a href="about.zh-TW.html">關於我</a></div></footer><dialog id="wechat"><div class="dialogTop"><h2>關注公眾號</h2><button class="square" data-close aria-label="關閉"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img class="avatar" src="assets/author.jpg" width="75" height="75" alt=""><strong lang="zh-CN">程序员牛哥</strong><p>在微信的「公眾號」裡搜尋「程序员牛哥」。</p><button class="btn orange" id="copy">複製公眾號名稱</button><p aria-live="polite" id="feedback"></p></dialog>
+<p>你要說我痴迷到什麼程度，我得自嘲一下：我們那時候的“社交”，基本就是“誰家大人不在”。</p>
+<p>有個小夥伴成績一般，他爸媽限制得特別嚴。結果他就像地下組織頭目一樣，偷偷把我們叫過去，安排得明明白白：<br/>“你們先出去裝作路過，等我媽走了再進來。”</p>
+<p>最尷尬的是：他媽都還沒走，我們幾個已經坐在屋裡打上了……<br/>被抓到那一瞬間，我們四個人都像在等法院宣判，誰也不敢動。</p>
+<p>後來我們又換據點，去另一個小夥伴家。那家更狠，輸的人要“罰十局二十局不能玩”。<br/>現在想想——<strong>那不是規則，那是童年版的社會信用體系。</strong></p>
+<p>荒唐嗎？荒唐。<br/>但也就是這些荒唐，讓我第一次學會了：<strong>人缺什麼，就會拼命去找什麼。</strong><br/>我缺陪伴，我就去找一個能陪我的世界。</p>
+<section><img loading="lazy" src="assets/inline/school.png" width="504" height="378" alt=""></section>
+
+<p><br></p>
+
+<hr>
+<p>到了高中，我迷上《夢幻西遊》，正式進入“網癮巔峰期”。逃課去網咖、半夜等父母睡著爬起來上線打怪——那時候我對“時間管理”的理解就是：<strong>把白天的課挪到晚上不上。</strong></p>
+<p>有一次更經典：我爸媽幾乎跑遍了好幾個網咖，像尋人啟事一樣把我撈出來。<br/>那次我爸沒打我。第二天，他給我買了一臺電腦。</p>
+<section><img loading="lazy" src="assets/inline/desktop.jpg" width="640" height="481" alt=""></section>
+
+<p><br></p>
+
+<p>但那臺電腦<strong>沒聯網</strong>。<br/>沒聯網你知道意味著什麼嗎？相當於給你買了輛車，但把路給封了。</p>
+<p>不過也就是從那臺“斷網電腦”開始，我被迫走上了另一條路：<br/>我開始研究怎麼裝遊戲、怎麼重灌系統、怎麼防毒——因為那時候的電腦病毒比手遊策劃還猛。</p>
+<p>後來我看到電腦老師桌上有本雜誌叫《電腦愛好者》，我就去買；又發現還有《電腦迷》，還附帶光碟，裡面一堆小遊戲和技巧。<br/>說實話，那是我人生第一次感覺到：<strong>我不是在玩電腦，我是在馴服電腦。</strong></p>
+<p>慢慢地，我成了班裡的“電腦高手”：誰電腦藍色畫面了找我，誰系統崩了找我，誰QQ被盜了也找我——<br/>我那時候的江湖地位，大概相當於“班級IT運維 + 病毒清理工 + 盜號受害者心理諮詢師”。</p>
+<hr>
+<p>所以到了大學，我幾乎沒怎麼糾結，直接選了計算機相關專業。<br/>當然我高考成績一般，畢竟高一高二都在“練級”，高三才開始“回城補課”。</p>
+<section><img loading="lazy" src="assets/inline/college.jpg" width="292" height="390" alt=""></section>
+
+<p>但我心裡有個很幼稚、也很倔的念頭：<br/><strong>別人說你打遊戲沒出息，我偏要用這件事證明我有出息。</strong></p>
+<p>大學裡很多人在玩，我反而開始瘋狂寫程式碼。那種DOS視窗寫C語言，寫一些小程式、小遊戲，寫到凌晨也不覺得累。<br/>我還啃過《計算機圖形學》——看不懂，但覺得酷。<br/>當時我第一次體會到：<strong>喜歡一件事，哪怕看不懂，你也願意坐在那裡死磕。</strong></p>
+<p>後來畢業找工作，我看到遊戲公司招聘，直接就衝了。<br/>進了才發現：做遊戲和玩遊戲是兩種生物。</p>
+<section><img loading="lazy" src="assets/inline/office.jpg" width="331" height="442" alt=""></section>
+
+<p><br></p>
+
+<p>遊戲公司強度大，壓力大，我那時候胖得很快——不是因為吃得多，是因為你每天的情緒都在“高壓鍋”裡煮。<br/>我也終於承認一個真相：<br/><strong>我喜歡的，可能還是玩遊戲；做遊戲真的太累。</strong></p>
+<p>但你說它值不值？值。<br/>我在一個又一個專案裡把自己磨出來了：抗壓、解決問題、快速學習、把爛攤子收回來——這些能力，後來讓我收入慢慢超過了身邊的人。</p>
+<section><img loading="lazy" src="assets/inline/career.jpg" width="409" height="546" alt=""></section>
+
+<p><br></p>
+
+<p>當年有個親戚說我“一年掙不到20萬”。<br/>現在他不怎麼評價我了——不是他變客氣了，是他終於意識到：<br/><strong>別輕易嘲笑一個沉迷的人，他可能只是比你更早找到了自己的路。</strong></p>
+<hr>
+<p>但故事到這兒如果停了，就只是“逆襲爽文”。我不想騙你。</p>
+<p>這幾年我冷靜下來才發現：<br/>我確實趕上了時代紅利，趕上了手遊爆發。<br/>可我也一直有遺憾——我做了很多遊戲專案，但大多是“能賺錢的專案”，不是“能留下些什麼的作品”。</p>
+<p>我一直很羨慕那種能參與大作的人——哪怕只是名單裡一個小小的名字。<br/>那種感覺不是虛榮，是一種<strong>人生被記錄</strong>的渴望。</p>
+<p>前面說做遊戲太累了，這話我到現在也認。可真讓自己挑件喜歡的事幹，我又跑去做遊戲了。</p>
+<p>我現在做的這款獨立遊戲叫《道长不会死》，還在慢慢改。裡頭有隻橘貓叫糯米，我還給它做了個小院。</p>
+<p>有時候我會想，哪天要是有人跑來問我一句，“牛哥，你那個遊戲叫啥來著？我想上去看看糯米。”</p>
+<p>你說，遊戲名沒記住，貓的名字倒記得挺清楚。</p>
+<p>我估計我能樂半天。</p>
+<p>小時候我在遊戲裡當主角；<br/>長大後我在現實裡當程式設計師。<br/>現在我更想做的是：<br/><strong>把“喜歡”從消費，變成創造。</strong><br/>把當年逃課去網咖的那股勁，換成一種更成熟、更持久的堅持。</p>
+<p>因為人到某個階段，會突然明白：<br/>吃飯問題解決了之後，你真正害怕的不是窮，<br/>而是——<strong>你這一生熱愛過的東西，最後只是用來逃避現實，而不是照亮現實。</strong></p>
+<hr>
+<section><img loading="lazy" src="assets/inline/rpg.jpg" width="1080" height="608" alt=""></section>
+
+<p><br></p>
+
+<p>所以我總結我一路走來的經驗，不是“別放棄愛好”這麼雞湯。<br/>我想說的是：</p>
+<p><strong>愛好不是用來爽的，它是你在人生低谷時，仍願意守住的一點火。</strong><br/>你能把它守住，能把它打磨成技能，能把技能變成作品——<br/>你就不是在活著，你是在把自己一點點雕出來。</p>
+<p>好了，今天聊得有點多。<br/>如果你也曾經被說“沉迷”“沒出息”，我想告訴你：<br/>別急著證明自己，先把自己練出來。<br/>有一天，你會用事實讓那些聲音安靜下來。</p>
+<p>我是程序员牛哥，，如果你也有你的故事，關於人生關於理想評論區可以聊聊，謝謝大家</p>
+<p><br></p></div><div class="end"><strong>程式設計師牛哥</strong><button class="btn wxBtn" data-wx aria-label="關注公眾號"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>關注公眾號</span></button></div><a class="after" href="players.zh-TW.html">繼續閱讀<strong>小遊戲上線了，第一批玩家從哪來？</strong></a></article></main><footer><div class="wrap"><a class="logo" href="index.zh-TW.html"><img src="assets/ox.svg" alt="" width="44" height="44">程式設計師牛哥</a><span>© 2026 程式設計師牛哥</span><a href="archive.zh-TW.html">文章歸檔</a><a href="about.zh-TW.html">關於我</a></div></footer><dialog id="wechat"><div class="dialogTop"><h2>關注公眾號</h2><button class="square" data-close aria-label="關閉"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img class="avatar" src="assets/author.jpg" width="75" height="75" alt=""><strong lang="zh-CN">程序员牛哥</strong><p>在微信的「公眾號」裡搜尋「程序员牛哥」。</p><button class="btn orange" id="copy">複製公眾號名稱</button><p aria-live="polite" id="feedback"></p></dialog>
  <dialog id="search"><div class="dialogTop"><h2>搜尋文章</h2><button class="square" data-close aria-label="關閉"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><label class="searchBar"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" placeholder="搜尋標題、分類或正文" aria-label="搜尋標題、分類或正文"></label><div id="hits" aria-live="polite"></div></dialog></body></html>

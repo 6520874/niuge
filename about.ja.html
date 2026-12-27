@@ -1,60 +1,79 @@
 <!doctype html>
-<html lang="ja" data-page="about"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ゲームを作って13年、もう一度初心者になった · 牛哥のブログ</title><meta name="description" content="牛哥です。週末はお隣でゲーム三昧。ネットにつながらないパソコンをいじっていた僕が、ゲーム開発を13年続け、今は自分のゲームを作っています。"><link rel="alternate" hreflang="zh-CN" href="about.html"><link rel="alternate" hreflang="zh-TW" href="about.zh-TW.html"><link rel="alternate" hreflang="en" href="about.en.html"><link rel="alternate" hreflang="ja" href="about.ja.html"><link rel="icon" href="assets/ox.svg"><script>try{if(localStorage.getItem('ng-theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script><link rel="stylesheet" href="styles.css?v=7"><script type="application/json" id="strings">{"open":"メニューを開く","collapse":"メニューを閉じる","copied":"コピーしました。WeChat で検索してください。","manual":"選択された名前をコピーしてください。","empty":"該当する記事がありません。別の言葉をお試しください。","error":"読み込めませんでした。閉じてからお試しください。","loading":"読み込み中…","invalid":"広告費は正の金額、人数は正の整数、収益は0以上で入力してください。金額は小数点以下2桁まで、各項目の上限は1兆です。","small":"0.01未満","even":"広告費をちょうど回収","profit":"広告費を引いた残り ","loss":"回収まであと ","unit":" 元","cac":"1人あたりの獲得費 ","arpu":"1人あたりの純収益 ","roas":"広告費用対効果（ROAS） ","searchFile":"search.ja.js?v=7"}</script><script defer src="app.js?v=5"></script></head>
+<html lang="ja" data-page="about"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>子どもの頃は隣の家のゲーム機に救われ、大人になってプログラミングで人生が変わった話 · 牛哥のブログ</title><meta name="description" content="子どもの頃は毎週末、お隣でゲーム。今は自分でゲームを作って、茶トラの糯米に庭まで作りました。"><link rel="alternate" hreflang="zh-CN" href="about.html"><link rel="alternate" hreflang="zh-TW" href="about.zh-TW.html"><link rel="alternate" hreflang="en" href="about.en.html"><link rel="alternate" hreflang="ja" href="about.ja.html"><link rel="icon" href="assets/ox.svg"><script>try{if(localStorage.getItem('ng-theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script><link rel="stylesheet" href="styles.css?v=8"><script type="application/json" id="strings">{"open":"メニューを開く","collapse":"メニューを閉じる","copied":"コピーしました。WeChat で検索してください。","manual":"選択された名前をコピーしてください。","empty":"該当する記事がありません。別の言葉をお試しください。","error":"読み込めませんでした。閉じてからお試しください。","loading":"読み込み中…","invalid":"広告費は正の金額、人数は正の整数、収益は0以上で入力してください。金額は小数点以下2桁まで、各項目の上限は1兆です。","small":"0.01未満","even":"広告費をちょうど回収","profit":"広告費を引いた残り ","loss":"回収まであと ","unit":" 元","cac":"1人あたりの獲得費 ","arpu":"1人あたりの純収益 ","roas":"広告費用対効果（ROAS） ","searchFile":"search.ja.js?v=8"}</script><script defer src="app.js?v=5"></script></head>
 <body><header><div class="wrap bar"><a class="logo" href="index.ja.html"><img src="assets/ox.svg" alt="" width="44" height="44">牛哥のブログ</a><nav id="nav" aria-label="メインナビゲーション"><a href="index.ja.html" >ホーム</a><a href="archive.ja.html" >記事一覧</a><a href="tools.ja.html" >ツール</a><a href="about.ja.html" aria-current="page">自己紹介</a></nav><div class="actions"><button class="square" id="find" aria-label="記事を検索" title="記事を検索 ( / )"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button><details class="language"><summary title="言語を切り替え" aria-label="言語を切り替え · 日本語"><svg aria-hidden="true" class="ico globe" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>日本語</span></summary><div><a lang="zh-CN" hreflang="zh-CN" href="about.html" >简体中文</a><a lang="zh-TW" hreflang="zh-TW" href="about.zh-TW.html" >繁體中文</a><a lang="en" hreflang="en" href="about.en.html" >English</a><a lang="ja" hreflang="ja" href="about.ja.html" aria-current="true">日本語</a></div></details><button class="square" id="theme" aria-label="テーマを変更"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="btn wxBtn" data-wx aria-label="WeChat"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>WeChat</span></button><button class="square" id="menu" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="ico menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
-<main><div class="progress"></div><article class="reader"><div class="meta"><span class="tag tag3">個人開発</span><time>2026-12-27</time><span class="time"><svg aria-hidden="true" class="ico clock" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>9 分で読めます</span></div><h1>ゲームを作って13年、もう一度初心者になった</h1><div class="author"><img src="assets/author.jpg" width="36" height="36" alt="">牛哥</div><div class="prose"><p>こんにちは、牛哥です。ゲームのコードを書いて13年になります。</p>
-<p>子どもの頃は、ゲームをするにも、たまたま通りかかったふりをしなきゃいけないことがありました。</p>
-<p>親がすごく厳しい友達がいて、ある日、僕らを家に呼んでこう指示したんです。</p>
-<blockquote>
-<p>「いったん外に出て、通りすがりのふりしといて。うちの母ちゃんが出かけたら入ってきて」</p>
-</blockquote>
-<p>ところが、お母さんがまだ出かけてもいないのに、僕ら4人はもう部屋でゲームを始めていた。見つかった瞬間、全員が判決を待つ被告人みたいに固まりました。</p>
-<p>僕は江蘇省の真ん中あたりにある小さな町で生まれました。両親は商売で忙しくて、お隣にはゲーム機がありました。週末になると僕は出勤するみたいに決まった時間にお隣の家へ。カセットを挿して『天地を喰らう』や『三國志』を始めると、親にかまってもらえない寂しさも忘れました。ゲームの中なら、僕だって主人公になれますからね。</p>
-<p><img loading="lazy" src="assets/inline/childhood.jpg" alt="帽子をかぶった子ども二人が木のそばに立つ、子どもの頃の写真"></p>
-<p>そのうち、別の友達の家でも遊ぶようになりました。そこの決まりがまたすごい。負けたら10回、20回と順番を飛ばされるんです。</p>
-<p>今思えば、あれは子ども版の「社会信用システム」でしたね。</p>
-<h2 id="part-1">ネットカフェから連れ戻された翌日、父がパソコンを買ってくれた</h2>
-<p>高校では『夢幻西遊』に夢中になりました。授業をサボってネットカフェへ行ったり、夜中に両親が寝静まるのを待って起き出し、オンラインでモンスターを狩ったり。あるときは両親がネットカフェを何軒も回って、ようやく僕を見つけました。</p>
-<p>そのとき父は僕を叩きませんでした。翌日、パソコンを一台買ってくれたんです。</p>
-<p><strong>ネットにはつながってませんでした。</strong></p>
-<p>僕がなんのためにパソコンが欲しかったと思います？ 『夢幻西遊』がやりたかったんですよ。</p>
-<p><img loading="lazy" src="assets/inline/desktop.jpg" alt="WeChat の元記事に載せた、青空と緑の丘の壁紙が映るデスクトップパソコン"></p>
-<p>ネットが使えないので、ゲームのインストール方法をあれこれ調べました。そのうち、OS の再インストールやウイルスの駆除もできるようになりました。学校の先生の机で『电脑爱好者』という雑誌を見かけて、自分でも買いに行った。さらに『电脑迷』も発見。こっちは付録の CD にミニゲームがいっぱい入っているんです。</p>
-<p>いつの間にか、画面が真っ青になった、パソコンが起動しない、とクラスメートが僕のところに来るようになりました。QQ のアカウントを乗っ取られたやつまで来ました。</p>
-<p>大学入試の成績はまあまあ。高1、高2はレベル上げに忙しくて、高3でようやく町に戻って補習を受けたようなもんです。専攻は迷わずコンピューター関係に決めました。</p>
-<p>ゲームばかりしてたら、ろくな大人になれないって？ だったらゲームで一人前になってみせる。そんな意地もありました。</p>
-<p>大学でも夜中までパソコンの前に座ってました。今度は DOS の画面で C 言語を使って、小さなプログラムやゲームを書くためです。コンピューターグラフィックスの本にも挑戦しました。さっぱりわからなかったけど、かっこよかった。</p>
-<p>大学のコンピューター関係の試験は得意でした。でも、のちにプログラミングで食べていくための力は、ほとんど授業の外で身につけました。当時は AI もなく、困ったら掲示板を探して、人の書いた方法を試す。一つの問題に何晩もかかって、目が真っ赤になることもありました。</p>
-<p><img loading="lazy" src="assets/inline/books.jpeg" alt="本棚に並ぶアルゴリズムやプログラミングの本"></p>
-<p><em>僕の本棚の一角です。</em></p>
-<h2 id="part-2">やっぱり遊ぶほうが好きかもしれない</h2>
-<p>卒業前の就職活動でゲーム会社の求人を見つけ、すぐに飛びつきました。</p>
-<p>ところが、しばらく働いたら気持ちが揺らいできた。僕が好きなのは、やっぱりゲームで遊ぶほうかもしれない。作るのって、こんなにしんどいのか。</p>
-<p><img loading="lazy" src="assets/inline/office.jpg" alt="職場で眼鏡をかけている頃の僕"></p>
-<p>プレッシャーがきつくて、あの頃はあっという間に太りました。それでもプロジェクトを重ねるうち、初めてのことでも何を調べて誰に聞けばいいか、トラブルをどう収めるかが少しずつわかってきました。スマホゲームが急成長する時期に居合わせたのも幸運でした。収入も徐々に増えました。</p>
-<p>昔、親戚の一人に「お前じゃ年に20万元も稼げない」と言われました。最近はあまり僕のことをあれこれ言わなくなりましたね。</p>
-<p>大学時代の僕なら、ここで話が終わればさぞ気分がよかったでしょう。</p>
-<p>でもここ数年、ずっと羨ましいのは、大作ゲームの開発に参加した人たちです。長いエンドロールに小さく一行だけでもいい。何年かしてまた遊んだときに、画面を指さして「ほら、ここに僕の名前があるよ」って言えるんですから。</p>
-<p>利益の出るゲームにはいくつも携わりました。じゃあ、その中から「これが僕のずっと作りたかったゲームだ」と言える一本を選んでくれと言われると、かなり考え込んでしまいます。</p>
-<p>2023年に『Masters of Doom』を読み返したとき、ブログにこう書きました。</p>
-<blockquote>
-<p>僕らは天才じゃないし、カーマックにもなれない。けれど、せめて自分の作品を一つ、小さくても自分でやり遂げたことを残したい。そうすれば、生きてきた甲斐があったと言える。</p>
-</blockquote>
-<p>数年たった今も、気持ちは同じです。</p>
-<h2 id="part-3">いよいよ自分でゲームを作る番</h2>
-<p>ある日、自分で作ったミニゲームの管理画面を開きました。その日のプレイヤーは36人。広告が表示される操作をした人は3人だけでした。</p>
-<p>あとの33人はどうしたんだろう？</p>
-<p>ゲームのコードを13年も書いてきたのに、答えられませんでした。</p>
-<p>読み込み中に閉じた人も、十数秒で飽きた人もいたかもしれません。楽しく遊んだけれど、僕が用意した報酬が欲しくなかっただけかもしれない。この二つの数字だけでは、何人が最初のプレイにたどり着いたかさえわかりません。</p>
-<p>会社では、コードを書き終えたら続きを引き受けてくれる同僚がいました。今はどこでプレイヤーの手が止まるのか、自分で確かめます。一番簡単なのは、初めての人にスマホを渡すこと。難しいのは、隣に座って「ここを押して」と言いたいのを我慢することです。</p>
-<p>今は AI を使ってミニゲームを作っています。開発中の『道长不会死』には糯米という茶トラの猫がいて、小さな庭を作ってやりました。庭の作り方はわかる。でも今日ゲームを閉じた人が、明日あの猫をふと思い出して、様子を見に戻ってきてくれるだろうか。</p>
-<p>そこは今も考えています。</p>
-<p>これから始める人に一つ伝えたいことがあります。3日たっても問題が解けないと、「このコードがまだわからない」が、いつの間にか「僕には向いていないのかな」に変わります。</p>
-<p>最初の言葉なら、続きを調べられる。次の言葉だと、たった一つの問題でこれから十数年の自分に判決を下すようなものです。</p>
-<p>自分でも何か作りたいけれど、仕事のあとに使えるのは1、2時間。そんな人は、今夜まず10秒間だけ遊べるゲームを作ってみてください。敵が一体飛びかかってきて、指を左に滑らせるとぎりぎりで避けられる。明日、友達にスマホを渡して、一度避けたあと、自分からもう一回やるか見てみてください。</p>
-<p>子どもの頃、友達の家でゲームをしているときは、早くコントローラーを僕に渡してくれないかなと思ってました。</p>
-<p>今は人にスマホを渡して、一回遊んだだけですぐに返さないでくれよ、と思ってます。</p>
+<main><div class="progress"></div><article class="reader memoir"><h1>子どもの頃は隣の家のゲーム機に救われ、大人になってプログラミングで人生が変わった話</h1>
+       <div class="article-meta">WeChat · 程序员牛哥 · 牛哥茶馆 · 2025年12月14日 · <a href="https://mp.weixin.qq.com/s/I8kJNpIUYrHmwQ20t2oDHg" target="_blank" rel="noreferrer">元記事</a></div>
+       <div class="prose"><p>こんにちは、プログラマーの牛哥です。</p>
+<p>僕は江蘇省の真ん中あたりにある小さな町で生まれました。子どもの頃、両親は商売で大忙し。どれくらい忙しかったかというと。</p>
+<section><img loading="lazy" src="assets/inline/childhood.jpg" width="253" height="386" alt=""></section>
+
+<p><br></p>
+
+<p>子どもの僕に一番長く付き合ってくれたのは、おもちゃや絵本を差し置いて、<strong>お隣の家のゲーム機</strong>でした。</p>
+<p>週末になると、出勤するみたいに決まった時間にお隣へ。電源を入れて、カセットを挿して、『天地を喰らう』や『三國志』を始める。現実では誰も相手をしてくれなくても、ゲームの中なら僕だって主人公になれる。初めてそう思いました。</p>
+<section><img loading="lazy" src="assets/inline/console.jpg" width="298" height="383" alt=""></section>
+
+<p><br></p>
+
+<p>あのときから、僕はもう一生ゲームと縁が切れなくなったんでしょうね。</p>
 <hr>
-<p><em>子どもの頃の話は2025年12月にも書きました。<a href="https://mp.weixin.qq.com/s/I8kJNpIUYrHmwQ20t2oDHg">WeChat の元記事を読む（中国語）</a></em></p>
-<p><a href="doom.ja.html">『Masters of Doom』を読み返して</a> · <a href="players.ja.html">最初のプレイヤーの探し方</a> · <a href="independence.ja.html">自力で問題を解く力</a></p>
-</div><div class="end"><strong>牛哥のブログ</strong><button class="btn wxBtn" data-wx aria-label="WeChat"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>WeChat</span></button></div><a class="after" href="players.ja.html">次に読む<strong>ゲームを公開した。最初のプレイヤーはどこから来る？</strong></a></article></main><footer><div class="wrap"><a class="logo" href="index.ja.html"><img src="assets/ox.svg" alt="" width="44" height="44">牛哥のブログ</a><span>© 2026 牛哥のブログ</span><a href="archive.ja.html">記事一覧</a><a href="about.ja.html">自己紹介</a></div></footer><dialog id="wechat"><div class="dialogTop"><h2>WeChat</h2><button class="square" data-close aria-label="閉じる"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img class="avatar" src="assets/author.jpg" width="75" height="75" alt=""><strong lang="zh-CN">程序员牛哥</strong><p>WeChat の公式アカウントで「程序员牛哥」を検索してください。</p><button class="btn orange" id="copy">アカウント名をコピー</button><p aria-live="polite" id="feedback"></p></dialog>
+<p>どれだけ夢中だったか、ちょっと笑ってやってください。当時の僕らの付き合いは、ほぼ「今日は誰んちの親が留守？」で決まってました。</p>
+<p>成績がいまひとつで、親がものすごく厳しい友達がいました。そいつが地下組織のボスよろしく、こっそり僕らを集めて段取りを決めるんです。<br>「いったん外に出て、通りすがりのふりしといて。うちの母ちゃんが出かけたら入ってきて」</p>
+<p>ところが、お母さんがまだ出かけてもいないのに、僕らはもう部屋でゲームを始めていた……。<br>見つかった瞬間、4人とも判決を待つ被告人みたいに固まりました。</p>
+<p>そのうち、別の友達の家に拠点を移しました。そこの決まりがまたすごい。負けたら10回、20回と順番を飛ばされるんです。<br>今思えば、<strong>あれは子ども版の社会信用システムでした。</strong></p>
+<p>むちゃくちゃでしょう？ 本当にそうです。<br>でも、あの頃初めて、<strong>自分に足りないものほど必死で探しにいくんだな</strong>と知りました。<br>僕は寂しかったから、相手をしてくれる世界を探しに行ったんです。</p>
+<section><img loading="lazy" src="assets/inline/school.png" width="504" height="378" alt=""></section>
+
+<p><br></p>
+
+<hr>
+<p>高校では『夢幻西遊』にハマって、ネット漬けの生活もいよいよ全盛期。授業をサボってネットカフェへ行ったり、夜中に両親が寝静まるのを待って起き出し、オンラインでモンスターを狩ったり。当時の僕の時間管理術は、<strong>昼間の授業を夜に回して、夜も出ないこと。</strong></p>
+<p>一度なんて、両親がネットカフェを何軒も回って、ようやく僕を見つけて連れ帰ったことがありました。<br>そのとき父は僕を叩きませんでした。翌日、パソコンを一台買ってくれたんです。</p>
+<section><img loading="lazy" src="assets/inline/desktop.jpg" width="640" height="481" alt=""></section>
+
+<p><br></p>
+
+<p>ただ、そのパソコン、<strong>ネットにつながってませんでした。</strong><br>どういうことかわかります？ 車を買ってもらったら、道路が封鎖されてたようなもんです。</p>
+<p>ところが、そのネットのないパソコンのおかげで、僕は半ば強制的に別の道へ進むことになりました。<br>ゲームのインストール方法や OS の入れ直し、ウイルスの駆除を調べ始めました。あの頃のウイルスは、今のスマホゲームのプランナーより手ごわかったですからね。</p>
+<p>ある日、パソコンの先生の机で『电脑爱好者』という雑誌を見かけて、自分でも買いに行きました。さらに『电脑迷』も発見。付録の CD にはミニゲームや便利な小技がいっぱい入っていました。<br>あのとき初めて、<strong>自分がパソコンを手なずけてる</strong>って気がしたんです。</p>
+<p>いつの間にかクラスの「パソコン名人」になりました。画面が真っ青になった、システムが落ちた、しまいには QQ のアカウントを乗っ取られたやつまで僕のところに来ました。<br>当時の僕の肩書きは、クラスの IT 担当兼ウイルス駆除係兼アカウント乗っ取り被害者の相談員、ってところでしょうか。</p>
+<hr>
+<p>そんなわけで、大学の専攻はほぼ迷わずコンピューター関係に決めました。<br>大学入試の成績はまあまあ。高1、高2はレベル上げに忙しくて、高3でようやく町に戻って補習を受けたようなもんです。</p>
+<section><img loading="lazy" src="assets/inline/college.jpg" width="292" height="390" alt=""></section>
+
+<p>胸の内には、子どもっぽい意地もありました。<br><strong>ゲームばかりしてたら、ろくな大人になれないって？ だったらゲームで一人前になってみせる。</strong></p>
+<p>大学で周りが遊んでいる頃、僕はコードを書くのに夢中になりました。DOS の画面で C 言語を使って、ちょっとしたプログラムやゲームを書く。夜中になっても疲れませんでした。<br>コンピューターグラフィックスの本にも挑戦しました。さっぱりわからなかったけど、かっこよかった。<br><strong>好きなことなら、わからなくても座り込んでいくらでも粘れる。</strong>そう実感したのは初めてでした。</p>
+<p>卒業前の就職活動でゲーム会社の求人を見つけ、すぐに飛びつきました。<br>入ってみてようやくわかりました。ゲームを作るのと遊ぶのは、まるで別の生き物なんです。</p>
+<section><img loading="lazy" src="assets/inline/office.jpg" width="331" height="442" alt=""></section>
+
+<p><br></p>
+
+<p>ゲーム会社の仕事はハードで、プレッシャーもきつい。毎日気持ちが圧力鍋で煮込まれているようで、食べる量はそう変わらないのに、あっという間に太りました。<br>ようやく認めました。<br><strong>僕が好きなのは、やっぱりゲームで遊ぶほうかもしれない。作るのって本当にしんどい。</strong></p>
+<p>その苦労に見合うものはあったかって？ ありました。<br>プロジェクトを重ねるうち、プレッシャーに耐え、問題を解き、素早く学び、こじれた状況をなんとか収める力がつきました。おかげで収入も少しずつ周りの人を上回るようになりました。</p>
+<section><img loading="lazy" src="assets/inline/career.jpg" width="409" height="546" alt=""></section>
+
+<p><br></p>
+
+<p>昔、親戚の一人に「お前じゃ年に20万元も稼げない」と言われました。<br>最近はあまり僕のことをあれこれ言わなくなりました。急に行儀がよくなったというより、ようやく気づいてくれたんだと思います。<br><strong>何かに夢中になってる人を簡単に笑っちゃいけない。自分より少し早く道を見つけただけかもしれないんだから。</strong></p>
+<hr>
+<p>ここで終われば、気持ちのいい逆転劇です。でも、それだけだと嘘になります。</p>
+<p>ここ数年、落ち着いて振り返ってみました。<br>僕がスマホゲームの急成長という時代の波にうまく乗れたのは確かです。<br>ただ、ずっと心残りもあります。たくさんのゲームを作ってきましたが、利益を出せる企画が大半で、あとに何かを残せる作品がどれほどあっただろうか、と。</p>
+<p>大作ゲームの開発に参加した人たちが、ずっと羨ましかった。エンドロールの片隅に名前が小さく載るだけでもいいんです。<br>僕もどこかに<strong>自分が生きてきた記録を残したい</strong>。そんな気持ちです。</p>
+<p>ゲームを作るのはしんどいとさっき書きました。今もそう思ってます。でもいざ好きなことを一つ選んでやろうとなると、僕はまたゲームを作ってるんですよね。</p>
+<p>今、個人で作っているのは『道长不会死』というゲームです。少しずつ手を入れているところです。糯米（ヌオミー）という茶トラの猫がいて、専用の小さな庭も作ってやりました。</p>
+<p>時々、いつか誰かがこんなことを聞きに来たらどうかな、と思います。「牛哥、あのゲーム、なんて名前だっけ？ ちょっと糯米の様子を見に行きたいんだけど」</p>
+<p>ゲームの名前は忘れたのに、猫の名前はちゃんと覚えてる。</p>
+<p>たぶん僕、半日くらいにやにやしてると思います。</p>
+<p>子どもの頃はゲームの中で主人公になって、<br>大人になって現実の世界でプログラマーになりました。<br>今、僕がやりたいのは、<br><strong>好きなゲームを楽しむ側から、自分で生み出す側へと踏み出すこと。</strong><br>学校をサボってネットカフェへ通ったあの勢いを、もう少し大人らしく、長く続けられる形に変えていきたい。</p>
+<p>ある歳になると、ふと気づきます。<br>食べる心配がなくなると、貧しさより怖いことがある。<br><strong>一生好きだったものが、現実から逃げるためだけのもので終わってしまうこと。自分の現実を照らしてくれたかもしれないのに。</strong></p>
+<hr>
+<section><img loading="lazy" src="assets/inline/rpg.jpg" width="1080" height="608" alt=""></section>
+
+<p><br></p>
+
+<p>ここまでの話を「趣味は諦めるな」のひと言で済ませるのも、ちょっと違う気がします。<br>僕が言いたいのは、こんなことです。</p>
+<p><strong>好きなことは、どん底にいるときにも消したくないと思える小さな火です。</strong><br>その火を守って、腕を磨いて、作品を作る。その間に、自分自身も少しずつ形になっていくんだと思います。</p>
+<p>今日はずいぶん話し込んじゃいました。<br>「ハマりすぎだ」「お前はものにならない」と言われたことがある人へ。<br>自分を証明するのはあとでいい。まずは自分の腕を磨いてみてください。<br>いつか、あなたのやってきたことが、そういう声を静かにしてくれるはずです。</p>
+<p>プログラマーの牛哥でした。皆さんの人生や夢の話も、よかったら WeChat のコメント欄で聞かせてください。読んでくださってありがとうございます。</p>
+<p><br></p></div><div class="end"><strong>牛哥のブログ</strong><button class="btn wxBtn" data-wx aria-label="WeChat"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>WeChat</span></button></div><a class="after" href="players.ja.html">次に読む<strong>ゲームを公開した。最初のプレイヤーはどこから来る？</strong></a></article></main><footer><div class="wrap"><a class="logo" href="index.ja.html"><img src="assets/ox.svg" alt="" width="44" height="44">牛哥のブログ</a><span>© 2026 牛哥のブログ</span><a href="archive.ja.html">記事一覧</a><a href="about.ja.html">自己紹介</a></div></footer><dialog id="wechat"><div class="dialogTop"><h2>WeChat</h2><button class="square" data-close aria-label="閉じる"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img class="avatar" src="assets/author.jpg" width="75" height="75" alt=""><strong lang="zh-CN">程序员牛哥</strong><p>WeChat の公式アカウントで「程序员牛哥」を検索してください。</p><button class="btn orange" id="copy">アカウント名をコピー</button><p aria-live="polite" id="feedback"></p></dialog>
  <dialog id="search"><div class="dialogTop"><h2>記事を検索</h2><button class="square" data-close aria-label="閉じる"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><label class="searchBar"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" placeholder="タイトル、分類、本文で検索" aria-label="タイトル、分類、本文で検索"></label><div id="hits" aria-live="polite"></div></dialog></body></html>
