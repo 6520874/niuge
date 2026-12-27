@@ -151,3 +151,90 @@ output b{display:block;font-size:1.45rem;color:var(--accent-text)}
 .actions .wxBtn span{display:none}
 }
 @media(max-width:355px){.actions .wxBtn{display:none}}
+
+.language{position:relative;font-size:.89rem;font-weight:600}
+.language summary{list-style:none;display:flex;align-items:center;gap:6px;cursor:pointer;padding:8px 5px;white-space:nowrap}
+.language summary::-webkit-details-marker{display:none}
+.language summary::after{content:"";border-right:1.6px solid;border-bottom:1.6px solid;transform:rotate(45deg);width:6px;height:6px;margin:-4px 3px 0 2px}
+.language[open] summary,.language summary:hover,.language [aria-current]{color:var(--accent-text)}
+.language>div{position:absolute;min-width:155px;top:calc(100% + 9px);right:0;background:var(--back);padding:6px;border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 35px #221b141c}
+.language a{display:block;line-height:1.6;padding:9px 13px;border-radius:8px;font-weight:500}
+.language a:hover{background:var(--soft)}
+.language [aria-current]{background:var(--tint)}
+.language [aria-current]::after{content:'✓';float:right;font-weight:bold}
+header .bar{gap:15px}
+nav{gap:clamp(20px,2.35vw,36px)}
+.actions{gap:8px}
+.bio{max-width:51%}
+html[lang=en] body{font-family:Arial,var(--sans)}
+html[lang=en] .bio h1{letter-spacing:-.05em}
+html[lang=en] .bio p{max-width:490px;line-height:1.65}
+html[lang=ja] .bio h1{font-size:clamp(2rem,3.65vw,3.25rem)}
+html[lang=ja] .bio p{max-width:490px}
+html[lang=ja] .bio p br{display:none}
+html[lang=ja] body{font-family:"Hiragino Kaku Gothic ProN","Yu Gothic UI","Meiryo",var(--sans)}
+html[lang=zh-TW] body{font-family:"PingFang TC","Microsoft JhengHei",var(--sans)}
+.collection{margin-top:45px}
+.collection h3{font-size:1.35rem;margin-bottom:16px}
+.preview,.series{font-size:.9rem;line-height:1.5;color:var(--accent-text);font-weight:650}
+.preview{display:inline-block;border-radius:6px;padding:3px 8px;background:var(--tint);margin-right:10px}
+.pay,.source{margin:40px 0 22px;padding:23px 26px;border:1px solid var(--line);background:var(--paper);border-radius:16px;line-height:1.85}
+.pay h2{font-size:1.3rem;margin-bottom:8px}
+.pay p,.source{color:var(--muted)}
+.source a{color:var(--accent-text);text-decoration:underline;text-underline-offset:4px}
+.pay a{margin-top:18px;white-space:normal;height:auto;min-height:48px;line-height:1.5;text-align:center;padding:12px 18px}
+.meta,.filters{flex-wrap:wrap}
+.reader h1,.rows strong,.card h3{overflow-wrap:anywhere}
+.reader .meta{gap:10px}
+.rows strong{min-width:0}
+.card p{line-height:1.65}
+@media(max-width:1130px){
+ .actions{gap:3px}
+ .actions .wxBtn{margin-left:3px}
+ nav{gap:18px}
+ .filters button{padding-inline:10px}
+}
+@media(min-width:901px) and (max-width:1020px){
+ header .actions .wxBtn span{display:none}
+ header .actions .wxBtn{padding:0 10px}
+}
+@media(max-width:900px){
+ nav.open{gap:4vw}
+ .bio{max-width:55%}
+ html[lang=ja] .bio h1{font-size:4.1vw}
+ .bio p br{display:none}
+ .filters{justify-content:flex-start}
+}
+@media(max-width:700px){
+ .actions{gap:0}
+ header .bar{gap:5px}
+ .language summary{padding:9px 6px}
+ .language summary span,.language summary::after{display:none}
+ .language>div{right:-40px}
+ .bio{max-width:100%}
+ html[lang=ja] .bio h1{font-size:8vw}
+ html[lang=en] .bio p,html[lang=ja] .bio p{max-width:385px;text-wrap:balance}
+ .filters{justify-content:space-between;gap:3px}
+ .filters button{padding:7px 1.4vw}
+ html[lang=en] .filters{justify-content:flex-start}
+ html[lang=en] .filters button{font-size:.89rem;padding:7px 10px}
+ footer .wrap{flex-wrap:wrap}
+ .pay,.source{padding:16px}
+ .prose table{font-size:.88em}
+ .reader .meta{gap:8px}
+ .reader time,.reader .time,.reader .preview{font-size:.8rem}
+}
+@media(min-width:365px) and (max-width:700px){html:lang(zh) .bio p br{display:initial}}
+@media(max-width:430px){.actions .wxBtn{display:none}}
+@media(max-width:365px){.bar .logo{font-size:1rem}.bar .logo img{width:29px}.actions .square{width:32px}.bar .logo{gap:4px}.filters{justify-content:flex-start}}
+
+@media(max-width:700px){
+ html[lang=en] .filters{justify-content:space-between}
+ html[lang=en] .filters button{padding:7px 1.3vw}
+ html[lang=en] .bio h1{-webkit-text-stroke:0}
+}
+@media(max-width:365px){
+ html[lang=en] .cta{gap:8px}
+ html[lang=en] .cta .btn{padding:0 12px}
+ html[lang=en] .filters button{font-size:.82rem}
+}

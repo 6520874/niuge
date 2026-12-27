@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-TW" data-page="fps"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>電腦上很流暢，一到手機上就卡？ · 程式設計師牛哥</title><meta name="description" content="一百隻怪、一串傷害數字和一次沒躲過去的大招。跟著這一幀，查查手機到底卡在哪兒。"><link rel="alternate" hreflang="zh-CN" href="fps.html"><link rel="alternate" hreflang="zh-TW" href="fps.zh-TW.html"><link rel="alternate" hreflang="en" href="fps.en.html"><link rel="alternate" hreflang="ja" href="fps.ja.html"><link rel="icon" href="assets/ox.svg"><script>try{if(localStorage.getItem('ng-theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script><link rel="stylesheet" href="styles.css?v=4"><script type="application/json" id="strings">{"open":"展開導航","collapse":"收起導航","copied":"已複製，去微信搜尋吧","manual":"請手動複製選中的名稱","empty":"沒有找到相關文章，換個關鍵詞試試。","error":"文章載入失敗，請關閉後重試。","loading":"正在載入文章…","invalid":"請填正數投放額、正整數人數和非負收入。金額最多兩位小數，每項不超過一萬億。","small":"不足 0.01","even":"剛好收回投放費","profit":"扣除投放費後剩餘 ","loss":"距回本還差 ","unit":" 元","cac":"單個玩家成本 ","arpu":"人均淨收入 ","roas":"廣告支出回報率（ROAS）","searchFile":"search.zh-TW.js"}</script><script defer src="app.js?v=4"></script></head>
+<body><header><div class="wrap bar"><a class="logo" href="index.zh-TW.html"><img src="assets/ox.svg" alt="" width="44" height="44">程式設計師牛哥</a><nav id="nav" aria-label="主導航"><a href="index.zh-TW.html" >首頁</a><a href="archive.zh-TW.html" aria-current="page">文章歸檔</a><a href="tools.zh-TW.html" >工具箱</a><a href="about.zh-TW.html" >關於我</a></nav><div class="actions"><button class="square" id="find" aria-label="搜尋文章" title="搜尋文章 ( / )"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button><details class="language"><summary title="切換語言" aria-label="切換語言 · 繁體中文"><svg aria-hidden="true" class="ico globe" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>繁中</span></summary><div><a lang="zh-CN" hreflang="zh-CN" href="fps.html" >简体中文</a><a lang="zh-TW" hreflang="zh-TW" href="fps.zh-TW.html" aria-current="true">繁體中文</a><a lang="en" hreflang="en" href="fps.en.html" >English</a><a lang="ja" hreflang="ja" href="fps.ja.html" >日本語</a></div></details><button class="square" id="theme" aria-label="切換深淺色"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="btn wxBtn" data-wx aria-label="關注公眾號"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>關注公眾號</span></button><button class="square" id="menu" aria-label="展開導航" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="ico menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main><div class="progress"></div><article class="reader"><div class="meta"><span class="tag tag2">遊戲技術</span><time>2026-12-13</time><span class="time"><svg aria-hidden="true" class="ico clock" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>17 分鐘閱讀</span></div><h1>電腦上很流暢，一到手機上就卡？</h1><a href="about.zh-TW.html" class="author"><img src="assets/ox.svg" width="34" alt="">程式設計師牛哥</a><details class="toc"><summary>文章目錄</summary><a href="#part-1">01 幀率和幀耗時，平均 59.5 幀怎麼還會卡？</a><a href="#part-2">02 啟動速度，玩家點了三下“開始遊戲”</a><a href="#part-3">03 CPU，一百隻怪每秒要挑幾次對手？</a><a href="#part-4">04 Draw Call，一百個數字能不能一起畫？</a><a href="#part-5">05 GPU，眼前明明只有一片光，手機到底畫了幾遍？</a><a href="#part-6">06 記憶體，幾百 KB 的圖片，怎麼一用就佔了十幾兆？</a><a href="#part-7">07 GC，數字已經消失了，手機怎麼還在忙？</a><a href="#part-8">真要動手，我會先請 AI 幫我留住第三波</a><a href="#part-9">微信小遊戲後臺，哪幾張圖值得看？</a><a href="#part-10">那一百隻怪，我捨不得刪</a></details><div class="prose"><p>假設你用 AI 做了一款割草遊戲。就是那種滿屏都是怪，一招下去能清掉一大片的遊戲。</p>
+<p>電腦上玩得挺痛快。拿手機掃個碼，前兩波怪也沒什麼問題。到了第三波，一百隻怪圍上來，你往左一躲，順手放了個大招。畫面突然停了一下。等它動起來，血條已經掉了一半。</p>
+<p>怪太多了？</p>
+<p>我做了 13 年遊戲開發，碰到這種情況，我想先試試把怪物頭頂飄出來的傷害數字關掉。</p>
+<p>怪還是那一百隻，該扣多少血照扣。假如這回順了，你想想，剛才要是直接讓 AI 把怪砍掉一半，割草遊戲最好玩的地方，是不是也讓你給最佳化掉了？</p>
+<p>我也不敢說就是數字惹的禍。讓我在意的是，<strong>一百隻怪圍上來的時候，遊戲還跑得動。偏偏一出手，就卡了。</strong> 那我就想看看，出手的這一瞬間，手機突然多做了哪些事。</p>
+<p>你跟 AI 說一句“打中以後，怪物頭頂跳一個數字，暴擊的字放大一點，發個光，再慢慢飄走”，這個功能很快就能做出來。可一招打中一百隻怪，手機得趕在下一幅畫面出來之前，算好這一百筆傷害，還得把數字畫到各自的位置上。</p>
+<p><strong>AI 降低了遊戲開發的門檻，但沒有降低遊戲執行時的硬體成本。</strong></p>
+<p>電腦上跑得順，可能是這點活兒，電腦來得及幹完。換到手機上，處理器、散熱條件都變了，遊戲還要在微信裡執行。哪怕同一部手機，剛拿起來玩，跟機身已經發燙時玩，表現也可能差一截。溫度高了，手機為了控制發熱，會給處理器降速。</p>
+<p>那手機到底有多趕？</p>
+<h2 id="part-1">01 幀率和幀耗時，平均 59.5 幀怎麼還會卡？</h2>
+<p>小時候在課本的頁尾畫小人，每一頁讓他的腿往前邁一點，拿拇指一翻，小人就跑起來了。遊戲裡，每一幅畫面叫一幀。一秒鐘能顯示多少幀，就是幀率，常寫成 FPS。單獨看某一幀花了多久，就是幀耗時。</p>
+<p>假如你翻到中間，手指停了一下，小人就會頓一下。哪怕後面翻得再快，剛才那一下你還是看得見。</p>
+<table>
+<thead>
+<tr>
+<th>想讓畫面多流暢</th>
+<th align="right">留給每一幀的時間</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每秒 30 幀</td>
+<td align="right">約 33.3 毫秒</td>
+</tr>
+<tr>
+<td>每秒 60 幀</td>
+<td align="right">約 16.7 毫秒</td>
+</tr>
+<tr>
+<td>每秒 120 幀</td>
+<td align="right">約 8.3 毫秒</td>
+</tr>
+</tbody></table>
+<p>一秒有 1,000 毫秒。按每秒 60 幀算，一幅畫面要是在螢幕上停了 100 毫秒，也就是十分之一秒，平時這點時間都夠放六幅畫面了。</p>
+<p><img loading="lazy" src="assets/inline/frames.png" alt="在相同的 100 毫秒內，穩定時能顯示六幅畫面，卡住時只顯示了一幅"></p>
+<p><em>計算示例。假設 10 秒裡有 594 幀各用 1/60 秒，另有一幀用了 100 毫秒。總共 595 幀，平均每秒 59.5 幀。</em></p>
+<p>同樣是等十分之一秒，在大廳裡開寶箱，我多半注意不到。可要是剛好趕上我往左躲，手指已經劃出去了，螢幕上的人還站在原地，這一下就很要命。</p>
+<p>所以玩家說卡，我最想聽到的補充是，“第三波怪圍上來，第一次放大招的時候卡，第二次放就好了。”有了這句話，我會先去查第一次放技能時，遊戲臨時準備了什麼。</p>
+<h2 id="part-2">02 啟動速度，玩家點了三下“開始遊戲”</h2>
+<p>還有一種卡，第一隻怪都沒見著就發生了。</p>
+<p>點開小遊戲，很快出來一張漂亮的封面。進度條走完，“開始遊戲”也出現了。你連點三下，沒反應。</p>
+<p>這時候，做遊戲的人和玩遊戲的人，手裡像是各拿了一塊秒錶。一個看到畫面就按了停，另一個還在等按鈕有反應。</p>
+<p>我會從點開小遊戲那一刻開始，記下兩個時間。第一幅畫面什麼時候出來？最早什麼時候點一下，遊戲真能響應？如果進了大廳還要再等一陣子才能走動，進戰鬥這段也單獨記下來。</p>
+<p><img loading="lazy" src="assets/inline/startup-distribution.png" alt="微信小遊戲資料助手中的啟動耗時趨勢和耗時分佈"></p>
+<p><em>微信開放文件<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start.html">《啟動時序與關鍵指標》</a>中的歷史示例。這裡統計到首屏顯示，後面按鈕還要等多久，得另外測。</em></p>
+<p>看右圖最後那根小柱子，標著「10+s」。這組樣本里，有 5.2% 的啟動耗時落在十秒以上這一欄。換算一下，大約每二十次就有一次。</p>
+<p>留意圖裡還有個選項叫「是否下載程式碼包」。程式碼包裡裝著執行遊戲需要的程式等檔案。你在同一臺手機上測了一下午，好多東西已經存下來了。新玩家第一次進來，還得現下。</p>
+<p>要縮短這段等待，我會翻一遍啟動時下載的東西。第一關就得聽第九十九關的背景音樂嗎？後面的關卡可以分開打包。比如玩家快打完第一關時，遊戲就可以在後臺下載第二關的內容。</p>
+<p>有一樣東西我倒願意早點準備。假如一進戰鬥就得顯示傷害數字，等玩家頭一回出手才去載入字型，剛才省下來的時間，很可能又讓他在第一招裡等回去了。</p>
+<h2 id="part-3">03 CPU，一百隻怪每秒要挑幾次對手？</h2>
+<p>回到第三波。場上有你，還有你召喚出來幫忙的小夥伴。一隻怪往前走，追誰、怎麼繞過障礙物、剛才那一下有沒有打中，這些事都得算。手機裡負責處理這些遊戲邏輯的，主要是中央處理器，也就是 CPU。</p>
+<p>假設每隻怪每一幀都重新挑一次離自己最近的對手。100 只怪，每秒 60 幀，一秒就要挑 6,000 次。</p>
+<p>6,000 次聽著挺嚇人。可要是每次只比較兩個距離，這點計算量對手機來說可能很輕鬆。如果每次都得把幾十個目標挨個看一遍，挑完還要重新找路，那花的時間就不一樣了。</p>
+<p>得先量一量。假如時間真花在反覆挑對手上，我會先拿遠處的怪試試。讓它們繼續朝原來的目標走，每隔 0.2 秒再看一眼，有沒有誰離得更近。</p>
+<p>按同樣的 100 只怪算，每隻一秒挑 5 次，加起來就是 500 次。<strong>怪照樣每幀往前走，只是少改了幾次主意。</strong></p>
+<p>這兒還有個小坑。要是它們同時看錶，每隔 0.2 秒，還是一百隻怪一起忙。我會讓它們分幾撥，錯開來算。把可以晚一點做的工作分散到幾幀裡，開發裡叫分幀處理。</p>
+<p>至於撲到跟前那一下有沒有打中，我可不敢讓它也等 0.2 秒。玩家明明躲開了還掉血，換我玩，我也覺得冤。</p>
+<h2 id="part-4">04 Draw Call，一百個數字能不能一起畫？</h2>
+<p>怪捱了打，頭頂要冒出一排數字。這裡還有一份容易漏算的工作。</p>
+<p>手機裡有個擅長畫圖的處理器，叫圖形處理器，簡稱 GPU。簡單理解，CPU 先把哪些東西要畫、用什麼畫法安排好，再把繪製任務交給 GPU。提交一次這樣的繪製任務，叫一次 Draw Call。</p>
+<p>你開家餐廳，一百盤菜，服務員一趟端一盤，得跑一百趟。拿個托盤，能一起送的捎上，來回跑的次數就少了。遊戲裡把能一起畫的東西湊成一批，叫合批。</p>
+<p>比如螢幕上跳出來的“128”和“256”，都用到了數字 2。把 0 到 9 的字形排在同一張大圖上，需要哪個就取哪一塊，這張大圖叫圖集。如果這些數字還共用同一套繪製設定，開發裡叫共用材質，那遊戲引擎就更有機會把它們一起畫。</p>
+<p>到底能合成幾批，還得看實際的繪製順序。比如兩個數字中間夾了一層必須先畫的特效，順序不能換，這一批就可能拆開。所以看見螢幕上有一百個數字，我也說不出到底用了多少次 Draw Call。</p>
+<p>就算服務員一趟全端來了，後廚該做的菜還得做。</p>
+<h2 id="part-5">05 GPU，眼前明明只有一片光，手機到底畫了幾遍？</h2>
+<p>給每個數字墊一團半透明的光，單獨看挺漂亮。怪物擠在一起，一百團光疊在螢幕中間，最後你只看見白花花的一片。</p>
+<p>把這片光放大，看螢幕上的一個小點。這個小點叫畫素。</p>
+<p><img loading="lazy" src="assets/inline/overdraw.png" alt="三片半透明圓形相疊，三個紅點分別被覆蓋一次、兩次和三次"></p>
+<p><em>示意圖。只算這三層半透明的光，左邊的紅點被蓋了一次，正中間的紅點被蓋了三次。</em></p>
+<p>光是半透明的，底下的顏色還得透出來一點。畫第二層時，GPU 要把新顏色跟原來的顏色混在一起。第三層蓋上來，再混一次。同一個位置反覆畫，叫過度繪製，英文是 Overdraw。</p>
+<p>現在就能分清兩件事了。哪怕 CPU 一次就把三團光都交代完了，GPU 還是可能在中間那個點上畫三遍。</p>
+<p>我會把剛才關掉的數字重新開啟，這次<strong>只關數字背後的光</strong>。如果畫面明顯順了，就試著把光縮小一圈，或者只給暴擊留著。</p>
+<p>這就能斷定 GPU 忙不過來了嗎？還差一步。關掉光暈，CPU 也可能少安排了幾次繪製任務。要分清是哪邊省下了時間，還得分別看兩邊的耗時。</p>
+<h2 id="part-6">06 記憶體，幾百 KB 的圖片，怎麼一用就佔了十幾兆？</h2>
+<p>假如你讓 AI 畫了一張光暈圖，中間一團亮，四周大部分是透明的。存成 PNG 檔案，只有幾百 KB。</p>
+<p>檔案小，下載起來是挺快。遊戲要拿它畫圖的時候，手機還得留出一塊地方，方便隨時查到圖上每個點的顏色和透明度。這就用到了執行記憶體。</p>
+<p>拿一張方格紙來說。你跟我說一句“所有格子都是白的”，我就知道整張紙什麼樣了。可我要給每一格都記一個顏色，有多少格，就得留多少個位置。</p>
+<p>假設這張圖橫豎各有 2,048 個畫素。用一種常見的未壓縮格式 RGBA32 來存，每個點的紅、綠、藍和透明度各佔 1 位元組，加起來 4 位元組。就算這個點完全透明，也得給它留位置。</p>
+<table>
+<thead>
+<tr>
+<th>圖片尺寸</th>
+<th align="right">只算一份未壓縮影象</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2048 × 2048</td>
+<td align="right">16 MiB</td>
+</tr>
+<tr>
+<td>1024 × 1024</td>
+<td align="right">4 MiB</td>
+</tr>
+<tr>
+<td>512 × 512</td>
+<td align="right">1 MiB</td>
+</tr>
+</tbody></table>
+<p><em>第一行的演算法是 2,048 × 2,048 × 4 位元組，等於 16 MiB。1 MiB 是 1,048,576 位元組。實際佔用還跟手機使用的壓縮格式、有沒有保留額外副本等有關。</em></p>
+<p>如果這團光在手機上就指甲蓋那麼大，我會把 512 的版本放回遊戲裡，拿手機看一眼。要是看不出區別，按表裡這個演算法，光這一張就能省下 15 MiB。</p>
+<p>前面那一百團光怎麼算？要是它們共用同一份圖片，就不用把這 16 MiB 乘上一百。<strong>同一張圖，記憶體裡可以只放一份，螢幕上卻能畫一百遍。</strong></p>
+<p>所以，想少佔記憶體，可以試著把原圖做小。想讓螢幕中間少畫幾遍，就得看看有多少團光疊在一起。即使把原圖縮小到 512，只要它在螢幕上還鋪得那麼大，重疊的地方就沒少。</p>
+<h2 id="part-7">07 GC，數字已經消失了，手機怎麼還在忙？</h2>
+<p>一個傷害數字在螢幕上待半秒就飄走了。為了讓它動起來，程式得記著它顯示多少、飄到哪兒了、還剩多久消失。</p>
+<p>如果每次都新建一份這樣的記錄，用完就丟，很快就會攢下一批程式已經用不著的資料。在很多遊戲的執行環境裡，有一套機制會把這部分記憶體收回來，留給以後用。程式設計師管它叫垃圾回收，簡稱 GC。</p>
+<p>回收也要花時間。假如遊戲隔幾秒頓一下，我會把卡住的時刻和回收記錄擺在一起看。也許那會兒壓根沒發生回收，倒是遊戲每隔幾秒就在自動存檔。光憑“隔一會兒卡一下”，很容易猜錯。</p>
+<p>如果查下來，反覆建立傷害數字確實帶來了負擔，可以像餐廳用桌號牌那樣。客人走了，把牌子收回來，下一桌接著用。遊戲裡也是，數字飄完先收起來，下次換掉數值，重置位置、顏色和動畫，再拿出來。這叫物件池。</p>
+<p>那乾脆提前備一萬個，行不行？</p>
+<p>這一萬個閒著也佔記憶體。我會看看平常同一時刻有多少個數字留在螢幕上，再決定常備多少，最多留多少。多佔一點記憶體，換來下次少花點準備時間，叫<strong>空間換時間</strong>。反過來，偶爾才用一次、算起來又很快的資料，用完就不留了，下次花點時間重算，叫<strong>時間換空間</strong>。</p>
+<h2 id="part-8">真要動手，我會先請 AI 幫我留住第三波</h2>
+<p>如果你沒寫過程式碼，照樣能做這次排查。先讓 AI 幫你做一個能反覆回到第三波的測試入口。省得改一次，就要從第一關重新打起。</p>
+<blockquote>
+<p>請給測試版加一個“重玩第三波”的按鈕，固定怪物的數量、位置和角色的技能。再加兩個能單獨控制的開關，一個管傷害數字，一個管數字背後的光暈。關掉數字時，跳過數字和光暈的建立、更新和繪製。無論開關怎麼切，傷害照算，怪物照常死亡。請記錄放技能前後各兩秒，每一幀花了多長時間，標出最慢的那一幀。保留原來的玩法和畫質，方便我隨時切回去對照。</p>
+</blockquote>
+<p>用同一部手機，儘量讓每輪開始時的機身溫度差不多。每種情況多試幾次。頭一次放技能和後面幾次分開記，免得把第一次載入的時間也算到特效頭上。</p>
+<table>
+<thead>
+<tr>
+<th>怎麼試</th>
+<th>接下來怎麼看</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>數字和光暈都開著</td>
+<td>先確認能重複遇到那一下卡頓，記下最慢一幀用了多久。</td>
+</tr>
+<tr>
+<td>數字連同光暈一起關掉</td>
+<td>如果幾乎沒變化，先把數字放回去，查同一刻發生的傷害計算、怪物退場等工作。</td>
+</tr>
+<tr>
+<td>數字開啟，只關光暈</td>
+<td>如果上輪變順了，這輪也順，優先查光暈。如果這輪又卡了，接著查數字的建立和動畫。</td>
+</tr>
+</tbody></table>
+<p>最後我會關掉測試工具，按玩家平常的玩法，從第一關一路打到第三波。手機玩熱了，再試一次。這回能不能順順當當地躲過那一下，這時候心裡才有數。</p>
+<h2 id="part-9">微信小遊戲後臺，哪幾張圖值得看？</h2>
+<p>下面四張截圖都出自微信開放文件。介面會隨版本變化，數字僅供示例，前面講的第三波戰鬥是個假設。</p>
+<h3>遊戲還沒上線，先在自己的手機上看</h3>
+<p>用安卓手機開啟小遊戲開發版或體驗版，點右上角的「…」，在除錯選項裡找效能監控面板。普通玩家開啟的正式版裡一般看不到這個入口。</p>
+<p><img loading="lazy" src="assets/inline/android-panel.png" alt="安卓微信小遊戲真機效能面板，顯示開始介面當時的幀率"></p>
+<p><em>圖源為微信開放文件<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">《真機效能監控工具》</a>。</em></p>
+<p>右邊寫著 60 FPS。再看看畫面下方，遊戲還沒開始呢。開著面板打到第三波，看怪物圍上來之前和放大招之後，幀率有沒有明顯變化。特別短的一次停頓，面板上的數字可能來不及反映，要回頭查逐幀記錄。</p>
+<h3>已經上線，看看哪些手機上的玩家更吃力</h3>
+<p><img loading="lazy" src="assets/inline/performance-report.png" alt="微信小遊戲效能報告，可切換平臺和機型檔位"></p>
+<p><em>圖源為微信開放文件<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-audit/perf-system-overview.html">《大盤效能監控》</a>。</em></p>
+<p>先看選中了誰。這張圖選的是 iOS、高檔機，正在看啟動效能。要查安卓低端機打起來卡，就切到「執行效能」，再選 Android 和對應的機型檔位。別拿自己手裡那部新手機替所有玩家下結論。</p>
+<p>這張表最後一行「遊戲可互動耗時」是個橫槓。它表示這裡沒顯示數值，不能讀成零秒。想記錄玩家最早能操作的時間，可以讓負責接入的開發者參考<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start-reportScene.html">啟動場景上報</a>，用 <code>wx.reportScene</code> 上報場景 7。</p>
+<h3>想知道哪一場戰鬥卡，先讓遊戲把場次記下來</h3>
+<p>在微信公眾平臺開啟「統計 → 基礎資料 → 遊戲日誌分析 → 遊戲執行時效能」。</p>
+<p><img loading="lazy" src="assets/inline/runtime-fps.png" alt="微信小遊戲執行時效能分析，右側按小時展示平均幀率"></p>
+<p><em>圖源為微信開放文件<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-runtime-reportPerformanceScene.html">《小遊戲執行效能場景上報》</a>。</em></p>
+<p>右圖選的是「每小時」和「Fps均值」。它能幫你發現哪個時段表現有變化。要是想把大廳和第三波戰鬥分開比較，還得事先在後臺登記場景，讓遊戲進入對應場景時做個標記。開發者可以按上面的官方文件接入 <code>wx.getScenePerformanceManager</code>。要查放大招的那十分之一秒，還是得看手機上錄下的那幾幀。</p>
+<h3>要查 CPU 的時間花在哪兒，看看這兩列</h3>
+<p><img loading="lazy" src="assets/inline/cpu-profile.png" alt="開發者工具裡的 CPU 耗時明細，列出 Self Time 和 Total Time"></p>
+<p><em>圖源為微信開放文件<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">《真機效能監控工具》</a>。這是 JavaScript 程式碼的分析示例。用 Unity 開發的朋友可以用 Unity Profiler 查遊戲邏輯，用 Frame Debugger 看繪製任務分成了幾批。</em></p>
+<p>這張圖看著有點勸退。先看左邊兩列就夠了。假設“挑對手”總共花了 5 毫秒，其中呼叫了“找路線”這一步，花了 4 毫秒。那“挑對手”這一行，連幫忙的時間一起算，Total Time 是 5 毫秒。只算自己乾的活兒，Self Time 是 1 毫秒。</p>
+<p>那 4 毫秒已經算在 5 毫秒裡面了。你要是把兩行加起來，算成 9 毫秒，就冤枉它了。</p>
+<h2 id="part-10">那一百隻怪，我捨不得刪</h2>
+<p>還有個辦法，甚至用不著改多少程式。同一只怪一瞬間捱了十下，傷害照算十次，頭頂只跳一個合計數，行不行？</p>
+<p>得看你這遊戲好玩在哪兒。要是玩家辛辛苦苦把攻速升滿，就盼著看那一串數字往外蹦，你給他合成一個，手機倒是輕鬆了，他可能覺得這幾級白升了。</p>
+<p>換我來做，我會先試試讓盯著打的那隻怪照樣跳十下，遠處的小怪再合併顯示。然後找個喜歡這類遊戲的朋友玩兩局，先不告訴他我改了什麼，聽聽他怎麼說。</p>
+<p>割草遊戲好玩的地方，就是剛才還被一百隻怪圍得水洩不通，一招下去，眼前空了。</p>
+<p>要是最後只需要把那一百團疊在一起、誰也看不清的光暈收一收，那一百隻怪，我一隻都捨不得刪。</p>
+<p>我最想看到的，是那位朋友打到第三波，手指往左一劃，剛好從怪群裡鑽了出來。他眼睛還盯著螢幕，拿胳膊碰了碰我，說：“哎，看見沒？我剛才那一下躲得漂亮吧？”我大概也會跟著樂。那一下，確實是他躲得漂亮。咱們花了那麼多工夫去摳那幾毫秒，就是為了讓遊戲跟得上他的手，別耽誤了他。</p>
+</div><div class="end"><strong>程式設計師牛哥</strong><button class="btn wxBtn" data-wx aria-label="關注公眾號"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>關注公眾號</span></button></div><a class="after" href="cost.zh-TW.html">繼續閱讀<strong>花 100 塊錢買來 200 個玩家，虧了嗎？</strong></a></article></main><footer><div class="wrap"><a class="logo" href="index.zh-TW.html"><img src="assets/ox.svg" alt="" width="44" height="44">程式設計師牛哥</a><span>© 2026 程式設計師牛哥</span><a href="archive.zh-TW.html">文章歸檔</a><a href="about.zh-TW.html">關於我</a></div></footer><dialog id="wechat"><div class="dialogTop"><h2>關注公眾號</h2><button class="square" data-close aria-label="關閉"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img class="avatar" src="assets/ox.svg" alt=""><strong lang="zh-CN">程序员牛哥</strong><p>開啟微信，搜尋「程序员牛哥」，在公眾號裡找到我。</p><button class="btn orange" id="copy">複製公眾號名稱</button><p aria-live="polite" id="feedback"></p></dialog>
+ <dialog id="search"><div class="dialogTop"><h2>搜尋文章</h2><button class="square" data-close aria-label="關閉"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><label class="searchBar"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" placeholder="搜尋標題、分類或正文" aria-label="搜尋標題、分類或正文"></label><div id="hits" aria-live="polite"></div></dialog></body></html>

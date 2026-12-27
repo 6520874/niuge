@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-TW" data-page="players"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小遊戲上線了，第一批玩家從哪來？ · 程式設計師牛哥</title><meta name="description" content="程式碼寫完了，美術也做好了。明天遊戲正式上線，你打算去哪裡找第一批願意點開它的人？"><link rel="alternate" hreflang="zh-CN" href="players.html"><link rel="alternate" hreflang="zh-TW" href="players.zh-TW.html"><link rel="alternate" hreflang="en" href="players.en.html"><link rel="alternate" hreflang="ja" href="players.ja.html"><link rel="icon" href="assets/ox.svg"><script>try{if(localStorage.getItem('ng-theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script><link rel="stylesheet" href="styles.css?v=4"><script type="application/json" id="strings">{"open":"展開導航","collapse":"收起導航","copied":"已複製，去微信搜尋吧","manual":"請手動複製選中的名稱","empty":"沒有找到相關文章，換個關鍵詞試試。","error":"文章載入失敗，請關閉後重試。","loading":"正在載入文章…","invalid":"請填正數投放額、正整數人數和非負收入。金額最多兩位小數，每項不超過一萬億。","small":"不足 0.01","even":"剛好收回投放費","profit":"扣除投放費後剩餘 ","loss":"距回本還差 ","unit":" 元","cac":"單個玩家成本 ","arpu":"人均淨收入 ","roas":"廣告支出回報率（ROAS）","searchFile":"search.zh-TW.js"}</script><script defer src="app.js?v=4"></script></head>
+<body><header><div class="wrap bar"><a class="logo" href="index.zh-TW.html"><img src="assets/ox.svg" alt="" width="44" height="44">程式設計師牛哥</a><nav id="nav" aria-label="主導航"><a href="index.zh-TW.html" >首頁</a><a href="archive.zh-TW.html" aria-current="page">文章歸檔</a><a href="tools.zh-TW.html" >工具箱</a><a href="about.zh-TW.html" >關於我</a></nav><div class="actions"><button class="square" id="find" aria-label="搜尋文章" title="搜尋文章 ( / )"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button><details class="language"><summary title="切換語言" aria-label="切換語言 · 繁體中文"><svg aria-hidden="true" class="ico globe" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>繁中</span></summary><div><a lang="zh-CN" hreflang="zh-CN" href="players.html" >简体中文</a><a lang="zh-TW" hreflang="zh-TW" href="players.zh-TW.html" aria-current="true">繁體中文</a><a lang="en" hreflang="en" href="players.en.html" >English</a><a lang="ja" hreflang="ja" href="players.ja.html" >日本語</a></div></details><button class="square" id="theme" aria-label="切換深淺色"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="btn wxBtn" data-wx aria-label="關注公眾號"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>關注公眾號</span></button><button class="square" id="menu" aria-label="展開導航" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="ico menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main><div class="progress"></div><article class="reader"><div class="meta"><span class="tag tag0">成長行銷</span><time>2026-12-26</time><span class="time"><svg aria-hidden="true" class="ico clock" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>5 分鐘閱讀</span></div><h1>小遊戲上線了，第一批玩家從哪來？</h1><a href="about.zh-TW.html" class="author"><img src="assets/ox.svg" width="34" alt="">程式設計師牛哥</a><details class="toc"><summary>文章目錄</summary><a href="#part-1">一、你的遊戲上線了，別人為什麼要知道？</a><a href="#part-2">二、為什麼有些遊戲明明有流量，最後還是賺不到錢？</a><a href="#part-3">三、為什麼我不建議新手急著花錢買量？</a><a href="#part-4">四、普通人到底應該從哪裡開始？</a></details><div class="prose"><p><img loading="lazy" src="assets/inline/01-phone.jpg" alt="使用手機"></p>
+<p>假如今天我免費幫你開發了一款小遊戲。</p>
+<p>程式碼我寫，美術我做，連上線之前的各種技術問題都幫你解決了。</p>
+<p>明天遊戲正式上線。</p>
+<p>請問，你準備去哪裡找到第一批玩家？</p>
+<p>這個問題，估計能把很多準備入行的朋友問住。</p>
+<p>因為很多人潛意識裡覺得，微信有這麼多使用者，我哪怕每天分到幾千個人，靠著他們看看廣告，應該也能賺點錢吧？</p>
+<p>說實話，我特別能理解這種想法。</p>
+<p>剛開始獨立做小遊戲的時候，我也對流量抱有過不少幻想。</p>
+<p>後來真正下場做了，才發現擁有一家店鋪和擁有一門生意，中間還隔著一件非常重要的事情。</p>
+<p>顧客從哪裡來？</p>
+<h2 id="part-1">一、你的遊戲上線了，別人為什麼要知道？</h2>
+<p>假如你在一個偏僻的小區裡面開了一家飯店。</p>
+<p>廚師是你從五星級酒店請來的，裝修花了幾十萬，食材用的也是最好的。</p>
+<p>但飯店門口連塊招牌都沒有，你也從來沒有向任何人宣傳過。</p>
+<p>每天坐在店裡等著顧客自己找上門。</p>
+<p><img loading="lazy" src="assets/inline/02-restaurant.jpg" alt="街邊餐館"></p>
+<p>一個星期之後，你得出了一個結論，現在餐飲行業太捲了，普通人根本沒機會。</p>
+<p>聽起來是不是挺搞笑的？</p>
+<p>但我可以告訴你，很多獨立開發者正在做著一模一樣的事情。</p>
+<p>花了大量時間研究遊戲怎麼開發，卻很少認真研究玩家究竟透過什麼渠道發現自己的遊戲。</p>
+<p>小遊戲的名字、圖示、宣傳影片、搜尋關鍵詞、好友分享、平臺推薦，這些東西都可能影響你獲取使用者的能力。</p>
+<p>甚至同一款遊戲，換一個名字、換一張宣傳圖，都值得重新測試一下使用者的反應。</p>
+<h2 id="part-2">二、為什麼有些遊戲明明有流量，最後還是賺不到錢？</h2>
+<p>我給大家舉一個我自己的真例項子。</p>
+<p>有一天，我看了一下自己一款小遊戲的後臺，當天有36個玩家，只有3個人觸發了廣告。</p>
+<p>這個時候，如果我只想著怎麼把36個玩家變成3600個玩家，會發生什麼？</p>
+<p>我可能花了更多的錢，卻依然沒有解決遊戲本身的問題。</p>
+<p>剩下那33個人到底幹什麼去了？</p>
+<p>是遊戲載入太慢，沒等進去就關掉了？</p>
+<p>還是玩了十幾秒鐘，覺得沒什麼意思？</p>
+<p>或者他已經玩到了可以看廣告獲得獎勵的地方，但覺得我給的獎勵根本不值得他花時間？</p>
+<p>當然，36個人的樣本還很小，不能貿然下結論，但這些都是值得繼續驗證的問題。</p>
+<p>我自己做遊戲越久，越覺得研究玩家的行為是一件特別有意思的事情。</p>
+<p>有時候你坐在電腦前改了一晚上程式碼，解決的問題，還不如安安靜靜坐在一個陌生玩家旁邊，看他玩五分鐘遊戲發現的問題多。</p>
+<h2 id="part-3">三、為什麼我不建議新手急著花錢買量？</h2>
+<p>很多朋友覺得，遊戲沒人玩，那我花錢打廣告不就行了嗎？</p>
+<p>當然可以。</p>
+<p>但你得先算清楚一筆賬。</p>
+<p>假如你花100塊錢買來了200個玩家，平均獲取一個玩家需要5毛錢。</p>
+<p>而這些玩家從第一次進入遊戲，到最後徹底不再開啟遊戲，平均只能給你貢獻3毛錢的廣告收入。</p>
+<p>那你每多買一個玩家，就多虧2毛錢。</p>
+<p><img loading="lazy" src="assets/inline/03-cost.png" alt="假設買量成本五毛，廣告收入三毛"></p>
+<p>這個時候，千萬別覺得自己只要加大投入，就一定能夠把規模做起來。</p>
+<p>有些生意，規模越大，虧得越快。</p>
+<p>這也是為什麼我一直建議新手朋友，前期先關注玩家留存、遊戲時長、關卡流失和廣告表現，再去考慮怎麼擴大流量。</p>
+<h2 id="part-4">四、普通人到底應該從哪裡開始？</h2>
+<p>如果你現在正準備利用AI開發自己的第一款小遊戲，我建議你在動手之前，先認真思考幾個問題。</p>
+<ul>
+<li>我的遊戲準備給什麼樣的人玩？</li>
+<li>這些人平時在哪裡出現？</li>
+<li>他們為什麼願意點進我的遊戲？</li>
+<li>玩完第一局之後，為什麼還願意回來？</li>
+<li>他們在什麼情況下願意主動觀看廣告？</li>
+</ul>
+<p>這些問題不需要你懂任何一行程式碼，但可能直接影響你未來能不能賺到錢。</p>
+<p><strong>AI讓普通人第一次有機會用很低的成本開一家屬於自己的店，但它並不會順便幫你把顧客也請進來。</strong></p>
+<hr>
+<p><em>攝影來自 Unsplash 的 <a href="https://unsplash.com/photos/pNRLVLA1gNU">CJ Dayrit</a> 和 <a href="https://unsplash.com/photos/wjt5wUNhQgE">Grigorii Shcheglov</a>。買量算例為 AI 示意圖。</em></p>
+<p><a href="tools.zh-TW.html">用買量計算器算算自己的成本</a></p>
+</div><div class="end"><strong>程式設計師牛哥</strong><button class="btn wxBtn" data-wx aria-label="關注公眾號"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>關注公眾號</span></button></div><a class="after" href="retention.zh-TW.html">繼續閱讀<strong>用 AI 做小遊戲第 18 篇：微信小遊戲怎麼做次留</strong></a></article></main><footer><div class="wrap"><a class="logo" href="index.zh-TW.html"><img src="assets/ox.svg" alt="" width="44" height="44">程式設計師牛哥</a><span>© 2026 程式設計師牛哥</span><a href="archive.zh-TW.html">文章歸檔</a><a href="about.zh-TW.html">關於我</a></div></footer><dialog id="wechat"><div class="dialogTop"><h2>關注公眾號</h2><button class="square" data-close aria-label="關閉"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img class="avatar" src="assets/ox.svg" alt=""><strong lang="zh-CN">程序员牛哥</strong><p>開啟微信，搜尋「程序员牛哥」，在公眾號裡找到我。</p><button class="btn orange" id="copy">複製公眾號名稱</button><p aria-live="polite" id="feedback"></p></dialog>
+ <dialog id="search"><div class="dialogTop"><h2>搜尋文章</h2><button class="square" data-close aria-label="關閉"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><label class="searchBar"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" placeholder="搜尋標題、分類或正文" aria-label="搜尋標題、分類或正文"></label><div id="hits" aria-live="polite"></div></dialog></body></html>

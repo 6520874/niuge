@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ja" data-page="fps"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PC では快適なのに、スマホでカクつくのはなぜ？ · 牛哥のブログ</title><meta name="description" content="100体の敵、飛び交うダメージ表示、間に合わなかった回避。あの1フレームで何が起きたのか。"><link rel="alternate" hreflang="zh-CN" href="fps.html"><link rel="alternate" hreflang="zh-TW" href="fps.zh-TW.html"><link rel="alternate" hreflang="en" href="fps.en.html"><link rel="alternate" hreflang="ja" href="fps.ja.html"><link rel="icon" href="assets/ox.svg"><script>try{if(localStorage.getItem('ng-theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script><link rel="stylesheet" href="styles.css?v=4"><script type="application/json" id="strings">{"open":"メニューを開く","collapse":"メニューを閉じる","copied":"コピーしました。WeChat で検索してください。","manual":"選択された名前をコピーしてください。","empty":"該当する記事がありません。別の言葉をお試しください。","error":"読み込めませんでした。閉じてからお試しください。","loading":"読み込み中…","invalid":"広告費は正の金額、人数は正の整数、収益は0以上で入力してください。金額は小数点以下2桁まで、各項目の上限は1兆です。","small":"0.01未満","even":"広告費をちょうど回収","profit":"広告費を引いた残り ","loss":"回収まであと ","unit":" 元","cac":"1人あたりの獲得費 ","arpu":"1人あたりの純収益 ","roas":"広告費用対効果（ROAS） ","searchFile":"search.ja.js"}</script><script defer src="app.js?v=4"></script></head>
+<body><header><div class="wrap bar"><a class="logo" href="index.ja.html"><img src="assets/ox.svg" alt="" width="44" height="44">牛哥のブログ</a><nav id="nav" aria-label="メインナビゲーション"><a href="index.ja.html" >ホーム</a><a href="archive.ja.html" aria-current="page">記事一覧</a><a href="tools.ja.html" >ツール</a><a href="about.ja.html" >自己紹介</a></nav><div class="actions"><button class="square" id="find" aria-label="記事を検索" title="記事を検索 ( / )"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button><details class="language"><summary title="言語を切り替え" aria-label="言語を切り替え · 日本語"><svg aria-hidden="true" class="ico globe" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>日本語</span></summary><div><a lang="zh-CN" hreflang="zh-CN" href="fps.html" >简体中文</a><a lang="zh-TW" hreflang="zh-TW" href="fps.zh-TW.html" >繁體中文</a><a lang="en" hreflang="en" href="fps.en.html" >English</a><a lang="ja" hreflang="ja" href="fps.ja.html" aria-current="true">日本語</a></div></details><button class="square" id="theme" aria-label="テーマを変更"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="btn wxBtn" data-wx aria-label="WeChat"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>WeChat</span></button><button class="square" id="menu" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="ico menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main><div class="progress"></div><article class="reader"><div class="meta"><span class="tag tag2">ゲーム技術</span><time>2026-12-13</time><span class="time"><svg aria-hidden="true" class="ico clock" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>18 分で読めます</span></div><h1>PC では快適なのに、スマホでカクつくのはなぜ？</h1><a href="about.ja.html" class="author"><img src="assets/ox.svg" width="34" alt="">牛哥のブログ</a><details class="toc"><summary>目次</summary><a href="#part-1">01 フレーム時間と FPS。平均59.5でもなぜ止まる？</a><a href="#part-2">02 起動時間。「スタート」を3回押したのに</a><a href="#part-3">03 CPU。100体の敵が1秒に何回相手を選ぶ？</a><a href="#part-4">04 ドローコール。100個の数字を一緒に描ける？</a><a href="#part-5">05 GPU。一面の光を何回描いた？</a><a href="#part-6">06 メモリ。数百 KB の画像がなぜ16 MiB に？</a><a href="#part-7">07 GC。数字は消えたのに、まだ忙しい？</a><a href="#part-8">最初に AI に頼むのは第3波の再現</a><a href="#part-9">WeChat の管理画面で見たいグラフ</a><a href="#part-10">あの100体は残したい</a></details><div class="prose"><p>AI で、画面いっぱいの敵を一撃でなぎ倒すゲームを作ったとします。</p>
+<p>PC では爽快です。スマホでコードを読み込んで遊んでも、最初の2波は問題なし。ところが第3波、100体に囲まれ、左に避けながら必殺技を出した瞬間に画面が止まった。動き出したら体力が半分になっていました。</p>
+<p>敵が多すぎる？</p>
+<p>ゲームを作って13年になりますが、僕ならまず敵の頭上に浮かぶダメージの数字を消してみます。</p>
+<p>敵は100体のまま。ダメージも同じ。これで滑らかになったとしたら、最初から AI に敵を半分にしてもらっていたらどうでしょう。一番楽しいところまで削ってしまったかもしれません。</p>
+<p>数字が原因と決めたわけではありません。気になるのは、<strong>100体に囲まれても動いていたのに、攻撃した瞬間に止まった</strong>こと。あの瞬間、スマホにどんな仕事が増えたのかを知りたいんです。</p>
+<p>「当たったら頭上に数字を出して。クリティカルは大きく光らせて、ゆっくり浮かべて」と頼めば、AI はすぐ作ってくれます。でも一撃で100体に当たれば、次の画面を出すまでに100件分のダメージを計算し、それぞれの場所に数字を描く必要があります。</p>
+<p><strong>AI でゲーム作りのハードルは下がっても、実行時に端末がこなす仕事は減りません。</strong></p>
+<p>PC では時間内に終わっても、スマホではプロセッサーも放熱の条件も違い、ゲームは WeChat の中で動きます。同じ端末でも遊び始めと熱くなった後で変わります。温度が上がると、発熱を抑えるために処理速度を落とすことがあるからです。</p>
+<p>どれくらい時間に追われているのでしょう。</p>
+<h2 id="part-1">01 フレーム時間と FPS。平均59.5でもなぜ止まる？</h2>
+<p>子どもの頃、教科書の隅に人を描き、ページごとに少しずつ脚を動かしませんでしたか。親指でパラパラめくると走り出す。ゲームの絵一枚がフレームで、1秒に何枚表示するかがフレームレート、つまり FPS です。一枚にかかった時間がフレーム時間です。</p>
+<p>途中で指が引っかかると、人の動きが止まります。後からどんなに速くめくっても、さっきの引っかかりは見えましたよね。</p>
+<table>
+<thead>
+<tr>
+<th>目標</th>
+<th align="right">1フレームの持ち時間</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>30 FPS</td>
+<td align="right">約33.3ミリ秒</td>
+</tr>
+<tr>
+<td>60 FPS</td>
+<td align="right">約16.7ミリ秒</td>
+</tr>
+<tr>
+<td>120 FPS</td>
+<td align="right">約8.3ミリ秒</td>
+</tr>
+</tbody></table>
+<p>1秒は1,000ミリ秒。60 FPS で一枚の絵が100ミリ秒、つまり0.1秒止まると、普段なら6枚を表示できる時間を使います。</p>
+<p><img loading="lazy" src="assets/inline/frames.png" alt="同じ100ミリ秒に、安定時は6枚、停止時は1枚しか表示されない例"></p>
+<p><em>計算例。10秒で594フレームが各1/60秒、残り1フレームが100ミリ秒なら、合計595フレーム、平均59.5 FPS です。</em></p>
+<p>ロビーで宝箱を開けるときなら、0.1秒くらい気づかないかもしれません。でも左に避けようと指を滑らせても、キャラクターがまだ元の場所にいたら致命的です。</p>
+<p>「カクつく」に続けて聞けるとうれしいのは「第3波で最初に必殺技を使ったときだけ。2回目は大丈夫」。それなら初回に何を準備しているかから調べます。</p>
+<h2 id="part-2">02 起動時間。「スタート」を3回押したのに</h2>
+<p>最初の敵に会う前に止まることもあります。きれいな表紙がすぐ出て、バーがいっぱいになり、スタートボタンが現れる。3回押しても無反応です。</p>
+<p>作り手と遊び手が別々のストップウォッチを持っているようなものです。一方は絵が出たときに止め、もう一方はまだボタンの反応を待っています。</p>
+<p>僕ならゲームを開いてから二つの時刻を記録します。最初の絵が出たときと、タップにゲームが応えられたとき。ロビーに入ってから動けるまでにも間があるなら、戦闘への移行も別に測ります。</p>
+<p><img loading="lazy" src="assets/inline/startup-distribution.png" alt="WeChat の起動時間の推移と分布"></p>
+<p><em>WeChat 開発ドキュメントの<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start.html">起動時系列と主要指標</a>にある過去の例です。対象は最初の表示まで。操作できるまでの時間は別に測ります。</em></p>
+<p>右端の小さな棒に「10+s」とあります。この標本では5.2％、約20回に1回の起動に10秒以上かかっています。</p>
+<p>コードパッケージをダウンロードしたかどうかの選択欄にも注目してください。ゲームを動かすファイルが入っています。同じ端末で午後いっぱい試していると、多くが保存済みです。初めて来た人はこれから取得します。</p>
+<p>起動時に取得する一覧を見直します。第1ステージに第99ステージの音楽は必要でしょうか。先のステージは分けておき、第1ステージが終わりそうな頃に次を裏で取得できます。</p>
+<p>逆に、戦闘開始直後に必要なダメージ表示のフォントは早く用意したい。最初の一撃まで待って読み込めば、起動で稼いだ時間をそこで待たせるかもしれません。</p>
+<h2 id="part-3">03 CPU。100体の敵が1秒に何回相手を選ぶ？</h2>
+<p>第3波に戻りましょう。自分と召喚した仲間がいて、敵は誰を追い、障害物をどう避け、さっきの攻撃が当たったかを判断します。こうした処理の中心が中央処理装置、CPU です。</p>
+<p>100体が毎フレーム、一番近い相手を選び直すと、60 FPS で毎秒6,000回です。</p>
+<p>多く聞こえますが、距離を二つ比べるだけなら軽いかもしれません。毎回数十の候補を調べ、さらに経路も引き直すとなれば話が変わります。</p>
+<p>まず計測します。本当に相手選びに時間がかかっているなら、遠くの敵で試します。今の相手に向かって進み、0.2秒ごとに近い相手がいないか確認する。</p>
+<p>同じ100体でも、1体が毎秒5回、合計500回です。<strong>毎フレーム歩くのは同じで、気が変わる回数だけを減らしました。</strong></p>
+<p>全員が同じ時計を見ると、0.2秒ごとに100体が一斉に忙しくなります。そこでグループごとに時刻をずらす。少し後に回せる処理を複数フレームに分散させます。</p>
+<p>ただし目の前の攻撃の当たり判定まで0.2秒待たせたくはありません。避けたはずなのに体力が減ったら、僕だって納得できません。</p>
+<h2 id="part-4">04 ドローコール。100個の数字を一緒に描ける？</h2>
+<p>ダメージの数字を出すとき、見落としやすい仕事がもう一つあります。</p>
+<p>描画が得意なプロセッサーが GPU です。ざっくり言えば、CPU が何をどう描くか準備し、GPU に仕事を渡します。描画命令を一度出すのがドローコールです。</p>
+<p>食堂で100皿を一皿ずつ運べば100往復。お盆に一緒に運べる料理を載せれば往復が減ります。同時に描けるものをまとめるのがバッチ処理です。</p>
+<p>「128」と「256」にはどちらにも2があります。0から9までの字形を一枚の大きな画像に並べ、必要な部分を切り出して使います。この画像がテクスチャアトラスです。描画設定、つまりマテリアルも共通なら、エンジンはまとめやすくなります。</p>
+<p>描画順にもよります。二つの数字の間に、順番を変えられないエフェクトが挟まれば、バッチが分かれることがあります。数字が100個あるだけでは、実際のドローコール数はわかりません。</p>
+<p>それに一度で運べても、厨房は全皿分の料理を作らなくてはなりません。</p>
+<h2 id="part-5">05 GPU。一面の光を何回描いた？</h2>
+<p>数字の後ろに半透明の光を置くと、単体ではきれいです。敵が密集し、中央に100個重なると、見えるのは白い塊です。</p>
+<p>その中の小さな一点、ピクセルを拡大してみましょう。</p>
+<p><img loading="lazy" src="assets/inline/overdraw.png" alt="半透明の円が重なり、三つの赤い点がそれぞれ1回、2回、3回覆われる"></p>
+<p><em>この光だけ数えると、左の赤い点は1回、中央は3回覆われます。</em></p>
+<p>半透明なので下の色も少し見えます。2層目で GPU は新しい色と元の色を混ぜ、3層目でもう一度混ぜる。同じ場所に繰り返し描くのがオーバードローです。</p>
+<p>CPU が3個の光を一度に指示しても、GPU は中央の点に3回描くかもしれません。</p>
+<p>数字を復活させ、今度は<strong>背後の光だけを切ります</strong>。軽くなれば、光を小さくするか、クリティカルだけに残してみます。</p>
+<p>これで GPU が原因と断定できるでしょうか。光を消すと CPU も描画準備が減る可能性があります。どちらで時間が浮いたかは、それぞれの時間を見て判断します。</p>
+<h2 id="part-6">06 メモリ。数百 KB の画像がなぜ16 MiB に？</h2>
+<p>中心だけ明るく、周囲の大半が透明な光を AI で描いたとします。PNG にすると数百 KB です。</p>
+<p>ダウンロードには好都合ですが、描くときは各点の色と透明度をすぐ参照できる場所が必要です。ここでメモリを使います。</p>
+<p>方眼紙で「全部白」と言えば紙全体を説明できます。でも一マスずつ色を記録するなら、マスの数だけ場所が必要です。</p>
+<p>縦横2,048ピクセルで非圧縮の RGBA32 なら、赤、緑、青、透明度に各1バイト、合計4バイト。完全に透明でも場所を使います。</p>
+<table>
+<thead>
+<tr>
+<th>画像サイズ</th>
+<th align="right">非圧縮で1枚分</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2048 × 2048</td>
+<td align="right">16 MiB</td>
+</tr>
+<tr>
+<td>1024 × 1024</td>
+<td align="right">4 MiB</td>
+</tr>
+<tr>
+<td>512 × 512</td>
+<td align="right">1 MiB</td>
+</tr>
+</tbody></table>
+<p><em>2,048 × 2,048 × 4バイトで16 MiB。1 MiB は1,048,576バイト。実際は端末の圧縮形式や追加コピーの有無にもよります。</em></p>
+<p>爪ほどの光なら、512版を実機で試します。違いが見えなければ、表の条件で15 MiB の節約です。</p>
+<p>光が100個なら16 MiB を100倍するのか。同じ画像を共有すればその必要はありません。<strong>メモリ上は1枚でも、画面には100回描けます。</strong></p>
+<p>メモリを減らすなら元画像を小さくする。重ね描きを減らすなら画面上で光が重なる面積を調べる。元画像を512にしても、同じ大きさで表示すれば重なる範囲は同じです。</p>
+<h2 id="part-7">07 GC。数字は消えたのに、まだ忙しい？</h2>
+<p>数字は半秒で消えても、動いている間は値、位置、残り時間を記録します。</p>
+<p>毎回記録を作って捨てると、不要なデータがたまります。多くの実行環境では、このメモリを回収して再利用します。ガベージコレクション、略して GC です。</p>
+<p>回収にも時間がかかります。数秒おきに止まるなら、停止した時刻と GC の記録を重ねてみます。そのとき GC は動いておらず、定期的なオートセーブが原因かもしれません。周期だけで判断すると間違えます。</p>
+<p>作り直しの負担が大きければ、食堂のテーブル番号札のように再利用できます。数字が消えたら回収し、次に値、位置、色、アニメーションをリセットして使う。これがオブジェクトプールです。</p>
+<p>では先に1万個作る？</p>
+<p>使わない間もメモリを取ります。同時に何個残っているか調べ、常備数と上限を決めます。メモリを余分に使い準備時間を節約するのが<strong>空間で時間を買う</strong>方法。逆に、たまにしか使わず計算も軽いなら保存せず再計算して、<strong>時間で空間を買う</strong>こともできます。</p>
+<h2 id="part-8">最初に AI に頼むのは第3波の再現</h2>
+<p>コードを書いたことがなくても試せます。修正のたびに最初から遊ばずに済むよう、まず第3波に戻れる入口を AI に作ってもらいます。</p>
+<blockquote>
+<p>テスト版に「第3波をやり直す」ボタンを追加し、敵の数、位置、キャラクターのスキルを固定。数字と背後の光に別々のスイッチを付ける。数字がオフなら両方の生成、更新、描画を省略する。ダメージ計算と敵の死亡は変えない。スキル発動の前後2秒ずつの各フレーム時間を記録し、最も遅いものを示す。元の遊び方と画質にいつでも戻せるようにする。</p>
+</blockquote>
+<p>同じスマホで、開始時の温度をなるべくそろえて何度か試します。初回ロードをエフェクトの負荷と混同しないよう、最初の発動とそれ以降は分けて記録します。</p>
+<table>
+<thead>
+<tr>
+<th>試す条件</th>
+<th>確認すること</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数字と光の両方あり</td>
+<td>同じカクつきが再現するか確認し、最も遅いフレームの時間を記録。</td>
+</tr>
+<tr>
+<td>両方なし</td>
+<td>ほぼ変わらなければ数字を戻し、同時に起きたダメージ計算や敵の退場を調べる。</td>
+</tr>
+<tr>
+<td>数字あり、光なし</td>
+<td>前回も今回も軽ければ光を優先。再び重くなれば数字の生成とアニメーションを調べる。</td>
+</tr>
+</tbody></table>
+<p>最後はテスト機能を切り、普通に最初から第3波まで遊びます。スマホが温まってからもう一度。今度こそ、あの一撃を滑らかに避けられるでしょうか。</p>
+<h2 id="part-9">WeChat の管理画面で見たいグラフ</h2>
+<p>以下の4枚は WeChat 開発ドキュメントの画像です。画面はバージョンで変わります。数値は例で、第3波の戦闘も仮定です。</p>
+<h3>公開前は手元の端末で</h3>
+<p>Android で開発版か体験版を開き、右上の「…」のデバッグ項目から性能モニターを探します。通常の製品版では見えない入口です。</p>
+<p><img loading="lazy" src="assets/inline/android-panel.png" alt="開始画面の FPS を表示する Android 実機モニター"></p>
+<p><em>出典は WeChat の<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">実機性能モニター</a>。</em></p>
+<p>右に60 FPS とありますが、下を見るとまだ始まっていません。パネルを開いたまま第3波まで進め、敵に囲まれる前と必殺技の後を比較します。短い停止は表示に反映されないので、フレームごとの記録を見ます。</p>
+<h3>公開後はどの端末が苦戦しているかを見る</h3>
+<p><img loading="lazy" src="assets/inline/performance-report.png" alt="プラットフォームと端末クラスを選べる性能レポート"></p>
+<p><em>出典は WeChat の<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-audit/perf-system-overview.html">全体性能モニター</a>。</em></p>
+<p>まず選択条件を確認します。画像は iOS の高性能機の起動性能です。低価格の Android で戦闘中の問題を見るなら、実行性能に切り替え、Android と該当クラスを選びます。自分の新しいスマホだけでは判断できません。</p>
+<p>最終行の操作可能時間の横線は値が表示されていないという意味で、0秒ではありません。<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start-reportScene.html">起動シーンの報告</a>を参照し、<code>wx.reportScene</code> でシーン7を報告できます。</p>
+<h3>どの戦闘で止まったかを記録する</h3>
+<p>WeChat の管理画面で、統計 → 基本データ → ゲームログ分析 → ゲーム実行時の性能を開きます。</p>
+<p><img loading="lazy" src="assets/inline/runtime-fps.png" alt="実行時性能分析の時間別平均 FPS"></p>
+<p><em>出典は WeChat の<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-runtime-reportPerformanceScene.html">実行時のシーン報告</a>。</em></p>
+<p>右は1時間ごとの平均 FPS です。時間帯の違いは見えますが、ロビーと第3波を比べるには、事前にシーンを登録し、入ったときに <code>wx.getScenePerformanceManager</code> を利用して記録します。必殺技の0.1秒は実機のフレーム記録で確認します。</p>
+<h3>CPU の時間はこの2列を見る</h3>
+<p><img loading="lazy" src="assets/inline/cpu-profile.png" alt="CPU プロファイラーの Self Time と Total Time"></p>
+<p><em>出典は WeChat の<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">実機性能モニター</a>。JavaScript の例です。Unity ならロジックは Unity Profiler、描画バッチは Frame Debugger で確認できます。</em></p>
+<p>相手選びに5ミリ秒、その中で呼んだ経路探索に4ミリ秒かかったとします。相手選びの Total Time は5ミリ秒、関数自身の Self Time は1ミリ秒です。4ミリ秒はすでに5ミリ秒に含まれています。足して9ミリ秒にしたら二重計上です。</p>
+<h2 id="part-10">あの100体は残したい</h2>
+<p>あまりコードを変えずに試せる案がもう一つ。同じ敵に一瞬で10回当たったら、計算は10回して合計の数字だけ出すのはどうでしょう。</p>
+<p>何が楽しいゲームかによります。攻撃速度を苦労して最大まで上げた人が、数字の連打を楽しみにしていたら、一つにまとめると今までの強化が無駄に感じられるかもしれません。</p>
+<p>僕なら狙っている敵には10回出し、遠くの敵だけ合計を表示してみます。こういうゲームが好きな友達に変更点を教えずに2回遊んでもらい、感想を聞きます。</p>
+<p>さっきまで100体にぎっしり囲まれていたのに、一撃で目の前が空っぽになる。それがこのゲームの楽しさです。</p>
+<p>重なって誰にも見分けられない光を少し控えるだけで済むなら、あの100体は一体も削りたくない。</p>
+<p>僕が見たいのは、第3波で友達が左に指を滑らせ、敵の隙間を抜けるところです。画面から目を離さず、肘で僕をつついて「見た？　今の避け方、うまかったでしょ？」と言う。僕もきっと笑います。うまく避けたのは彼自身です。僕らが数ミリ秒にあれだけ時間をかけたのは、ゲームがその指についていき、あの瞬間の邪魔をしないためです。</p>
+</div><div class="end"><strong>牛哥のブログ</strong><button class="btn wxBtn" data-wx aria-label="WeChat"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>WeChat</span></button></div><a class="after" href="cost.ja.html">次に読む<strong>100元で200人を獲得。これって赤字？</strong></a></article></main><footer><div class="wrap"><a class="logo" href="index.ja.html"><img src="assets/ox.svg" alt="" width="44" height="44">牛哥のブログ</a><span>© 2026 牛哥のブログ</span><a href="archive.ja.html">記事一覧</a><a href="about.ja.html">自己紹介</a></div></footer><dialog id="wechat"><div class="dialogTop"><h2>WeChat</h2><button class="square" data-close aria-label="閉じる"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img class="avatar" src="assets/ox.svg" alt=""><strong lang="zh-CN">程序员牛哥</strong><p>WeChat の公式アカウントで「程序员牛哥」を検索してください。</p><button class="btn orange" id="copy">アカウント名をコピー</button><p aria-live="polite" id="feedback"></p></dialog>
+ <dialog id="search"><div class="dialogTop"><h2>記事を検索</h2><button class="square" data-close aria-label="閉じる"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><label class="searchBar"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" placeholder="タイトル、分類、本文で検索" aria-label="タイトル、分類、本文で検索"></label><div id="hits" aria-live="polite"></div></dialog></body></html>

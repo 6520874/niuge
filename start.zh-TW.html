@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-TW" data-page="start"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小遊戲啟動慢，怎麼讓玩家少等？ · 程式設計師牛哥</title><meta name="description" content="玩家盯著進度條的這十秒，手機到底在忙什麼？從一碗麵聊聊按需載入、分包和初始化。"><link rel="alternate" hreflang="zh-CN" href="start.html"><link rel="alternate" hreflang="zh-TW" href="start.zh-TW.html"><link rel="alternate" hreflang="en" href="start.en.html"><link rel="alternate" hreflang="ja" href="start.ja.html"><link rel="icon" href="assets/ox.svg"><script>try{if(localStorage.getItem('ng-theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script><link rel="stylesheet" href="styles.css?v=4"><script type="application/json" id="strings">{"open":"展開導航","collapse":"收起導航","copied":"已複製，去微信搜尋吧","manual":"請手動複製選中的名稱","empty":"沒有找到相關文章，換個關鍵詞試試。","error":"文章載入失敗，請關閉後重試。","loading":"正在載入文章…","invalid":"請填正數投放額、正整數人數和非負收入。金額最多兩位小數，每項不超過一萬億。","small":"不足 0.01","even":"剛好收回投放費","profit":"扣除投放費後剩餘 ","loss":"距回本還差 ","unit":" 元","cac":"單個玩家成本 ","arpu":"人均淨收入 ","roas":"廣告支出回報率（ROAS）","searchFile":"search.zh-TW.js"}</script><script defer src="app.js?v=4"></script></head>
+<body><header><div class="wrap bar"><a class="logo" href="index.zh-TW.html"><img src="assets/ox.svg" alt="" width="44" height="44">程式設計師牛哥</a><nav id="nav" aria-label="主導航"><a href="index.zh-TW.html" >首頁</a><a href="archive.zh-TW.html" aria-current="page">文章歸檔</a><a href="tools.zh-TW.html" >工具箱</a><a href="about.zh-TW.html" >關於我</a></nav><div class="actions"><button class="square" id="find" aria-label="搜尋文章" title="搜尋文章 ( / )"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button><details class="language"><summary title="切換語言" aria-label="切換語言 · 繁體中文"><svg aria-hidden="true" class="ico globe" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>繁中</span></summary><div><a lang="zh-CN" hreflang="zh-CN" href="start.html" >简体中文</a><a lang="zh-TW" hreflang="zh-TW" href="start.zh-TW.html" aria-current="true">繁體中文</a><a lang="en" hreflang="en" href="start.en.html" >English</a><a lang="ja" hreflang="ja" href="start.ja.html" >日本語</a></div></details><button class="square" id="theme" aria-label="切換深淺色"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="btn wxBtn" data-wx aria-label="關注公眾號"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>關注公眾號</span></button><button class="square" id="menu" aria-label="展開導航" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="ico menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main><div class="progress"></div><article class="reader"><div class="meta"><span class="tag tag2">遊戲技術</span><time>2026-12-17</time><span class="time"><svg aria-hidden="true" class="ico clock" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 分鐘閱讀</span></div><h1>小遊戲啟動慢，怎麼讓玩家少等？</h1><a href="about.zh-TW.html" class="author"><img src="assets/ox.svg" width="34" alt="">程式設計師牛哥</a><details class="toc"><summary>文章目錄</summary><a href="#part-1">客人進來，就點了一碗麵</a><a href="#part-2">少拿、晚拿、分批幹</a><a href="#part-3">到底慢在哪兒？</a></details><div class="prose"><p>為什麼你做了個肉鴿遊戲，怪一多就開始卡？玩家玩得正起勁，啪一下閃退了？還有人玩你的遊戲，玩著玩著，手機燙得都快能煎雞蛋了？</p>
+<p>幹了 13 年遊戲開發，我算個老牛馬了，叫我牛哥就行。這些讓人頭疼的毛病，說到底都繞不開效能最佳化。接下來的內容，我想盡量用大白話，把這些聽著挺唬人的技術問題講明白。</p>
+<p>我覺得現在這個 AI 時代特別有意思。你不用先把自己熬成技術專家，只要把底層那點道理弄明白，剩下的很多專業活，直接丟給 AI 就能幹。</p>
+<p>我身邊有一類人特別好玩，恰恰是那些只懂“半桶子水”的。他們懂的真不算多，但敢動手、敢瞎試，跌跌撞撞反而把產品做出來了。反倒是有些人滿腹經綸，方案研究了半年，產品到現在還躺在硬碟裡。</p>
+<p>現實有時候就是這麼荒誕。</p>
+<p>咱們先從<strong>遊戲啟動</strong>聊起。做微信小遊戲，啟動載入這塊兒，真的值得多花點心思。</p>
+<p>以前我在公司上班的時候，有回把一個軟體的啟動速度最佳化得飛快。旁邊一位經理路過，半開玩笑跟我說：</p>
+<blockquote>
+<p>“小牛，你這樣不行啊。你開啟這麼快，客戶覺得咱們這軟體不高階，怎麼賣高價？”</p>
+</blockquote>
+<p>我當時聽完直樂。但做小遊戲可千萬別這麼想。玩家連你是誰都不知道，憑什麼對著載入頁等你十幾秒？</p>
+<p><strong>你以為他在老老實實等遊戲載入，其實他正在決定，要不要直接放棄你的遊戲。</strong></p>
+<p><img loading="lazy" src="assets/inline/01-%E5%90%AF%E5%8A%A8%E6%80%BB%E8%80%97%E6%97%B6%E5%88%86%E5%B8%83.png" alt="啟動到首屏顯示的耗時分佈"></p><p><em>啟動到首屏顯示的耗時分佈（圖源：微信開放文件《啟動時序與關鍵指標》）</em></p>
+<h2 id="part-1">客人進來，就點了一碗麵</h2>
+<p>遊戲為什麼老是載入慢？打個比方你就懂了。</p>
+<p>你開了家飯店，客人推門進來，就點了一碗麵。結果你非要等菜市場的食材全採購回來、所有廚師到齊、店裡每張桌椅都擦乾淨，才肯點火給人家下這一碗麵。等你忙活完，客人早跑了。</p>
+<p><img loading="lazy" src="assets/inline/02-%E5%AE%A2%E4%BA%BA%E7%82%B9%E4%B8%80%E7%A2%97%E9%9D%A2.jpg" alt="客人點一碗麵的漫畫對比"></p>
+<p>很多新手做遊戲，乾的就是這事兒。第一關還沒開打，就把後面幾十關的地圖、怪物、音樂、武器、特效一股腦全載入進來了。</p>
+<p>解決辦法其實就四個字：<strong>按需載入</strong>。第一關只需要一把刀、三隻怪、一張地圖，那就先把這幾樣端上去。剩下的資源，等玩家玩起來了，再找空檔慢慢往裡搬。</p>
+<h3>都載入到 99% 了，怎麼還卡在那兒不動？</h3>
+<p>還有個常見的誤區：很多人覺得“載入”就是“下載”。其實這是兩碼事。</p>
+<p>你在網上買了套傢俱，快遞送到家門口，你能一屁股直接坐上去嗎？不能吧，你還得拆箱、看圖紙、擰螺絲、擺到位。</p>
+<p><img loading="lazy" src="assets/inline/03-%E7%BD%91%E8%B4%AD%E5%AE%B6%E5%85%B7%E7%BB%84%E8%A3%85.jpg" alt="網購傢俱組裝的漫畫對比"></p>
+<p>遊戲也一樣。資原始檔從網上拉下來只是第一步，後面還得解壓、反序列化、把圖片解碼、上傳紋理，再把一個個遊戲物件建出來。反序列化，說白了，就是把檔案裡存著的死資料讀出來，還原成遊戲裡能跑能動的東西。</p>
+<p>所以不少遊戲進度條刷刷衝到 99%，然後就在那兒卡半天。東西其實早下完了，程式正滿頭大汗在後臺“組裝傢俱”呢。</p>
+<h2 id="part-2">少拿、晚拿、分批幹</h2>
+<p>這麼一拆，啟動最佳化的基本思路其實挺樸素的，就三條。</p>
+<p>**第一，少拿。**該壓縮的壓縮，該分包的分包，啟動這一步儘量少讓玩家下東西。</p>
+<p>**第二，晚拿。**就是剛才說的按需載入，玩家眼下根本用不著的，急著搬出來幹嘛？</p>
+<p>**第三，分批幹。**別把一大堆初始化的活全塞在同一幀裡。CPU 也是有脾氣的，一瞬間壓下來這麼多活，它幹不過來，畫面自然就卡住了。</p>
+<p>道理簡單，但真下手幹起來，坑都藏在細節裡。</p>
+<p>舉幾個我常碰見的例子。一個在螢幕上才 100 畫素寬的小按鈕，非要給它塞一張 1024 畫素寬的大貼圖，圖啥呢？音訊有沒有壓過？同一個資源是不是不小心打進包裡好幾份？分包拆得合不合理？</p>
+<p>資源下完之後，解壓和反序列化到底吃了多少時間？哪些活能放後臺非同步幹，哪些又躲不開、必須在主執行緒上做？那麼多遊戲物件，真有必要在同一幀裡一口氣全生出來嗎？</p>
+<p>還有資源快取。玩家昨天明明已經下過一遍的東西，怎麼今天點進來又要重新下？冷啟動和熱啟動分沒分開看？遊戲從頭冷冷清清跑一遍，跟切到微信回個訊息再切回來接著玩，等的時間肯定不一樣。</p>
+<p>還有個很容易被忽略的地方：你拿著自己的旗艦手機，連著公司的 Wi-Fi，測出來兩秒進遊戲，覺得挺快的，可這真能代表普通玩家的真實體驗嗎？</p>
+<p><img loading="lazy" src="assets/inline/04-%E5%AE%89%E5%8D%93%E7%9C%9F%E6%9C%BA%E6%80%A7%E8%83%BD%E9%9D%A2%E6%9D%BF.png" alt="微信小遊戲安卓真機效能面板"></p><p><em>微信小遊戲安卓真機效能面板（圖源：微信開放文件《真機效能監控工具》）</em></p>
+<p>還有一些問題藏得更深。比如 Shader（著色器）第一次編譯的時候往往會頓一下，你有沒有提前做預熱？同屏刷一大堆怪的時候，有沒有上物件池，把用過的怪物物件留著下次用，而不是反覆銷燬、反覆新建？</p>
+<p>再多問兩句：用了非同步載入，就一定不卡嗎？不一定。要是非同步讀完以後，又一窩蜂全湧回主執行緒做初始化，照樣卡。</p>
+<p>那壓縮率拉得越高，就一定越划算嗎？也不一定。網速慢的時候確實省了下載時間，可解壓的時候 CPU 得多幹活，低端機反而可能更慢。效能最佳化到處都是這種取捨，哪有完美答案，不過做遊戲有意思也就在這兒。</p>
+<h2 id="part-3">到底慢在哪兒？</h2>
+<p>講了這麼多細節，倒不是想嚇唬誰。真正在一線做最佳化，沒人靠拍腦袋硬改，老老實實<strong>先測資料，再動程式碼</strong>。</p>
+<p>到底是下載卡住了，還是資源解析太慢？是 Shader 編譯拖了後腿，還是主執行緒初始化堆太滿？先拿 Profiler（效能分析器）掛上去看一眼，每個階段到底花了幾百毫秒，清清楚楚。</p>
+<p><img loading="lazy" src="assets/inline/05-CPU%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E5%99%A8.png" alt="CPU Profiler 效能分析器檢視"></p><p><em>Self Time 是函式自身耗時，Total Time 包含呼叫其他函式的時間（圖源：《真機效能監控工具》）</em></p>
+<p>你連慢在哪兒都沒搞清楚，就直接讓 AI 幫你最佳化。這跟去醫院什麼檢查都不做，醫生看你一眼就開一兜藥，有什麼區別？</p>
+<p>效能最佳化真不是玄學，靠的不是猜，是看資料、做取捨，改完再測一遍。</p>
+<p>最後只留一句話，挺值得記在心裡：<strong>啟動最佳化的本質，不是讓玩家儘快載入完，而是讓玩家儘快玩起來。</strong></p>
+<p>聽著差不多，背後的思路完全是兩回事。一個是站在程式設計師的角度交差，一個是站在玩家的角度留人。</p>
+<p><img loading="lazy" src="assets/inline/06-%E5%A4%A7%E7%9B%98%E6%80%A7%E8%83%BD%E7%9B%91%E6%8E%A7%E6%8C%87%E6%A0%87.png" alt="大盤效能監控示例指標表"></p><p><em>最後兩行分別記錄“遊戲初始化完成”和“遊戲可互動耗時”（圖源：微信開放文件《大盤效能監控》）</em></p>
+<hr>
+<p>今天聊的這些，只是我這些年做遊戲攢下的一點土經驗，肯定不夠全。你可以把文章裡提到的按需載入、反序列化、分包、Shader 預熱、物件池、Profiler 這些詞直接丟給 AI，讓它結合你自己的專案細拆，保不齊講得比我還透。</p>
+<p>我也挺開心的。以前要摸爬滾打好多年才能接觸到的東西，現在普通人也能拿起來就學、學完就用。</p>
+<p>希望能幫上點忙。也祝各位做獨立遊戲的朋友少踩坑，少熬夜，做出來的遊戲都能大賣。</p>
+<p>我是牛哥，一個還在做遊戲的老程式設計師。咱們下期再見。</p>
+</div><div class="end"><strong>程式設計師牛哥</strong><button class="btn wxBtn" data-wx aria-label="關注公眾號"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>關注公眾號</span></button></div><a class="after" href="fps.zh-TW.html">繼續閱讀<strong>電腦上很流暢，一到手機上就卡？</strong></a></article></main><footer><div class="wrap"><a class="logo" href="index.zh-TW.html"><img src="assets/ox.svg" alt="" width="44" height="44">程式設計師牛哥</a><span>© 2026 程式設計師牛哥</span><a href="archive.zh-TW.html">文章歸檔</a><a href="about.zh-TW.html">關於我</a></div></footer><dialog id="wechat"><div class="dialogTop"><h2>關注公眾號</h2><button class="square" data-close aria-label="關閉"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img class="avatar" src="assets/ox.svg" alt=""><strong lang="zh-CN">程序员牛哥</strong><p>開啟微信，搜尋「程序员牛哥」，在公眾號裡找到我。</p><button class="btn orange" id="copy">複製公眾號名稱</button><p aria-live="polite" id="feedback"></p></dialog>
+ <dialog id="search"><div class="dialogTop"><h2>搜尋文章</h2><button class="square" data-close aria-label="關閉"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><label class="searchBar"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" placeholder="搜尋標題、分類或正文" aria-label="搜尋標題、分類或正文"></label><div id="hits" aria-live="polite"></div></dialog></body></html>

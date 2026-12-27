@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-page="fps"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Smooth on a PC, choppy on a phone? · Niu Ge</title><meta name="description" content="A hundred enemies, a burst of damage numbers and one missed dodge. Let’s take that frame apart."><link rel="alternate" hreflang="zh-CN" href="fps.html"><link rel="alternate" hreflang="zh-TW" href="fps.zh-TW.html"><link rel="alternate" hreflang="en" href="fps.en.html"><link rel="alternate" hreflang="ja" href="fps.ja.html"><link rel="icon" href="assets/ox.svg"><script>try{if(localStorage.getItem('ng-theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script><link rel="stylesheet" href="styles.css?v=4"><script type="application/json" id="strings">{"open":"Open menu","collapse":"Close menu","copied":"Copied. Paste it into WeChat search.","manual":"Copy the selected name manually.","empty":"No results. Try another keyword.","error":"Couldn’t load articles. Close this window and try again.","loading":"Loading articles…","invalid":"Enter positive spend, a whole number of players above zero and nonnegative revenue. Use up to two decimal places for money and a maximum of one trillion per field.","small":"under 0.01","even":"Ad spend recovered exactly","profit":"After ad spend: ","loss":"Still to recover: ","unit":" CNY","cac":"Cost per player: ","arpu":"Net revenue per player: ","roas":"Return on ad spend (ROAS) ","searchFile":"search.en.js"}</script><script defer src="app.js?v=4"></script></head>
+<body><header><div class="wrap bar"><a class="logo" href="index.en.html"><img src="assets/ox.svg" alt="" width="44" height="44">Niu Ge</a><nav id="nav" aria-label="Main navigation"><a href="index.en.html" >Home</a><a href="archive.en.html" aria-current="page">Archive</a><a href="tools.en.html" >Tools</a><a href="about.en.html" >About me</a></nav><div class="actions"><button class="square" id="find" aria-label="Search articles" title="Search articles ( / )"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button><details class="language"><summary title="Change language" aria-label="Change language · English"><svg aria-hidden="true" class="ico globe" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>EN</span></summary><div><a lang="zh-CN" hreflang="zh-CN" href="fps.html" >简体中文</a><a lang="zh-TW" hreflang="zh-TW" href="fps.zh-TW.html" >繁體中文</a><a lang="en" hreflang="en" href="fps.en.html" aria-current="true">English</a><a lang="ja" hreflang="ja" href="fps.ja.html" >日本語</a></div></details><button class="square" id="theme" aria-label="Switch color theme"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="btn wxBtn" data-wx aria-label="WeChat"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>WeChat</span></button><button class="square" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="ico menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main><div class="progress"></div><article class="reader"><div class="meta"><span class="tag tag2">Game tech</span><time>2026-12-13</time><span class="time"><svg aria-hidden="true" class="ico clock" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>13 min read</span></div><h1>Smooth on a PC, choppy on a phone?</h1><a href="about.en.html" class="author"><img src="assets/ox.svg" width="34" alt="">Niu Ge</a><details class="toc"><summary>In this article</summary><a href="#part-1">01. Frame time. Why can 59.5 FPS still feel choppy?</a><a href="#part-2">02. Startup. The player tapped Start three times</a><a href="#part-3">03. CPU. How often should a hundred enemies pick a target?</a><a href="#part-4">04. Draw calls. Can we draw a hundred numbers together?</a><a href="#part-5">05. GPU. One patch of light, how many passes?</a><a href="#part-6">06. Memory. How does a tiny PNG take up 16 MiB?</a><a href="#part-7">07. Garbage collection. The numbers vanished, so why is the phone still busy?</a><a href="#part-8">My first request to AI would be to save wave three</a><a href="#part-9">Which WeChat dashboard charts are worth reading?</a><a href="#part-10">I’d hate to lose those hundred enemies</a></details><div class="prose"><p>Imagine using AI to make one of those games where the screen fills with enemies and a single attack cuts through a whole crowd.</p>
+<p>It feels great on your computer. You scan a code on your phone and the first two waves are fine. In the third, a hundred enemies close in. You dodge left and fire your ultimate. The screen freezes for a moment. When it moves again, half your health is gone.</p>
+<p>Too many enemies?</p>
+<p>After 13 years of game development, the first thing I’d try is hiding the damage numbers floating over their heads.</p>
+<p>Keep all hundred enemies. Apply the same damage. If that fixes it, think what would have happened if we’d asked AI to cut the enemy count in half. We might have optimized away the best part of the game.</p>
+<p>I’m not certain the numbers are responsible. Here’s what caught my attention. <strong>The game handled a hundred enemies closing in. It stuttered the instant I attacked.</strong> What extra work landed on the phone at that moment?</p>
+<p>Ask AI to pop up a number on a hit, make critical hits bigger, add a glow and float the numbers away. It’ll build that quickly. Hit a hundred enemies at once, though, and the phone has to calculate a hundred hits and put each number in the right place before the next picture is due.</p>
+<p><strong>AI makes games easier to build. The hardware still has to do the work of running them.</strong></p>
+<p>Your computer might finish in time. On the phone you’ve got a different processor and cooling system, and the game is running inside WeChat. Even the same phone can behave differently after it heats up and slows its processor to control the temperature.</p>
+<p>How tight is the deadline?</p>
+<h2 id="part-1">01. Frame time. Why can 59.5 FPS still feel choppy?</h2>
+<p>Remember drawing a little figure in the corner of a textbook, moving its legs slightly on each page? Flip the pages with your thumb and it runs. In a game, each picture is a frame. Frames per second, or FPS, describes how many pictures you see in a second. Frame time tells you how long an individual frame took.</p>
+<p>If your thumb catches halfway through, you’ll see the little runner stumble. Flipping faster afterward doesn’t erase that pause.</p>
+<table>
+<thead>
+<tr>
+<th>Target frame rate</th>
+<th align="right">Time per frame</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>30 FPS</td>
+<td align="right">about 33.3 ms</td>
+</tr>
+<tr>
+<td>60 FPS</td>
+<td align="right">about 16.7 ms</td>
+</tr>
+<tr>
+<td>120 FPS</td>
+<td align="right">about 8.3 ms</td>
+</tr>
+</tbody></table>
+<p>A second is 1,000 milliseconds. At 60 FPS, a picture that stays on screen for 100 milliseconds takes up the time you’d normally use for six pictures.</p>
+<p><img loading="lazy" src="assets/inline/frames.png" alt="Six evenly spaced frames versus one stalled frame over 100 milliseconds"></p>
+<p><em>Example over ten seconds. 594 frames take 1/60 of a second each. One takes 100 ms. That’s 595 frames, or 59.5 FPS on average.</em></p>
+<p>I’d barely notice a tenth of a second while opening a chest in the lobby. When I swipe left to dodge and my character stays put, that same delay can kill me.</p>
+<p>The most useful thing a player can add to “it stutters” is “in wave three, the first ultimate stutters but the second is fine.” I’d look at what the game prepares the first time that skill fires.</p>
+<h2 id="part-2">02. Startup. The player tapped Start three times</h2>
+<p>Some games stall before you see a single enemy. A beautiful cover appears, the bar fills, the Start button shows up. You tap it three times. Nothing.</p>
+<p>The developer and the player seem to be holding different stopwatches. One stops at the first picture. The other is still waiting for a response.</p>
+<p>From the moment the player opens the mini game I’d record two times. When did the first picture appear? When could a tap actually do something? If movement takes another wait after the lobby, I’d time the transition into battle separately too.</p>
+<p><img loading="lazy" src="assets/inline/startup-distribution.png" alt="WeChat startup time trend and distribution"></p>
+<p><em>Historical example from WeChat’s <a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start.html">startup timing guide</a>. It measures up to first display. The additional wait for input needs a separate measurement.</em></p>
+<p>The last little bar on the right says “10+s.” In this sample 5.2% of launches took over ten seconds. Roughly one in twenty.</p>
+<p>Notice the filter for whether the code package was downloaded. It contains files needed to run the game. After an afternoon testing on one device you’ve cached plenty of things that a new player still has to fetch.</p>
+<p>Go through the launch downloads. Does level one need the music for level 99? Package later levels separately. As the player nears the end of level one, you might download level two in the background.</p>
+<p>One thing I’d prepare early is the font for damage numbers if we need it in the first fight. Otherwise we might save time at launch and make the player wait for it on the first hit.</p>
+<h2 id="part-3">03. CPU. How often should a hundred enemies pick a target?</h2>
+<p>Back to wave three. There’s you and a few companions you’ve summoned. Each enemy needs to choose whom to chase, navigate obstacles and check whether its attack landed. The CPU, the central processing unit, handles much of this logic.</p>
+<p>If 100 enemies each pick the nearest target every frame at 60 FPS, that’s 6,000 decisions a second.</p>
+<p>That sounds scary. Comparing just two distances might be easy. Scanning dozens of candidates and recalculating a route every time is another matter.</p>
+<p>Measure it. If repeated targeting really is expensive, I’d start with distant enemies. Keep them moving toward their current target and check for a closer one every 0.2 seconds.</p>
+<p>That’s five decisions per second per enemy, or 500 in total. <strong>They still move every frame. They just change their minds less often.</strong></p>
+<p>There’s a catch. If they all check the clock at the same time, every 0.2 seconds you’ll still have a hundred decisions at once. Stagger the groups and spread work that can wait over several frames.</p>
+<p>I wouldn’t delay a close-range hit check by 0.2 seconds. If I clearly dodged and lost health anyway, I’d feel cheated.</p>
+<h2 id="part-4">04. Draw calls. Can we draw a hundred numbers together?</h2>
+<p>When damage numbers pop up there’s another job that’s easy to overlook.</p>
+<p>The graphics processing unit, or GPU, specializes in drawing. Roughly speaking, the CPU prepares what to draw and how, then submits work for the GPU. One such drawing command is a draw call.</p>
+<p>Imagine a waiter serving a hundred dishes, one trip per plate. A tray lets you carry compatible orders together and make fewer trips. In graphics that’s called batching.</p>
+<p>Take “128” and “256.” Both use the digit 2. Put the glyphs for 0 through 9 on one large image, a texture atlas, and pick out the pieces you need. If those numbers share the same rendering settings, or material, the engine has a better chance of batching them.</p>
+<p>Draw order matters too. An effect that must be drawn between two numbers can split a batch. Seeing a hundred numbers on screen tells me very little about the actual draw call count.</p>
+<p>Even if the waiter brings everything in one trip, the kitchen still has to cook every dish.</p>
+<h2 id="part-5">05. GPU. One patch of light, how many passes?</h2>
+<p>A translucent glow behind one number looks lovely. Pack the enemies together and a hundred glows overlap. All you see in the middle is a white patch.</p>
+<p>Zoom in on one tiny point of the screen, a pixel.</p>
+<p><img loading="lazy" src="assets/inline/overdraw.png" alt="Three overlapping translucent circles cover the marked points one, two and three times"></p>
+<p><em>Counting just these glows, the red point on the left is covered once and the center point three times.</em></p>
+<p>Because the glow is translucent, some of the color underneath has to show through. The GPU blends the second layer with what’s there. The third layer blends again. Drawing over the same position repeatedly is called overdraw.</p>
+<p>Even if the CPU submits all three glows together, the GPU may still shade that center pixel three times.</p>
+<p>I’d turn the numbers back on and <strong>disable only their glow</strong>. If that helps, try shrinking the glow or reserving it for critical hits.</p>
+<p>Does that prove the GPU was overloaded? There’s one more check. Removing the glows may have saved CPU work too. Look at the timings for both processors separately.</p>
+<h2 id="part-6">06. Memory. How does a tiny PNG take up 16 MiB?</h2>
+<p>Suppose AI draws a glow with a bright middle and a mostly transparent background. The PNG is only a few hundred kilobytes.</p>
+<p>That’s great for downloads. For rendering, the phone needs somewhere it can quickly look up the color and opacity of any point. That takes working memory.</p>
+<p>Imagine graph paper. “Every square is white” describes the whole sheet in four words. Recording a color for each square takes one slot per square.</p>
+<p>A 2,048 by 2,048 texture in uncompressed RGBA32 uses one byte each for red, green, blue and alpha. That’s four bytes even for a fully transparent pixel.</p>
+<table>
+<thead>
+<tr>
+<th>Dimensions</th>
+<th align="right">One uncompressed copy</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2048 × 2048</td>
+<td align="right">16 MiB</td>
+</tr>
+<tr>
+<td>1024 × 1024</td>
+<td align="right">4 MiB</td>
+</tr>
+<tr>
+<td>512 × 512</td>
+<td align="right">1 MiB</td>
+</tr>
+</tbody></table>
+<p><em>2,048 × 2,048 × 4 bytes equals 16 MiB. One MiB is 1,048,576 bytes. Actual usage depends on texture compression, extra copies and other device settings.</em></p>
+<p>If that glow is the size of a fingernail, try the 512 version on the phone. If it looks the same, the table suggests a saving of 15 MiB on that texture.</p>
+<p>Do we multiply 16 MiB by a hundred for a hundred glows? Only one copy may be needed if they share the texture. <strong>One image in memory can still be drawn a hundred times.</strong></p>
+<p>A smaller source texture can save memory. To reduce overdraw, look at overlapping screen area. A 512 texture stretched over the same space still covers the same pixels.</p>
+<h2 id="part-7">07. Garbage collection. The numbers vanished, so why is the phone still busy?</h2>
+<p>A damage number drifts away after half a second. While it moves, the game tracks its value, position and remaining lifetime.</p>
+<p>Create a fresh record every time and discard it afterward, and unused data quickly piles up. Many runtimes reclaim that memory for future use. Programmers call this garbage collection, or GC.</p>
+<p>Collection takes time. For a regular hitch, line up the slow frames with the GC timeline. Perhaps there was no collection then and an autosave runs every few seconds instead. Timing alone can be misleading.</p>
+<p>If repeatedly creating numbers is expensive, think of table markers at a restaurant. When guests leave, the next group can use the same marker. Retire each number, then reset its value, position, color and animation when you need it again. That’s an object pool.</p>
+<p>Why not prepare ten thousand?</p>
+<p>Idle objects still take memory. Check how many numbers are normally visible at once before choosing how many to keep ready and what the maximum should be. Keeping objects around trades <strong>space for time</strong>. Recomputing cheap, rarely used data instead of storing it trades <strong>time for space</strong>.</p>
+<h2 id="part-8">My first request to AI would be to save wave three</h2>
+<p>Even if you’ve never programmed, you can investigate. Have AI add a way to return to wave three so you don’t replay the whole game after every change.</p>
+<blockquote>
+<p>Add a Replay Wave Three button to the test build. Fix enemy counts, positions and player skills. Add separate switches for damage numbers and glow. With numbers off, skip creating, updating and drawing both numbers and glow. Keep damage and enemy deaths identical. Record every frame time for two seconds before and after the skill, and flag the slowest frame. Preserve the original gameplay and quality settings so I can switch back for comparison.</p>
+</blockquote>
+<p>Use the same phone at a similar starting temperature. Repeat each test. Keep the first use separate from later casts so you don’t blame one-time loading on the effect.</p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Numbers and glow on</td>
+<td>Reproduce the hitch and record the slowest frame.</td>
+</tr>
+<tr>
+<td>Both off</td>
+<td>If little changes, restore them and check damage calculations and enemy removal in the same frame.</td>
+</tr>
+<tr>
+<td>Numbers on, glow off</td>
+<td>If this and the previous test run smoothly, investigate the glow. If the hitch returns, check number creation and animation.</td>
+</tr>
+</tbody></table>
+<p>Finally, turn off the tools and play from the start like a real player. Try again when the phone has warmed up. Can you make that dodge now?</p>
+<h2 id="part-9">Which WeChat dashboard charts are worth reading?</h2>
+<p>These four screenshots come from WeChat’s developer documentation. Interfaces change. The figures are examples, and our wave-three battle is hypothetical.</p>
+<h3>Before release, test on your own phone</h3>
+<p>On Android open a development or trial build, tap the menu in the upper right and find the performance panel under debugging. Players generally won’t see it in the release build.</p>
+<p><img loading="lazy" src="assets/inline/android-panel.png" alt="On-device FPS on the start screen"></p>
+<p><em>Source: WeChat’s <a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">device monitoring guide</a>.</em></p>
+<p>The panel says 60 FPS. Look at the bottom. The game hasn’t started. Play through to wave three with the panel on. Compare the frame rate before enemies close in and after the attack. A very brief freeze might never show up on the counter. Check the recorded frames.</p>
+<h3>After release, find out which phones struggle</h3>
+<p><img loading="lazy" src="assets/inline/performance-report.png" alt="WeChat performance report filtered by platform and device tier"></p>
+<p><em>Source: WeChat’s <a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-audit/perf-system-overview.html">performance dashboard guide</a>.</em></p>
+<p>Check the filters first. This view shows startup on high-end iOS devices. For combat stutter on inexpensive Android devices, switch to runtime performance, Android and the appropriate tier. Your new phone can’t speak for everyone.</p>
+<p>The dash in the last row, time to interactive, means there’s no displayed value. It doesn’t mean zero seconds. To report the earliest usable moment, see <a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start-reportScene.html">startup scene reporting</a> and report scene 7 with <code>wx.reportScene</code>.</p>
+<h3>To isolate a fight, have the game mark the scene</h3>
+<p>In the WeChat dashboard open Statistics → Basic data → Game log analysis → Runtime performance.</p>
+<p><img loading="lazy" src="assets/inline/runtime-fps.png" alt="Hourly average FPS in WeChat runtime analysis"></p>
+<p><em>Source: WeChat’s <a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-runtime-reportPerformanceScene.html">runtime scene reporting guide</a>.</em></p>
+<p>The chart on the right shows hourly average FPS. To compare the lobby and wave three, register the scenes and mark entry into each with <code>wx.getScenePerformanceManager</code>. For the tenth of a second when the skill fires, go back to the phone’s frame trace.</p>
+<h3>Where did the CPU time go? Read these two columns</h3>
+<p><img loading="lazy" src="assets/inline/cpu-profile.png" alt="Self Time and Total Time in the CPU profiler"></p>
+<p><em>Source: WeChat’s <a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">device monitoring guide</a>. This example uses JavaScript. In Unity, use the Unity Profiler for logic and Frame Debugger for batches.</em></p>
+<p>Suppose targeting takes 5 ms, including 4 ms in a pathfinding function. Total Time for targeting is 5 ms and Self Time is 1 ms. Those 4 ms are already in the 5. Add the two rows together and you’ll wrongly charge it 9 ms.</p>
+<h2 id="part-10">I’d hate to lose those hundred enemies</h2>
+<p>One more idea that might take very little code. If an enemy takes ten hits at once, apply all ten but show one total. Would that work?</p>
+<p>It depends on the fun. Someone who’s spent a whole run upgrading attack speed may be waiting for that cascade of numbers. Show them one total and those upgrades might feel wasted.</p>
+<p>I’d try keeping all ten numbers on the enemy they’re targeting, combining hits only on distant enemies. Then I’d give a fan of the genre two runs without telling them what changed and listen.</p>
+<p>A moment ago a hundred enemies had you completely surrounded. One attack later, the screen is clear. That’s why people play.</p>
+<p>If all I have to do is trim a hundred overlapping glows nobody can make out, I’m keeping every last enemy.</p>
+<p>What I really want is to watch my friend swipe left in wave three, squeeze through the crowd and nudge me without looking away from the screen. “Did you see that dodge?” I’d be grinning too. They pulled it off. We spent all that time chasing a few milliseconds so the game could keep up with their hand and let them have that moment.</p>
+</div><div class="end"><strong>Niu Ge</strong><button class="btn wxBtn" data-wx aria-label="WeChat"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>WeChat</span></button></div><a class="after" href="cost.en.html">Read next<strong>200 players for ¥100. Did you lose money?</strong></a></article></main><footer><div class="wrap"><a class="logo" href="index.en.html"><img src="assets/ox.svg" alt="" width="44" height="44">Niu Ge</a><span>© 2026 Niu Ge</span><a href="archive.en.html">Archive</a><a href="about.en.html">About me</a></div></footer><dialog id="wechat"><div class="dialogTop"><h2>WeChat</h2><button class="square" data-close aria-label="Close"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img class="avatar" src="assets/ox.svg" alt=""><strong lang="zh-CN">程序员牛哥</strong><p>Search for 程序员牛哥 under Official Accounts in WeChat.</p><button class="btn orange" id="copy">Copy account name</button><p aria-live="polite" id="feedback"></p></dialog>
+ <dialog id="search"><div class="dialogTop"><h2>Search articles</h2><button class="square" data-close aria-label="Close"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><label class="searchBar"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" placeholder="Search titles, topics or article text" aria-label="Search titles, topics or article text"></label><div id="hits" aria-live="polite"></div></dialog></body></html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja" data-page="start"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>起動待ちを短くして、早く遊べるようにするには · 牛哥のブログ</title><meta name="description" content="ロード中の10秒間、スマホは何をしているのか。麺を一杯注文する話から、分割や初期化を考える。"><link rel="alternate" hreflang="zh-CN" href="start.html"><link rel="alternate" hreflang="zh-TW" href="start.zh-TW.html"><link rel="alternate" hreflang="en" href="start.en.html"><link rel="alternate" hreflang="ja" href="start.ja.html"><link rel="icon" href="assets/ox.svg"><script>try{if(localStorage.getItem('ng-theme')==='dark')document.documentElement.dataset.theme='dark';}catch{}</script><link rel="stylesheet" href="styles.css?v=4"><script type="application/json" id="strings">{"open":"メニューを開く","collapse":"メニューを閉じる","copied":"コピーしました。WeChat で検索してください。","manual":"選択された名前をコピーしてください。","empty":"該当する記事がありません。別の言葉をお試しください。","error":"読み込めませんでした。閉じてからお試しください。","loading":"読み込み中…","invalid":"広告費は正の金額、人数は正の整数、収益は0以上で入力してください。金額は小数点以下2桁まで、各項目の上限は1兆です。","small":"0.01未満","even":"広告費をちょうど回収","profit":"広告費を引いた残り ","loss":"回収まであと ","unit":" 元","cac":"1人あたりの獲得費 ","arpu":"1人あたりの純収益 ","roas":"広告費用対効果（ROAS） ","searchFile":"search.ja.js"}</script><script defer src="app.js?v=4"></script></head>
+<body><header><div class="wrap bar"><a class="logo" href="index.ja.html"><img src="assets/ox.svg" alt="" width="44" height="44">牛哥のブログ</a><nav id="nav" aria-label="メインナビゲーション"><a href="index.ja.html" >ホーム</a><a href="archive.ja.html" aria-current="page">記事一覧</a><a href="tools.ja.html" >ツール</a><a href="about.ja.html" >自己紹介</a></nav><div class="actions"><button class="square" id="find" aria-label="記事を検索" title="記事を検索 ( / )"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button><details class="language"><summary title="言語を切り替え" aria-label="言語を切り替え · 日本語"><svg aria-hidden="true" class="ico globe" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9.25"/><ellipse cx="12" cy="12" rx="4" ry="9.25"/><path d="M3 12h18"/></svg><span>日本語</span></summary><div><a lang="zh-CN" hreflang="zh-CN" href="start.html" >简体中文</a><a lang="zh-TW" hreflang="zh-TW" href="start.zh-TW.html" >繁體中文</a><a lang="en" hreflang="en" href="start.en.html" >English</a><a lang="ja" hreflang="ja" href="start.ja.html" aria-current="true">日本語</a></div></details><button class="square" id="theme" aria-label="テーマを変更"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="btn wxBtn" data-wx aria-label="WeChat"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>WeChat</span></button><button class="square" id="menu" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="ico menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main><div class="progress"></div><article class="reader"><div class="meta"><span class="tag tag2">ゲーム技術</span><time>2026-12-17</time><span class="time"><svg aria-hidden="true" class="ico clock" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 分で読めます</span></div><h1>起動待ちを短くして、早く遊べるようにするには</h1><a href="about.ja.html" class="author"><img src="assets/ox.svg" width="34" alt="">牛哥のブログ</a><details class="toc"><summary>目次</summary><a href="#part-1">お客さんが頼んだのは麺を一杯だけ</a><a href="#part-2">少なく、後で、何回かに分けて</a><a href="#part-3">どこに時間がかかったのか</a></details><div class="prose"><p>ローグライクを作ったら、敵が増えた途端にカクつく。盛り上がったところで突然落ちる。しばらく遊ぶと、スマホで目玉焼きができそうなほど熱くなる。思い当たることはありませんか？</p>
+<p>ゲームを作って13年の古株です。牛哥と呼んでください。どれもパフォーマンスの問題です。難しそうな技術の話を、できるだけ身近な言葉で説明してみます。</p>
+<p>AI の時代の面白いところは、基本の仕組みさえつかめば、専門的な作業を AI に手伝ってもらえることです。僕の周りでも、少しかじっただけの人が大胆に試し、転びながらも製品を出しています。逆に、何でも知っている人が半年も企画を練り、作品はまだハードディスクの中、ということもあります。</p>
+<p>世の中、面白いものです。</p>
+<p>まずは<strong>ゲームの起動</strong>から。WeChat ミニゲームを作るなら、ここに時間をかける価値があります。</p>
+<p>以前、会社であるソフトの起動をものすごく速くしたことがありました。通りかかったマネージャーが冗談半分に言いました。</p>
+<blockquote>
+<p>「牛くん、これじゃ困るよ。こんなに早く開いたら、お客さんが高級なソフトだと思ってくれない。どうやって高く売るんだい？」</p>
+</blockquote>
+<p>思わず笑いました。でもミニゲームを開いた人は、僕が誰かも知りません。どうしてロード画面を十数秒も眺めてくれるでしょう。</p>
+<p><strong>おとなしくロードを待っているように見える間にも、プレイヤーはもう閉じようかと考えています。</strong></p>
+<p><img loading="lazy" src="assets/inline/01-%E5%90%AF%E5%8A%A8%E6%80%BB%E8%80%97%E6%97%B6%E5%88%86%E5%B8%83.png" alt="起動から最初の画面が出るまでの時間分布"></p>
+<p><em>起動から初回表示までの時間分布。出典は WeChat 開発ドキュメントの起動時系列と主要指標。</em></p>
+<h2 id="part-1">お客さんが頼んだのは麺を一杯だけ</h2>
+<p>なぜロードが遅いのか、食堂に置き換えてみましょう。</p>
+<p>お客さんが入ってきて、麺を一杯注文した。ところが店は、市場での仕入れが全部終わり、料理人が全員そろい、テーブルと椅子を一つ残らず拭き終わるまで、お湯を沸かしません。その頃にはお客さんは帰ってしまいます。</p>
+<p><img loading="lazy" src="assets/inline/02-%E5%AE%A2%E4%BA%BA%E7%82%B9%E4%B8%80%E7%A2%97%E9%9D%A2.jpg" alt="麺を一杯注文した客を待たせる例"></p>
+<p>初心者のゲームでよく見る光景です。最初のステージを始める前に、その先何十ステージ分ものマップ、敵、音楽、武器、エフェクトを全部読み込んでいる。</p>
+<p>ここで<strong>必要に応じた読み込み</strong>を試します。最初に必要なのが刀一本、敵3体、マップ1枚なら、それだけ先に出す。残りは遊び始めてから、処理に余裕のあるときに少しずつ運びます。</p>
+<h3>99％まで来たのに、なぜ動かない？</h3>
+<p>ダウンロードはロード作業の一部分です。</p>
+<p>通販で家具を買ったとします。玄関に箱が届いた瞬間、座れますか？　開封して説明書を読み、ネジを締め、置き場所に運ぶ必要があります。</p>
+<p><img loading="lazy" src="assets/inline/03-%E7%BD%91%E8%B4%AD%E5%AE%B6%E5%85%B7%E7%BB%84%E8%A3%85.jpg" alt="通販で届いた家具を組み立てる例"></p>
+<p>ゲームも同じで、ダウンロード後に圧縮を解き、デシリアライズし、画像をデコードしてテクスチャを転送し、ゲームオブジェクトを作ります。デシリアライズとは、ファイルに保存したデータをゲームが使える形に戻す作業です。</p>
+<p>進捗が一気に99％まで行って止まるのは、荷物が全部届いても、裏でせっせと家具を組み立てているからかもしれません。</p>
+<h2 id="part-2">少なく、後で、何回かに分けて</h2>
+<p><strong>一つ目、少なくする。</strong> 圧縮やパッケージ分割で、起動時に必要なダウンロードを減らします。</p>
+<p><strong>二つ目、後で運ぶ。</strong> 今すぐ使わないものは、必要になる頃に読み込みます。</p>
+<p><strong>三つ目、何回かに分ける。</strong> 初期化を1フレームに詰め込むと、CPU が間に合わず画面が止まります。</p>
+<p>原則は単純でも、落とし穴は細部にあります。</p>
+<p>画面上で幅100ピクセルのボタンに、幅1,024ピクセルのテクスチャが必要でしょうか。音声は圧縮したか。同じ素材を複数のパッケージに入れていないか。分ける単位は適切か。</p>
+<p>ダウンロード後の展開とデシリアライズに何秒かかるか。バックグラウンドで非同期にできる処理と、メインスレッドでしかできない処理はどれか。全部のオブジェクトを同じフレームで作る必要があるのか。</p>
+<p>キャッシュも確認します。昨日ダウンロードしたものを、なぜ今日も取りに行くのか。ゼロからのコールドスタートと、WeChat でメッセージを返した後の復帰は別々に計測していますか。</p>
+<p>自分の最新機種を会社の Wi-Fi につなげば2秒で起動する。でも、それが普段遊んでくれる人の体験を代表しているでしょうか。</p>
+<p><img loading="lazy" src="assets/inline/04-%E5%AE%89%E5%8D%93%E7%9C%9F%E6%9C%BA%E6%80%A7%E8%83%BD%E9%9D%A2%E6%9D%BF.png" alt="Android 実機で開いた WeChat の性能モニター"></p>
+<p><em>出典は WeChat 開発ドキュメントの実機性能モニター。</em></p>
+<p>初めてシェーダーをコンパイルするときの引っかかりは、事前にウォームアップしていますか。敵をまとめて出すとき、毎回破棄して作り直さず、オブジェクトプールで再利用できますか。</p>
+<p>非同期で読めば必ず滑らかになるのか。読み終わった処理が一斉にメインスレッドに戻って初期化すれば、やはり止まります。</p>
+<p>圧縮率も高いほど得とは限りません。回線が遅いときは助かるけれど、展開する CPU の仕事が増え、廉価な端末ではかえって遅くなる場合もあります。こうした選択がゲーム開発の面白いところです。</p>
+<h2 id="part-3">どこに時間がかかったのか</h2>
+<p>怖がらせたいわけではありません。現場で大事なのは、<strong>計測してからコードを変えること</strong>です。</p>
+<p>ダウンロードなのか、データの解析なのか。シェーダーのコンパイルか、メインスレッドの初期化か。Profiler で各工程に何百ミリ秒かかったかを見てみましょう。</p>
+<p><img loading="lazy" src="assets/inline/05-CPU%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E5%99%A8.png" alt="CPU Profiler の関数別の時間"></p>
+<p><em>Self Time は関数自身の時間、Total Time は呼び出した関数も含む時間。出典は WeChat の実機性能モニター。</em></p>
+<p>遅い場所を調べずに AI に最適化を頼むのは、診察もしないうちに医者から薬を山ほど渡されるようなものです。</p>
+<p>数字を見て、何を優先するか決め、変えたらもう一度測ります。</p>
+<p>一つだけ覚えてほしいのは、<strong>起動最適化のゴールは、プレイヤーが早く遊び始められること</strong>です。</p>
+<p>プログラマーが読み込み完了で仕事を終えた気になっても、プレイヤーはまだ反応を待っているかもしれません。</p>
+<p><img loading="lazy" src="assets/inline/06-%E5%A4%A7%E7%9B%98%E6%80%A7%E8%83%BD%E7%9B%91%E6%8E%A7%E6%8C%87%E6%A0%87.png" alt="性能ダッシュボードの指標例"></p>
+<p><em>下の2行はゲームの初期化完了と操作可能になるまでの時間。出典は WeChat 開発ドキュメントの全体性能モニター。</em></p>
+<hr>
+<p>ここに書いたのは僕が現場で覚えたことの一部です。必要に応じた読み込み、デシリアライズ、パッケージ分割、シェーダーのウォームアップ、オブジェクトプール、Profiler。自分のゲームでどう使うか AI に聞いてみてください。僕より詳しく説明してくれるかもしれません。</p>
+<p>昔なら何年もかけて出会った知識を、今は誰でも学んですぐ試せる。うれしいことです。</p>
+<p>少しでも役に立てば幸いです。個人で作っている皆さんの遠回りと夜更かしが減って、作品がたくさん売れますように。</p>
+<p>今もゲームを作っている古株のプログラマー、牛哥でした。また次回。</p>
+</div><div class="end"><strong>牛哥のブログ</strong><button class="btn wxBtn" data-wx aria-label="WeChat"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>WeChat</span></button></div><a class="after" href="fps.ja.html">次に読む<strong>PC では快適なのに、スマホでカクつくのはなぜ？</strong></a></article></main><footer><div class="wrap"><a class="logo" href="index.ja.html"><img src="assets/ox.svg" alt="" width="44" height="44">牛哥のブログ</a><span>© 2026 牛哥のブログ</span><a href="archive.ja.html">記事一覧</a><a href="about.ja.html">自己紹介</a></div></footer><dialog id="wechat"><div class="dialogTop"><h2>WeChat</h2><button class="square" data-close aria-label="閉じる"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img class="avatar" src="assets/ox.svg" alt=""><strong lang="zh-CN">程序员牛哥</strong><p>WeChat の公式アカウントで「程序员牛哥」を検索してください。</p><button class="btn orange" id="copy">アカウント名をコピー</button><p aria-live="polite" id="feedback"></p></dialog>
+ <dialog id="search"><div class="dialogTop"><h2>記事を検索</h2><button class="square" data-close aria-label="閉じる"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><label class="searchBar"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" placeholder="タイトル、分類、本文で検索" aria-label="タイトル、分類、本文で検索"></label><div id="hits" aria-live="polite"></div></dialog></body></html>
