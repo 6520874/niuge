@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>小游戏启动慢，怎么让玩家少等？ · 程序员牛哥</title><meta name="description" content="玩家盯着进度条的这十秒，手机到底在忙什么？从一碗面聊聊按需加载、分包和初始化。"><link rel="icon" href="assets/ox.svg"><script>try{if(localStorage.getItem('ng-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script><link rel="stylesheet" href="styles.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap bar"><a class="logo" href="index.html"><img src="assets/ox.svg" alt="" width="44" height="44">程序员牛哥</a><nav id="nav" aria-label="主导航"><a href="index.html" >首页</a><a href="archive.html" aria-current="page">文章归档</a><a href="tools.html" >工具箱</a><a href="about.html" >关于我</a></nav><div class="actions"><button class="square" id="find" aria-label="搜索文章" title="搜索文章 ( / )"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button><button class="square" id="theme" aria-label="切换深浅色"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="btn wxBtn" data-wx aria-label="关注公众号"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>关注公众号</span></button><button class="square" id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="ico menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main><div class="progress"></div><article class="reader"><div class="meta"><span class="tag tag2">游戏技术</span><time>2026-12-17</time><span class="time"><svg aria-hidden="true" class="ico clock" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>8 分钟阅读</span></div><h1>小游戏启动慢，怎么让玩家少等？</h1><a href="about.html" class="author"><img src="assets/ox.svg" width="34" alt="">程序员牛哥</a><details class="toc"><summary>文章目录</summary><a href="#part-1">客人进来，就点了一碗面</a><a href="#part-2">少拿、晚拿、分批干</a><a href="#part-3">到底慢在哪儿？</a></details><div class="prose"><p>为什么你做了个肉鸽游戏，怪一多就开始卡？玩家玩得正起劲，啪一下闪退了？还有人玩你的游戏，玩着玩着，手机烫得都快能煎鸡蛋了？</p>
+<p>干了 13 年游戏开发，我算个老牛马了，叫我牛哥就行。这些让人头疼的毛病，说到底都绕不开性能优化。接下来的内容，我想尽量用大白话，把这些听着挺唬人的技术问题讲明白。</p>
+<p>我觉得现在这个 AI 时代特别有意思。你不用先把自己熬成技术专家，只要把底层那点道理弄明白，剩下的很多专业活，直接丢给 AI 就能干。</p>
+<p>我身边有一类人特别好玩，恰恰是那些只懂“半桶子水”的。他们懂的真不算多，但敢动手、敢瞎试，跌跌撞撞反而把产品做出来了。反倒是有些人满腹经纶，方案研究了半年，产品到现在还躺在硬盘里。</p>
+<p>现实有时候就是这么荒诞。</p>
+<p>咱们先从<strong>游戏启动</strong>聊起。做微信小游戏，启动加载这块儿，真的值得多花点心思。</p>
+<p>以前我在公司上班的时候，有回把一个软件的启动速度优化得飞快。旁边一位经理路过，半开玩笑跟我说：</p>
+<blockquote>
+<p>“小牛，你这样不行啊。你打开这么快，客户觉得咱们这软件不高级，怎么卖高价？”</p>
+</blockquote>
+<p>我当时听完直乐。但做小游戏可千万别这么想。玩家连你是谁都不知道，凭什么对着加载页等你十几秒？</p>
+<p><strong>你以为他在老老实实等游戏加载，其实他正在决定，要不要直接放弃你的游戏。</strong></p>
+<p><img loading="lazy" src="assets/inline/01-%E5%90%AF%E5%8A%A8%E6%80%BB%E8%80%97%E6%97%B6%E5%88%86%E5%B8%83.png" alt="启动到首屏显示的耗时分布"></p><p><em>启动到首屏显示的耗时分布（图源：微信开放文档《启动时序与关键指标》）</em></p>
+<h2 id="part-1">客人进来，就点了一碗面</h2>
+<p>游戏为什么老是加载慢？打个比方你就懂了。</p>
+<p>你开了家饭店，客人推门进来，就点了一碗面。结果你非要等菜市场的食材全采购回来、所有厨师到齐、店里每张桌椅都擦干净，才肯点火给人家下这一碗面。等你忙活完，客人早跑了。</p>
+<p><img loading="lazy" src="assets/inline/02-%E5%AE%A2%E4%BA%BA%E7%82%B9%E4%B8%80%E7%A2%97%E9%9D%A2.jpg" alt="客人点一碗面的漫画对比"></p>
+<p>很多新手做游戏，干的就是这事儿。第一关还没开打，就把后面几十关的地图、怪物、音乐、武器、特效一股脑全加载进来了。</p>
+<p>解决办法其实就四个字：<strong>按需加载</strong>。第一关只需要一把刀、三只怪、一张地图，那就先把这几样端上去。剩下的资源，等玩家玩起来了，再找空档慢慢往里搬。</p>
+<h3>都加载到 99% 了，怎么还卡在那儿不动？</h3>
+<p>还有个常见的误区：很多人觉得“加载”就是“下载”。其实这是两码事。</p>
+<p>你在网上买了套家具，快递送到家门口，你能一屁股直接坐上去吗？不能吧，你还得拆箱、看图纸、拧螺丝、摆到位。</p>
+<p><img loading="lazy" src="assets/inline/03-%E7%BD%91%E8%B4%AD%E5%AE%B6%E5%85%B7%E7%BB%84%E8%A3%85.jpg" alt="网购家具组装的漫画对比"></p>
+<p>游戏也一样。资源文件从网上拉下来只是第一步，后面还得解压、反序列化、把图片解码、上传纹理，再把一个个游戏对象建出来。反序列化，说白了，就是把文件里存着的死数据读出来，还原成游戏里能跑能动的东西。</p>
+<p>所以不少游戏进度条刷刷冲到 99%，然后就在那儿卡半天。东西其实早下完了，程序正满头大汗在后台“组装家具”呢。</p>
+<h2 id="part-2">少拿、晚拿、分批干</h2>
+<p>这么一拆，启动优化的基本思路其实挺朴素的，就三条。</p>
+<p>**第一，少拿。**该压缩的压缩，该分包的分包，启动这一步尽量少让玩家下东西。</p>
+<p>**第二，晚拿。**就是刚才说的按需加载，玩家眼下根本用不着的，急着搬出来干嘛？</p>
+<p>**第三，分批干。**别把一大堆初始化的活全塞在同一帧里。CPU 也是有脾气的，一瞬间压下来这么多活，它干不过来，画面自然就卡住了。</p>
+<p>道理简单，但真下手干起来，坑都藏在细节里。</p>
+<p>举几个我常碰见的例子。一个在屏幕上才 100 像素宽的小按钮，非要给它塞一张 1024 像素宽的大贴图，图啥呢？音频有没有压过？同一个资源是不是不小心打进包里好几份？分包拆得合不合理？</p>
+<p>资源下完之后，解压和反序列化到底吃了多少时间？哪些活能放后台异步干，哪些又躲不开、必须在主线程上做？那么多游戏对象，真有必要在同一帧里一口气全生出来吗？</p>
+<p>还有资源缓存。玩家昨天明明已经下过一遍的东西，怎么今天点进来又要重新下？冷启动和热启动分没分开看？游戏从头冷冷清清跑一遍，跟切到微信回个消息再切回来接着玩，等的时间肯定不一样。</p>
+<p>还有个很容易被忽略的地方：你拿着自己的旗舰手机，连着公司的 Wi-Fi，测出来两秒进游戏，觉得挺快的，可这真能代表普通玩家的真实体验吗？</p>
+<p><img loading="lazy" src="assets/inline/04-%E5%AE%89%E5%8D%93%E7%9C%9F%E6%9C%BA%E6%80%A7%E8%83%BD%E9%9D%A2%E6%9D%BF.png" alt="微信小游戏安卓真机性能面板"></p><p><em>微信小游戏安卓真机性能面板（图源：微信开放文档《真机性能监控工具》）</em></p>
+<p>还有一些问题藏得更深。比如 Shader（着色器）第一次编译的时候往往会顿一下，你有没有提前做预热？同屏刷一大堆怪的时候，有没有上对象池，把用过的怪物对象留着下次用，而不是反复销毁、反复新建？</p>
+<p>再多问两句：用了异步加载，就一定不卡吗？不一定。要是异步读完以后，又一窝蜂全涌回主线程做初始化，照样卡。</p>
+<p>那压缩率拉得越高，就一定越划算吗？也不一定。网速慢的时候确实省了下载时间，可解压的时候 CPU 得多干活，低端机反而可能更慢。性能优化到处都是这种取舍，哪有完美答案，不过做游戏有意思也就在这儿。</p>
+<h2 id="part-3">到底慢在哪儿？</h2>
+<p>讲了这么多细节，倒不是想吓唬谁。真正在一线做优化，没人靠拍脑袋硬改，老老实实<strong>先测数据，再动代码</strong>。</p>
+<p>到底是下载卡住了，还是资源解析太慢？是 Shader 编译拖了后腿，还是主线程初始化堆太满？先拿 Profiler（性能分析器）挂上去看一眼，每个阶段到底花了几百毫秒，清清楚楚。</p>
+<p><img loading="lazy" src="assets/inline/05-CPU%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E5%99%A8.png" alt="CPU Profiler 性能分析器视图"></p><p><em>Self Time 是函数自身耗时，Total Time 包含调用其他函数的时间（图源：《真机性能监控工具》）</em></p>
+<p>你连慢在哪儿都没搞清楚，就直接让 AI 帮你优化。这跟去医院什么检查都不做，医生看你一眼就开一兜药，有什么区别？</p>
+<p>性能优化真不是玄学，靠的不是猜，是看数据、做取舍，改完再测一遍。</p>
+<p>最后只留一句话，挺值得记在心里：<strong>启动优化的本质，不是让玩家尽快加载完，而是让玩家尽快玩起来。</strong></p>
+<p>听着差不多，背后的思路完全是两回事。一个是站在程序员的角度交差，一个是站在玩家的角度留人。</p>
+<p><img loading="lazy" src="assets/inline/06-%E5%A4%A7%E7%9B%98%E6%80%A7%E8%83%BD%E7%9B%91%E6%8E%A7%E6%8C%87%E6%A0%87.png" alt="大盘性能监控示例指标表"></p><p><em>最后两行分别记录“游戏初始化完成”和“游戏可交互耗时”（图源：微信开放文档《大盘性能监控》）</em></p>
+<hr>
+<p>今天聊的这些，只是我这些年做游戏攒下的一点土经验，肯定不够全。你可以把文章里提到的按需加载、反序列化、分包、Shader 预热、对象池、Profiler 这些词直接丢给 AI，让它结合你自己的项目细拆，保不齐讲得比我还透。</p>
+<p>我也挺开心的。以前要摸爬滚打好多年才能接触到的东西，现在普通人也能拿起来就学、学完就用。</p>
+<p>希望能帮上点忙。也祝各位做独立游戏的朋友少踩坑，少熬夜，做出来的游戏都能大卖。</p>
+<p>我是牛哥，一个还在做游戏的老程序员。咱们下期再见。</p>
+</div><div class="end"><strong>程序员牛哥</strong><button class="btn wxBtn" data-wx aria-label="关注公众号"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>关注公众号</span></button></div><a class="after" href="fps.html">继续阅读<strong>电脑上很流畅，一到手机上就卡？</strong></a></article></main><footer><div class="wrap"><a class="logo" href="index.html"><img src="assets/ox.svg" alt="" width="44" height="44">程序员牛哥</a><span>© 2026 程序员牛哥</span><a href="archive.html">文章归档</a><a href="about.html">关于我</a></div></footer><dialog id="wechat"><div class="dialogTop"><h2>关注公众号</h2><button class="square" data-close aria-label="关闭"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img class="avatar" src="assets/ox.svg" alt=""><strong>程序员牛哥</strong><p>打开微信，搜索「程序员牛哥」，<br>在公众号里找到我。</p><button class="btn orange" id="copy">复制公众号名称</button><p aria-live="polite" id="feedback"></p></dialog>
+<dialog id="search"><div class="dialogTop"><h2>搜索文章</h2><button class="square" data-close aria-label="关闭"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><label class="searchBar"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" placeholder="搜索标题、分类或正文" aria-label="搜索标题、分类或正文"></label><div id="hits" aria-live="polite"></div></dialog></body></html>

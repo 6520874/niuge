@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>电脑上很流畅，一到手机上就卡？ · 程序员牛哥</title><meta name="description" content="一百只怪、一串伤害数字和一次没躲过去的大招。跟着这一帧，查查手机到底卡在哪儿。"><link rel="icon" href="assets/ox.svg"><script>try{if(localStorage.getItem('ng-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script><link rel="stylesheet" href="styles.css"><script defer src="app.js"></script></head>
+<body><header><div class="wrap bar"><a class="logo" href="index.html"><img src="assets/ox.svg" alt="" width="44" height="44">程序员牛哥</a><nav id="nav" aria-label="主导航"><a href="index.html" >首页</a><a href="archive.html" aria-current="page">文章归档</a><a href="tools.html" >工具箱</a><a href="about.html" >关于我</a></nav><div class="actions"><button class="square" id="find" aria-label="搜索文章" title="搜索文章 ( / )"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button><button class="square" id="theme" aria-label="切换深浅色"><svg aria-hidden="true" class="ico moon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M20.8 14.3A9 9 0 0 1 9.7 3.2 9 9 0 1 0 20.8 14.3Z"/></svg><svg aria-hidden="true" class="ico sun" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg></button><button class="btn wxBtn" data-wx aria-label="关注公众号"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>关注公众号</span></button><button class="square" id="menu" aria-label="展开导航" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" class="ico menu" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main><div class="progress"></div><article class="reader"><div class="meta"><span class="tag tag2">游戏技术</span><time>2026-12-13</time><span class="time"><svg aria-hidden="true" class="ico clock" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>17 分钟阅读</span></div><h1>电脑上很流畅，一到手机上就卡？</h1><a href="about.html" class="author"><img src="assets/ox.svg" width="34" alt="">程序员牛哥</a><details class="toc"><summary>文章目录</summary><a href="#part-1">01 帧率和帧耗时，平均 59.5 帧怎么还会卡？</a><a href="#part-2">02 启动速度，玩家点了三下“开始游戏”</a><a href="#part-3">03 CPU，一百只怪每秒要挑几次对手？</a><a href="#part-4">04 Draw Call，一百个数字能不能一起画？</a><a href="#part-5">05 GPU，眼前明明只有一片光，手机到底画了几遍？</a><a href="#part-6">06 内存，几百 KB 的图片，怎么一用就占了十几兆？</a><a href="#part-7">07 GC，数字已经消失了，手机怎么还在忙？</a><a href="#part-8">真要动手，我会先请 AI 帮我留住第三波</a><a href="#part-9">微信小游戏后台，哪几张图值得看？</a><a href="#part-10">那一百只怪，我舍不得删</a></details><div class="prose"><p>假设你用 AI 做了一款割草游戏。就是那种满屏都是怪，一招下去能清掉一大片的游戏。</p>
+<p>电脑上玩得挺痛快。拿手机扫个码，前两波怪也没什么问题。到了第三波，一百只怪围上来，你往左一躲，顺手放了个大招。画面突然停了一下。等它动起来，血条已经掉了一半。</p>
+<p>怪太多了？</p>
+<p>我做了 13 年游戏开发，碰到这种情况，我想先试试把怪物头顶飘出来的伤害数字关掉。</p>
+<p>怪还是那一百只，该扣多少血照扣。假如这回顺了，你想想，刚才要是直接让 AI 把怪砍掉一半，割草游戏最好玩的地方，是不是也让你给优化掉了？</p>
+<p>我也不敢说就是数字惹的祸。让我在意的是，<strong>一百只怪围上来的时候，游戏还跑得动。偏偏一出手，就卡了。</strong> 那我就想看看，出手的这一瞬间，手机突然多做了哪些事。</p>
+<p>你跟 AI 说一句“打中以后，怪物头顶跳一个数字，暴击的字放大一点，发个光，再慢慢飘走”，这个功能很快就能做出来。可一招打中一百只怪，手机得赶在下一幅画面出来之前，算好这一百笔伤害，还得把数字画到各自的位置上。</p>
+<p><strong>AI 降低了游戏开发的门槛，但没有降低游戏运行时的硬件成本。</strong></p>
+<p>电脑上跑得顺，可能是这点活儿，电脑来得及干完。换到手机上，处理器、散热条件都变了，游戏还要在微信里运行。哪怕同一部手机，刚拿起来玩，跟机身已经发烫时玩，表现也可能差一截。温度高了，手机为了控制发热，会给处理器降速。</p>
+<p>那手机到底有多赶？</p>
+<h2 id="part-1">01 帧率和帧耗时，平均 59.5 帧怎么还会卡？</h2>
+<p>小时候在课本的页脚画小人，每一页让他的腿往前迈一点，拿拇指一翻，小人就跑起来了。游戏里，每一幅画面叫一帧。一秒钟能显示多少帧，就是帧率，常写成 FPS。单独看某一帧花了多久，就是帧耗时。</p>
+<p>假如你翻到中间，手指停了一下，小人就会顿一下。哪怕后面翻得再快，刚才那一下你还是看得见。</p>
+<table>
+<thead>
+<tr>
+<th>想让画面多流畅</th>
+<th align="right">留给每一帧的时间</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>每秒 30 帧</td>
+<td align="right">约 33.3 毫秒</td>
+</tr>
+<tr>
+<td>每秒 60 帧</td>
+<td align="right">约 16.7 毫秒</td>
+</tr>
+<tr>
+<td>每秒 120 帧</td>
+<td align="right">约 8.3 毫秒</td>
+</tr>
+</tbody></table>
+<p>一秒有 1,000 毫秒。按每秒 60 帧算，一幅画面要是在屏幕上停了 100 毫秒，也就是十分之一秒，平时这点时间都够放六幅画面了。</p>
+<p><img loading="lazy" src="assets/inline/frames.png" alt="在相同的 100 毫秒内，稳定时能显示六幅画面，卡住时只显示了一幅"></p>
+<p><em>计算示例。假设 10 秒里有 594 帧各用 1/60 秒，另有一帧用了 100 毫秒。总共 595 帧，平均每秒 59.5 帧。</em></p>
+<p>同样是等十分之一秒，在大厅里开宝箱，我多半注意不到。可要是刚好赶上我往左躲，手指已经划出去了，屏幕上的人还站在原地，这一下就很要命。</p>
+<p>所以玩家说卡，我最想听到的补充是，“第三波怪围上来，第一次放大招的时候卡，第二次放就好了。”有了这句话，我会先去查第一次放技能时，游戏临时准备了什么。</p>
+<h2 id="part-2">02 启动速度，玩家点了三下“开始游戏”</h2>
+<p>还有一种卡，第一只怪都没见着就发生了。</p>
+<p>点开小游戏，很快出来一张漂亮的封面。进度条走完，“开始游戏”也出现了。你连点三下，没反应。</p>
+<p>这时候，做游戏的人和玩游戏的人，手里像是各拿了一块秒表。一个看到画面就按了停，另一个还在等按钮有反应。</p>
+<p>我会从点开小游戏那一刻开始，记下两个时间。第一幅画面什么时候出来？最早什么时候点一下，游戏真能响应？如果进了大厅还要再等一阵子才能走动，进战斗这段也单独记下来。</p>
+<p><img loading="lazy" src="assets/inline/startup-distribution.png" alt="微信小游戏数据助手中的启动耗时趋势和耗时分布"></p>
+<p><em>微信开放文档<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start.html">《启动时序与关键指标》</a>中的历史示例。这里统计到首屏显示，后面按钮还要等多久，得另外测。</em></p>
+<p>看右图最后那根小柱子，标着「10+s」。这组样本里，有 5.2% 的启动耗时落在十秒以上这一栏。换算一下，大约每二十次就有一次。</p>
+<p>留意图里还有个选项叫「是否下载代码包」。代码包里装着运行游戏需要的程序等文件。你在同一台手机上测了一下午，好多东西已经存下来了。新玩家第一次进来，还得现下。</p>
+<p>要缩短这段等待，我会翻一遍启动时下载的东西。第一关就得听第九十九关的背景音乐吗？后面的关卡可以分开打包。比如玩家快打完第一关时，游戏就可以在后台下载第二关的内容。</p>
+<p>有一样东西我倒愿意早点准备。假如一进战斗就得显示伤害数字，等玩家头一回出手才去加载字体，刚才省下来的时间，很可能又让他在第一招里等回去了。</p>
+<h2 id="part-3">03 CPU，一百只怪每秒要挑几次对手？</h2>
+<p>回到第三波。场上有你，还有你召唤出来帮忙的小伙伴。一只怪往前走，追谁、怎么绕过障碍物、刚才那一下有没有打中，这些事都得算。手机里负责处理这些游戏逻辑的，主要是中央处理器，也就是 CPU。</p>
+<p>假设每只怪每一帧都重新挑一次离自己最近的对手。100 只怪，每秒 60 帧，一秒就要挑 6,000 次。</p>
+<p>6,000 次听着挺吓人。可要是每次只比较两个距离，这点计算量对手机来说可能很轻松。如果每次都得把几十个目标挨个看一遍，挑完还要重新找路，那花的时间就不一样了。</p>
+<p>得先量一量。假如时间真花在反复挑对手上，我会先拿远处的怪试试。让它们继续朝原来的目标走，每隔 0.2 秒再看一眼，有没有谁离得更近。</p>
+<p>按同样的 100 只怪算，每只一秒挑 5 次，加起来就是 500 次。<strong>怪照样每帧往前走，只是少改了几次主意。</strong></p>
+<p>这儿还有个小坑。要是它们同时看表，每隔 0.2 秒，还是一百只怪一起忙。我会让它们分几拨，错开来算。把可以晚一点做的工作分散到几帧里，开发里叫分帧处理。</p>
+<p>至于扑到跟前那一下有没有打中，我可不敢让它也等 0.2 秒。玩家明明躲开了还掉血，换我玩，我也觉得冤。</p>
+<h2 id="part-4">04 Draw Call，一百个数字能不能一起画？</h2>
+<p>怪挨了打，头顶要冒出一排数字。这里还有一份容易漏算的工作。</p>
+<p>手机里有个擅长画图的处理器，叫图形处理器，简称 GPU。简单理解，CPU 先把哪些东西要画、用什么画法安排好，再把绘制任务交给 GPU。提交一次这样的绘制任务，叫一次 Draw Call。</p>
+<p>你开家餐厅，一百盘菜，服务员一趟端一盘，得跑一百趟。拿个托盘，能一起送的捎上，来回跑的次数就少了。游戏里把能一起画的东西凑成一批，叫合批。</p>
+<p>比如屏幕上跳出来的“128”和“256”，都用到了数字 2。把 0 到 9 的字形排在同一张大图上，需要哪个就取哪一块，这张大图叫图集。如果这些数字还共用同一套绘制设置，开发里叫共用材质，那游戏引擎就更有机会把它们一起画。</p>
+<p>到底能合成几批，还得看实际的绘制顺序。比如两个数字中间夹了一层必须先画的特效，顺序不能换，这一批就可能拆开。所以看见屏幕上有一百个数字，我也说不出到底用了多少次 Draw Call。</p>
+<p>就算服务员一趟全端来了，后厨该做的菜还得做。</p>
+<h2 id="part-5">05 GPU，眼前明明只有一片光，手机到底画了几遍？</h2>
+<p>给每个数字垫一团半透明的光，单独看挺漂亮。怪物挤在一起，一百团光叠在屏幕中间，最后你只看见白花花的一片。</p>
+<p>把这片光放大，看屏幕上的一个小点。这个小点叫像素。</p>
+<p><img loading="lazy" src="assets/inline/overdraw.png" alt="三片半透明圆形相叠，三个红点分别被覆盖一次、两次和三次"></p>
+<p><em>示意图。只算这三层半透明的光，左边的红点被盖了一次，正中间的红点被盖了三次。</em></p>
+<p>光是半透明的，底下的颜色还得透出来一点。画第二层时，GPU 要把新颜色跟原来的颜色混在一起。第三层盖上来，再混一次。同一个位置反复画，叫过度绘制，英文是 Overdraw。</p>
+<p>现在就能分清两件事了。哪怕 CPU 一次就把三团光都交代完了，GPU 还是可能在中间那个点上画三遍。</p>
+<p>我会把刚才关掉的数字重新打开，这次<strong>只关数字背后的光</strong>。如果画面明显顺了，就试着把光缩小一圈，或者只给暴击留着。</p>
+<p>这就能断定 GPU 忙不过来了吗？还差一步。关掉光晕，CPU 也可能少安排了几次绘制任务。要分清是哪边省下了时间，还得分别看两边的耗时。</p>
+<h2 id="part-6">06 内存，几百 KB 的图片，怎么一用就占了十几兆？</h2>
+<p>假如你让 AI 画了一张光晕图，中间一团亮，四周大部分是透明的。存成 PNG 文件，只有几百 KB。</p>
+<p>文件小，下载起来是挺快。游戏要拿它画图的时候，手机还得留出一块地方，方便随时查到图上每个点的颜色和透明度。这就用到了运行内存。</p>
+<p>拿一张方格纸来说。你跟我说一句“所有格子都是白的”，我就知道整张纸什么样了。可我要给每一格都记一个颜色，有多少格，就得留多少个位置。</p>
+<p>假设这张图横竖各有 2,048 个像素。用一种常见的未压缩格式 RGBA32 来存，每个点的红、绿、蓝和透明度各占 1 字节，加起来 4 字节。就算这个点完全透明，也得给它留位置。</p>
+<table>
+<thead>
+<tr>
+<th>图片尺寸</th>
+<th align="right">只算一份未压缩图像</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2048 × 2048</td>
+<td align="right">16 MiB</td>
+</tr>
+<tr>
+<td>1024 × 1024</td>
+<td align="right">4 MiB</td>
+</tr>
+<tr>
+<td>512 × 512</td>
+<td align="right">1 MiB</td>
+</tr>
+</tbody></table>
+<p><em>第一行的算法是 2,048 × 2,048 × 4 字节，等于 16 MiB。1 MiB 是 1,048,576 字节。实际占用还跟手机使用的压缩格式、有没有保留额外副本等有关。</em></p>
+<p>如果这团光在手机上就指甲盖那么大，我会把 512 的版本放回游戏里，拿手机看一眼。要是看不出区别，按表里这个算法，光这一张就能省下 15 MiB。</p>
+<p>前面那一百团光怎么算？要是它们共用同一份图片，就不用把这 16 MiB 乘上一百。<strong>同一张图，内存里可以只放一份，屏幕上却能画一百遍。</strong></p>
+<p>所以，想少占内存，可以试着把原图做小。想让屏幕中间少画几遍，就得看看有多少团光叠在一起。即使把原图缩小到 512，只要它在屏幕上还铺得那么大，重叠的地方就没少。</p>
+<h2 id="part-7">07 GC，数字已经消失了，手机怎么还在忙？</h2>
+<p>一个伤害数字在屏幕上待半秒就飘走了。为了让它动起来，程序得记着它显示多少、飘到哪儿了、还剩多久消失。</p>
+<p>如果每次都新建一份这样的记录，用完就丢，很快就会攒下一批程序已经用不着的数据。在很多游戏的运行环境里，有一套机制会把这部分内存收回来，留给以后用。程序员管它叫垃圾回收，简称 GC。</p>
+<p>回收也要花时间。假如游戏隔几秒顿一下，我会把卡住的时刻和回收记录摆在一起看。也许那会儿压根没发生回收，倒是游戏每隔几秒就在自动存档。光凭“隔一会儿卡一下”，很容易猜错。</p>
+<p>如果查下来，反复创建伤害数字确实带来了负担，可以像餐厅用桌号牌那样。客人走了，把牌子收回来，下一桌接着用。游戏里也是，数字飘完先收起来，下次换掉数值，重置位置、颜色和动画，再拿出来。这叫对象池。</p>
+<p>那干脆提前备一万个，行不行？</p>
+<p>这一万个闲着也占内存。我会看看平常同一时刻有多少个数字留在屏幕上，再决定常备多少，最多留多少。多占一点内存，换来下次少花点准备时间，叫<strong>空间换时间</strong>。反过来，偶尔才用一次、算起来又很快的数据，用完就不留了，下次花点时间重算，叫<strong>时间换空间</strong>。</p>
+<h2 id="part-8">真要动手，我会先请 AI 帮我留住第三波</h2>
+<p>如果你没写过代码，照样能做这次排查。先让 AI 帮你做一个能反复回到第三波的测试入口。省得改一次，就要从第一关重新打起。</p>
+<blockquote>
+<p>请给测试版加一个“重玩第三波”的按钮，固定怪物的数量、位置和角色的技能。再加两个能单独控制的开关，一个管伤害数字，一个管数字背后的光晕。关掉数字时，跳过数字和光晕的创建、更新和绘制。无论开关怎么切，伤害照算，怪物照常死亡。请记录放技能前后各两秒，每一帧花了多长时间，标出最慢的那一帧。保留原来的玩法和画质，方便我随时切回去对照。</p>
+</blockquote>
+<p>用同一部手机，尽量让每轮开始时的机身温度差不多。每种情况多试几次。头一次放技能和后面几次分开记，免得把第一次加载的时间也算到特效头上。</p>
+<table>
+<thead>
+<tr>
+<th>怎么试</th>
+<th>接下来怎么看</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数字和光晕都开着</td>
+<td>先确认能重复遇到那一下卡顿，记下最慢一帧用了多久。</td>
+</tr>
+<tr>
+<td>数字连同光晕一起关掉</td>
+<td>如果几乎没变化，先把数字放回去，查同一刻发生的伤害计算、怪物退场等工作。</td>
+</tr>
+<tr>
+<td>数字打开，只关光晕</td>
+<td>如果上轮变顺了，这轮也顺，优先查光晕。如果这轮又卡了，接着查数字的创建和动画。</td>
+</tr>
+</tbody></table>
+<p>最后我会关掉测试工具，按玩家平常的玩法，从第一关一路打到第三波。手机玩热了，再试一次。这回能不能顺顺当当地躲过那一下，这时候心里才有数。</p>
+<h2 id="part-9">微信小游戏后台，哪几张图值得看？</h2>
+<p>下面四张截图都出自微信开放文档。界面会随版本变化，数字仅供示例，前面讲的第三波战斗是个假设。</p>
+<h3>游戏还没上线，先在自己的手机上看</h3>
+<p>用安卓手机打开小游戏开发版或体验版，点右上角的「…」，在调试选项里找性能监控面板。普通玩家打开的正式版里一般看不到这个入口。</p>
+<p><img loading="lazy" src="assets/inline/android-panel.png" alt="安卓微信小游戏真机性能面板，显示开始界面当时的帧率"></p>
+<p><em>图源为微信开放文档<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">《真机性能监控工具》</a>。</em></p>
+<p>右边写着 60 FPS。再看看画面下方，游戏还没开始呢。开着面板打到第三波，看怪物围上来之前和放大招之后，帧率有没有明显变化。特别短的一次停顿，面板上的数字可能来不及反映，要回头查逐帧记录。</p>
+<h3>已经上线，看看哪些手机上的玩家更吃力</h3>
+<p><img loading="lazy" src="assets/inline/performance-report.png" alt="微信小游戏性能报告，可切换平台和机型档位"></p>
+<p><em>图源为微信开放文档<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-audit/perf-system-overview.html">《大盘性能监控》</a>。</em></p>
+<p>先看选中了谁。这张图选的是 iOS、高档机，正在看启动性能。要查安卓低端机打起来卡，就切到「运行性能」，再选 Android 和对应的机型档位。别拿自己手里那部新手机替所有玩家下结论。</p>
+<p>这张表最后一行「游戏可交互耗时」是个横杠。它表示这里没显示数值，不能读成零秒。想记录玩家最早能操作的时间，可以让负责接入的开发者参考<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start-reportScene.html">启动场景上报</a>，用 <code>wx.reportScene</code> 上报场景 7。</p>
+<h3>想知道哪一场战斗卡，先让游戏把场次记下来</h3>
+<p>在微信公众平台打开「统计 → 基础数据 → 游戏日志分析 → 游戏运行时性能」。</p>
+<p><img loading="lazy" src="assets/inline/runtime-fps.png" alt="微信小游戏运行时性能分析，右侧按小时展示平均帧率"></p>
+<p><em>图源为微信开放文档<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-runtime-reportPerformanceScene.html">《小游戏运行性能场景上报》</a>。</em></p>
+<p>右图选的是「每小时」和「Fps均值」。它能帮你发现哪个时段表现有变化。要是想把大厅和第三波战斗分开比较，还得事先在后台登记场景，让游戏进入对应场景时做个标记。开发者可以按上面的官方文档接入 <code>wx.getScenePerformanceManager</code>。要查放大招的那十分之一秒，还是得看手机上录下的那几帧。</p>
+<h3>要查 CPU 的时间花在哪儿，看看这两列</h3>
+<p><img loading="lazy" src="assets/inline/cpu-profile.png" alt="开发者工具里的 CPU 耗时明细，列出 Self Time 和 Total Time"></p>
+<p><em>图源为微信开放文档<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">《真机性能监控工具》</a>。这是 JavaScript 代码的分析示例。用 Unity 开发的朋友可以用 Unity Profiler 查游戏逻辑，用 Frame Debugger 看绘制任务分成了几批。</em></p>
+<p>这张图看着有点劝退。先看左边两列就够了。假设“挑对手”总共花了 5 毫秒，其中调用了“找路线”这一步，花了 4 毫秒。那“挑对手”这一行，连帮忙的时间一起算，Total Time 是 5 毫秒。只算自己干的活儿，Self Time 是 1 毫秒。</p>
+<p>那 4 毫秒已经算在 5 毫秒里面了。你要是把两行加起来，算成 9 毫秒，就冤枉它了。</p>
+<h2 id="part-10">那一百只怪，我舍不得删</h2>
+<p>还有个办法，甚至用不着改多少程序。同一只怪一瞬间挨了十下，伤害照算十次，头顶只跳一个合计数，行不行？</p>
+<p>得看你这游戏好玩在哪儿。要是玩家辛辛苦苦把攻速升满，就盼着看那一串数字往外蹦，你给他合成一个，手机倒是轻松了，他可能觉得这几级白升了。</p>
+<p>换我来做，我会先试试让盯着打的那只怪照样跳十下，远处的小怪再合并显示。然后找个喜欢这类游戏的朋友玩两局，先不告诉他我改了什么，听听他怎么说。</p>
+<p>割草游戏好玩的地方，就是刚才还被一百只怪围得水泄不通，一招下去，眼前空了。</p>
+<p>要是最后只需要把那一百团叠在一起、谁也看不清的光晕收一收，那一百只怪，我一只都舍不得删。</p>
+<p>我最想看到的，是那位朋友打到第三波，手指往左一划，刚好从怪群里钻了出来。他眼睛还盯着屏幕，拿胳膊碰了碰我，说：“哎，看见没？我刚才那一下躲得漂亮吧？”我大概也会跟着乐。那一下，确实是他躲得漂亮。咱们花了那么多工夫去抠那几毫秒，就是为了让游戏跟得上他的手，别耽误了他。</p>
+</div><div class="end"><strong>程序员牛哥</strong><button class="btn wxBtn" data-wx aria-label="关注公众号"><svg aria-hidden="true" class="ico wx" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path stroke="none" fill="currentColor" fill-rule="evenodd" d="M9.4 2C4.4 2 .6 5.3.6 9.3c0 2.3 1.2 4.3 3.3 5.8l-.8 2.8 3.2-1.6q1.7.45 2.7.32C7.3 11.8 12.2 7 18 7.6 17.1 4.4 13.7 2 9.4 2ZM5.3 7a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm6 0a1.15 1.15 0 1 0 2.3 0 1.15 1.15 0 1 0-2.3 0Zm5.2 1.8c-4 0-7 2.7-7 6s3 6 7 6q1.3 0 2.6-.4l2.7 1.4-.7-2.4c1.6-1 2.5-2.7 2.5-4.6 0-3.3-3.1-6-7.1-6Zm-3.3 4a1 1 0 1 0 2 0 1 1 0 1 0-2 0Zm4.7 0a1 1 0 1 0 2 0 1 1 0 1 0-2 0Z"/></svg><span>关注公众号</span></button></div><a class="after" href="cost.html">继续阅读<strong>花 100 块钱买来 200 个玩家，亏了吗？</strong></a></article></main><footer><div class="wrap"><a class="logo" href="index.html"><img src="assets/ox.svg" alt="" width="44" height="44">程序员牛哥</a><span>© 2026 程序员牛哥</span><a href="archive.html">文章归档</a><a href="about.html">关于我</a></div></footer><dialog id="wechat"><div class="dialogTop"><h2>关注公众号</h2><button class="square" data-close aria-label="关闭"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><img class="avatar" src="assets/ox.svg" alt=""><strong>程序员牛哥</strong><p>打开微信，搜索「程序员牛哥」，<br>在公众号里找到我。</p><button class="btn orange" id="copy">复制公众号名称</button><p aria-live="polite" id="feedback"></p></dialog>
+<dialog id="search"><div class="dialogTop"><h2>搜索文章</h2><button class="square" data-close aria-label="关闭"><svg aria-hidden="true" class="ico close" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><label class="searchBar"><svg aria-hidden="true" class="ico search" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.95" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" autocomplete="off" placeholder="搜索标题、分类或正文" aria-label="搜索标题、分类或正文"></label><div id="hits" aria-live="polite"></div></dialog></body></html>
