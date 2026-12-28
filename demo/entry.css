@@ -1,0 +1,25 @@
+.trialWrap{margin-top:28px}
+.trialPromo{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(24px,4vw,52px);border-radius:15px;background:#0a1b1d;box-shadow:0 5px 14px #0e232411;color:#ffedc4!important;text-decoration:none!important}
+.trialPromo:before,.trialPromo:after{content:"";position:absolute;inset:0;z-index:-1}
+.trialPromo:before{background:url(chapter_preview_0.jpg) 57% 53%/cover;transition:transform .5s}
+.trialPromo:after{background:linear-gradient(90deg,#071916f2 1%,#091b18bf 24%,transparent 63%,#04181880)}
+.trialPromo:hover:before{transform:scale(1.04)}
+.trialPromo small,.trialPromo strong{display:block;color:inherit;line-height:1.5}
+.trialPromo small{font-size:14px;font-weight:500;letter-spacing:.06em}
+.trialPromo strong{font:900 clamp(28px,3.1vw,40px)/1.27 STKaiti,KaiTi,serif;letter-spacing:.08em;margin-top:4px;text-shadow:0 3px 0 #773619}
+.trialPromo b{display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 21px;border-radius:9px;background:#ffda89;color:#3c240c;box-shadow:0 2px 5px #0004;font-size:16px;white-space:nowrap}
+.trialPromo b:before{content:"";border:6px solid transparent;border-right:0;border-left:10px solid currentColor}
+.trialPromo i{position:absolute;bottom:0;left:48%;height:95%;aspect-ratio:1;background:url(daoist_v3.png) left top/500% 400%;filter:drop-shadow(0 4px 8px #0009);z-index:-1}
+.reader .trialPromo{margin:32px auto;padding:18px 24px}
+.reader .trialPromo strong{font-size:32px}
+@media(max-width:650px){
+.trialWrap{margin-top:18px}
+.trialPromo,.reader .trialPromo{border-radius:11px;min-height:104px;padding:15px}
+.trialPromo small{font-size:11px;letter-spacing:0}
+.trialPromo strong,.reader .trialPromo strong{font-size:clamp(21px,6.3vw,29px);letter-spacing:.03em}
+.trialPromo b{font-size:13px;padding:9px 11px;gap:5px}
+.trialPromo i{left:44%;height:70%}
+.trialPromo b:before{border-width:5px 0 5px 7px}
+.trialPromo:after{background:linear-gradient(90deg,#071916ee,#091b188c 38%,transparent 74%)}
+}
+@media(max-width:370px){.trialPromo i{display:none}.trialPromo,.reader .trialPromo{padding:11px}.trialPromo b{font-size:12px;padding:8px}.trialPromo small{font-size:10px}}
