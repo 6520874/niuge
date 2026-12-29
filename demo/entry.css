@@ -63,11 +63,9 @@
 }
 .trialActions {
   grid-area: actions;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 12px 22px;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
 }
 .trialActions .btn {
   max-width: 100%;
@@ -161,10 +159,6 @@
 @media (max-width: 600px) {
   .trialTrailer video {
     width: min(100%, 44vw, 184px);
-  }
-  .trialActions {
-    flex-direction: column;
-    gap: 8px;
   }
   .officialAccess {
     grid-template-columns: minmax(0, 1fr);
