@@ -35,7 +35,7 @@
 </tr>
 </tbody></table>
 <p>A second is 1,000 milliseconds. At 60 FPS, a picture that stays on screen for 100 milliseconds takes up the time you’d normally use for six pictures.</p>
-<p><img loading="lazy" src="assets/inline/frames.png" alt="Six evenly spaced frames versus one stalled frame over 100 milliseconds"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/frames.png" alt="Six evenly spaced frames versus one stalled frame over 100 milliseconds"></p>
 <p><em>Example over ten seconds. 594 frames take 1/60 of a second each. One takes 100 ms. That’s 595 frames, or 59.5 FPS on average.</em></p>
 <p>I’d barely notice a tenth of a second while opening a chest in the lobby. When I swipe left to dodge and my character stays put, that same delay can kill me.</p>
 <p>The most useful thing a player can add to “it stutters” is “in wave three, the first ultimate stutters but the second is fine.” I’d look at what the game prepares the first time that skill fires.</p>
@@ -43,7 +43,7 @@
 <p>Some games stall before you see a single enemy. A beautiful cover appears, the bar fills, the Start button shows up. You tap it three times. Nothing.</p>
 <p>The developer and the player seem to be holding different stopwatches. One stops at the first picture. The other is still waiting for a response.</p>
 <p>From the moment the player opens the mini game I’d record two times. When did the first picture appear? When could a tap actually do something? If movement takes another wait after the lobby, I’d time the transition into battle separately too.</p>
-<p><img loading="lazy" src="assets/inline/startup-distribution.png" alt="WeChat startup time trend and distribution"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/startup-distribution.webp" alt="WeChat startup time trend and distribution"></p>
 <p><em>Historical example from WeChat’s <a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start.html">startup timing guide</a>. It measures up to first display. The additional wait for input needs a separate measurement.</em></p>
 <p>The last little bar on the right says “10+s.” In this sample 5.2% of launches took over ten seconds. Roughly one in twenty.</p>
 <p>Notice the filter for whether the code package was downloaded. It contains files needed to run the game. After an afternoon testing on one device you’ve cached plenty of things that a new player still has to fetch.</p>
@@ -67,7 +67,7 @@
 <h2 id="part-5">05. GPU. One patch of light, how many passes?</h2>
 <p>A translucent glow behind one number looks lovely. Pack the enemies together and a hundred glows overlap. All you see in the middle is a white patch.</p>
 <p>Zoom in on one tiny point of the screen, a pixel.</p>
-<p><img loading="lazy" src="assets/inline/overdraw.png" alt="Three overlapping translucent circles cover the marked points one, two and three times"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/overdraw.png" alt="Three overlapping translucent circles cover the marked points one, two and three times"></p>
 <p><em>Counting just these glows, the red point on the left is covered once and the center point three times.</em></p>
 <p>Because the glow is translucent, some of the color underneath has to show through. The GPU blends the second layer with what’s there. The third layer blends again. Drawing over the same position repeatedly is called overdraw.</p>
 <p>Even if the CPU submits all three glows together, the GPU may still shade that center pixel three times.</p>
@@ -140,21 +140,21 @@
 <p>These four screenshots come from WeChat’s developer documentation. Interfaces change. The figures are examples, and our wave-three battle is hypothetical.</p>
 <h3>Before release, test on your own phone</h3>
 <p>On Android open a development or trial build, tap the menu in the upper right and find the performance panel under debugging. Players generally won’t see it in the release build.</p>
-<p><img loading="lazy" src="assets/inline/android-panel.png" alt="On-device FPS on the start screen"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/android-panel.png" alt="On-device FPS on the start screen"></p>
 <p><em>Source: WeChat’s <a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">device monitoring guide</a>.</em></p>
 <p>The panel says 60 FPS. Look at the bottom. The game hasn’t started. Play through to wave three with the panel on. Compare the frame rate before enemies close in and after the attack. A very brief freeze might never show up on the counter. Check the recorded frames.</p>
 <h3>After release, find out which phones struggle</h3>
-<p><img loading="lazy" src="assets/inline/performance-report.png" alt="WeChat performance report filtered by platform and device tier"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/performance-report.webp" alt="WeChat performance report filtered by platform and device tier"></p>
 <p><em>Source: WeChat’s <a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-audit/perf-system-overview.html">performance dashboard guide</a>.</em></p>
 <p>Check the filters first. This view shows startup on high-end iOS devices. For combat stutter on inexpensive Android devices, switch to runtime performance, Android and the appropriate tier. Your new phone can’t speak for everyone.</p>
 <p>The dash in the last row, time to interactive, means there’s no displayed value. It doesn’t mean zero seconds. To report the earliest usable moment, see <a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start-reportScene.html">startup scene reporting</a> and report scene 7 with <code>wx.reportScene</code>.</p>
 <h3>To isolate a fight, have the game mark the scene</h3>
 <p>In the WeChat dashboard open Statistics → Basic data → Game log analysis → Runtime performance.</p>
-<p><img loading="lazy" src="assets/inline/runtime-fps.png" alt="Hourly average FPS in WeChat runtime analysis"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/runtime-fps.webp" alt="Hourly average FPS in WeChat runtime analysis"></p>
 <p><em>Source: WeChat’s <a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-runtime-reportPerformanceScene.html">runtime scene reporting guide</a>.</em></p>
 <p>The chart on the right shows hourly average FPS. To compare the lobby and wave three, register the scenes and mark entry into each with <code>wx.getScenePerformanceManager</code>. For the tenth of a second when the skill fires, go back to the phone’s frame trace.</p>
 <h3>Where did the CPU time go? Read these two columns</h3>
-<p><img loading="lazy" src="assets/inline/cpu-profile.png" alt="Self Time and Total Time in the CPU profiler"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/cpu-profile.webp" alt="Self Time and Total Time in the CPU profiler"></p>
 <p><em>Source: WeChat’s <a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">device monitoring guide</a>. This example uses JavaScript. In Unity, use the Unity Profiler for logic and Frame Debugger for batches.</em></p>
 <p>Suppose targeting takes 5 ms, including 4 ms in a pathfinding function. Total Time for targeting is 5 ms and Self Time is 1 ms. Those 4 ms are already in the 5. Add the two rows together and you’ll wrongly charge it 9 ms.</p>
 <h2 id="part-10">I’d hate to lose those hundred enemies</h2>

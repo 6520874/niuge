@@ -35,7 +35,7 @@
 </tr>
 </tbody></table>
 <p>一秒有 1,000 毫秒。按每秒 60 幀算，一幅畫面要是在螢幕上停了 100 毫秒，也就是十分之一秒，平時這點時間都夠放六幅畫面了。</p>
-<p><img loading="lazy" src="assets/inline/frames.png" alt="在相同的 100 毫秒內，穩定時能顯示六幅畫面，卡住時只顯示了一幅"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/frames.png" alt="在相同的 100 毫秒內，穩定時能顯示六幅畫面，卡住時只顯示了一幅"></p>
 <p><em>計算示例。假設 10 秒裡有 594 幀各用 1/60 秒，另有一幀用了 100 毫秒。總共 595 幀，平均每秒 59.5 幀。</em></p>
 <p>同樣是等十分之一秒，在大廳裡開寶箱，我多半注意不到。可要是剛好趕上我往左躲，手指已經劃出去了，螢幕上的人還站在原地，這一下就很要命。</p>
 <p>所以玩家說卡，我最想聽到的補充是，“第三波怪圍上來，第一次放大招的時候卡，第二次放就好了。”有了這句話，我會先去查第一次放技能時，遊戲臨時準備了什麼。</p>
@@ -44,7 +44,7 @@
 <p>點開小遊戲，很快出來一張漂亮的封面。進度條走完，“開始遊戲”也出現了。你連點三下，沒反應。</p>
 <p>這時候，做遊戲的人和玩遊戲的人，手裡像是各拿了一塊秒錶。一個看到畫面就按了停，另一個還在等按鈕有反應。</p>
 <p>我會從點開小遊戲那一刻開始，記下兩個時間。第一幅畫面什麼時候出來？最早什麼時候點一下，遊戲真能響應？如果進了大廳還要再等一陣子才能走動，進戰鬥這段也單獨記下來。</p>
-<p><img loading="lazy" src="assets/inline/startup-distribution.png" alt="微信小遊戲資料助手中的啟動耗時趨勢和耗時分佈"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/startup-distribution.webp" alt="微信小遊戲資料助手中的啟動耗時趨勢和耗時分佈"></p>
 <p><em>微信開放文件<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start.html">《啟動時序與關鍵指標》</a>中的歷史示例。這裡統計到首屏顯示，後面按鈕還要等多久，得另外測。</em></p>
 <p>看右圖最後那根小柱子，標著「10+s」。這組樣本里，有 5.2% 的啟動耗時落在十秒以上這一欄。換算一下，大約每二十次就有一次。</p>
 <p>留意圖裡還有個選項叫「是否下載程式碼包」。程式碼包裡裝著執行遊戲需要的程式等檔案。你在同一臺手機上測了一下午，好多東西已經存下來了。新玩家第一次進來，還得現下。</p>
@@ -68,7 +68,7 @@
 <h2 id="part-5">05 GPU，眼前明明只有一片光，手機到底畫了幾遍？</h2>
 <p>給每個數字墊一團半透明的光，單獨看挺漂亮。怪物擠在一起，一百團光疊在螢幕中間，最後你只看見白花花的一片。</p>
 <p>把這片光放大，看螢幕上的一個小點。這個小點叫畫素。</p>
-<p><img loading="lazy" src="assets/inline/overdraw.png" alt="三片半透明圓形相疊，三個紅點分別被覆蓋一次、兩次和三次"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/overdraw.png" alt="三片半透明圓形相疊，三個紅點分別被覆蓋一次、兩次和三次"></p>
 <p><em>示意圖。只算這三層半透明的光，左邊的紅點被蓋了一次，正中間的紅點被蓋了三次。</em></p>
 <p>光是半透明的，底下的顏色還得透出來一點。畫第二層時，GPU 要把新顏色跟原來的顏色混在一起。第三層蓋上來，再混一次。同一個位置反覆畫，叫過度繪製，英文是 Overdraw。</p>
 <p>現在就能分清兩件事了。哪怕 CPU 一次就把三團光都交代完了，GPU 還是可能在中間那個點上畫三遍。</p>
@@ -141,21 +141,21 @@
 <p>下面四張截圖都出自微信開放文件。介面會隨版本變化，數字僅供示例，前面講的第三波戰鬥是個假設。</p>
 <h3>遊戲還沒上線，先在自己的手機上看</h3>
 <p>用安卓手機開啟小遊戲開發版或體驗版，點右上角的「…」，在除錯選項裡找效能監控面板。普通玩家開啟的正式版裡一般看不到這個入口。</p>
-<p><img loading="lazy" src="assets/inline/android-panel.png" alt="安卓微信小遊戲真機效能面板，顯示開始介面當時的幀率"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/android-panel.png" alt="安卓微信小遊戲真機效能面板，顯示開始介面當時的幀率"></p>
 <p><em>圖源為微信開放文件<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">《真機效能監控工具》</a>。</em></p>
 <p>右邊寫著 60 FPS。再看看畫面下方，遊戲還沒開始呢。開著面板打到第三波，看怪物圍上來之前和放大招之後，幀率有沒有明顯變化。特別短的一次停頓，面板上的數字可能來不及反映，要回頭查逐幀記錄。</p>
 <h3>已經上線，看看哪些手機上的玩家更吃力</h3>
-<p><img loading="lazy" src="assets/inline/performance-report.png" alt="微信小遊戲效能報告，可切換平臺和機型檔位"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/performance-report.webp" alt="微信小遊戲效能報告，可切換平臺和機型檔位"></p>
 <p><em>圖源為微信開放文件<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-audit/perf-system-overview.html">《大盤效能監控》</a>。</em></p>
 <p>先看選中了誰。這張圖選的是 iOS、高檔機，正在看啟動效能。要查安卓低端機打起來卡，就切到「執行效能」，再選 Android 和對應的機型檔位。別拿自己手裡那部新手機替所有玩家下結論。</p>
 <p>這張表最後一行「遊戲可互動耗時」是個橫槓。它表示這裡沒顯示數值，不能讀成零秒。想記錄玩家最早能操作的時間，可以讓負責接入的開發者參考<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start-reportScene.html">啟動場景上報</a>，用 <code>wx.reportScene</code> 上報場景 7。</p>
 <h3>想知道哪一場戰鬥卡，先讓遊戲把場次記下來</h3>
 <p>在微信公眾平臺開啟「統計 → 基礎資料 → 遊戲日誌分析 → 遊戲執行時效能」。</p>
-<p><img loading="lazy" src="assets/inline/runtime-fps.png" alt="微信小遊戲執行時效能分析，右側按小時展示平均幀率"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/runtime-fps.webp" alt="微信小遊戲執行時效能分析，右側按小時展示平均幀率"></p>
 <p><em>圖源為微信開放文件<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-runtime-reportPerformanceScene.html">《小遊戲執行效能場景上報》</a>。</em></p>
 <p>右圖選的是「每小時」和「Fps均值」。它能幫你發現哪個時段表現有變化。要是想把大廳和第三波戰鬥分開比較，還得事先在後臺登記場景，讓遊戲進入對應場景時做個標記。開發者可以按上面的官方文件接入 <code>wx.getScenePerformanceManager</code>。要查放大招的那十分之一秒，還是得看手機上錄下的那幾幀。</p>
 <h3>要查 CPU 的時間花在哪兒，看看這兩列</h3>
-<p><img loading="lazy" src="assets/inline/cpu-profile.png" alt="開發者工具裡的 CPU 耗時明細，列出 Self Time 和 Total Time"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/cpu-profile.webp" alt="開發者工具裡的 CPU 耗時明細，列出 Self Time 和 Total Time"></p>
 <p><em>圖源為微信開放文件<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">《真機效能監控工具》</a>。這是 JavaScript 程式碼的分析示例。用 Unity 開發的朋友可以用 Unity Profiler 查遊戲邏輯，用 Frame Debugger 看繪製任務分成了幾批。</em></p>
 <p>這張圖看著有點勸退。先看左邊兩列就夠了。假設“挑對手”總共花了 5 毫秒，其中呼叫了“找路線”這一步，花了 4 毫秒。那“挑對手”這一行，連幫忙的時間一起算，Total Time 是 5 毫秒。只算自己乾的活兒，Self Time 是 1 毫秒。</p>
 <p>那 4 毫秒已經算在 5 毫秒裡面了。你要是把兩行加起來，算成 9 毫秒，就冤枉它了。</p>

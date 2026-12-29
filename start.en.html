@@ -12,17 +12,17 @@
 </blockquote>
 <p>I laughed. But a player opening your mini game has never heard of you. Why would they spend ten seconds staring at a loading screen?</p>
 <p><strong>You think they’re patiently waiting for the game to load. They’re deciding whether to give up on it.</strong></p>
-<p><img loading="lazy" src="assets/inline/01-%E5%90%AF%E5%8A%A8%E6%80%BB%E8%80%97%E6%97%B6%E5%88%86%E5%B8%83.png" alt="Distribution of time to first display"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/01-%E5%90%AF%E5%8A%A8%E6%80%BB%E8%80%97%E6%97%B6%E5%88%86%E5%B8%83.png" alt="Distribution of time to first display"></p>
 <p><em>Time from launch to the first visible screen. Source: WeChat developer documentation on startup timing and key metrics.</em></p>
 <h2 id="part-1">The customer only ordered a bowl of noodles</h2>
 <p>Imagine you run a restaurant. Someone comes in and orders one bowl of noodles. You insist on waiting until all the shopping is done, every cook has arrived and every table and chair is clean before you light the stove. By then your customer is long gone.</p>
-<p><img loading="lazy" src="assets/inline/02-%E5%AE%A2%E4%BA%BA%E7%82%B9%E4%B8%80%E7%A2%97%E9%9D%A2.jpg" alt="A diner waiting for a single bowl of noodles"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/02-%E5%AE%A2%E4%BA%BA%E7%82%B9%E4%B8%80%E7%A2%97%E9%9D%A2.jpg" alt="A diner waiting for a single bowl of noodles"></p>
 <p>A lot of beginners do the same thing. Before level one starts, they load maps, enemies, music, weapons and effects for dozens of later levels.</p>
 <p>Try <strong>loading on demand</strong>. If the first level needs a sword, three enemies and one map, serve those first. Bring in the rest during quiet moments once the player is playing.</p>
 <h3>Why does it get stuck at 99%?</h3>
 <p>Downloading is only one part of loading.</p>
 <p>Imagine buying furniture online. The courier leaves the boxes at your door. Can you sit down yet? You still have to unpack everything, read the instructions, tighten the screws and put it in place.</p>
-<p><img loading="lazy" src="assets/inline/03-%E7%BD%91%E8%B4%AD%E5%AE%B6%E5%85%B7%E7%BB%84%E8%A3%85.jpg" alt="Furniture delivered in boxes and then assembled"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/03-%E7%BD%91%E8%B4%AD%E5%AE%B6%E5%85%B7%E7%BB%84%E8%A3%85.jpg" alt="Furniture delivered in boxes and then assembled"></p>
 <p>Once a game has downloaded an asset, it still has to decompress and deserialize data, decode images, upload textures and create game objects. Deserialization turns stored data back into objects the game can use.</p>
 <p>That’s how the bar can race to 99% and sit there. The boxes have arrived. The game is busy putting the furniture together.</p>
 <h2 id="part-2">Bring less, bring it later, spread out the work</h2>
@@ -34,7 +34,7 @@
 <p>Once the download finishes, how long do decompression and deserialization take? What can run asynchronously in the background? What must run on the main thread? Do all those objects need to appear in a single frame?</p>
 <p>Check the cache too. If a player downloaded something yesterday, why fetch it again today? Measure a cold start separately from a warm return after answering a WeChat message.</p>
 <p>And if your flagship phone on office Wi-Fi gets into the game in two seconds, how well does that represent the people who actually play it?</p>
-<p><img loading="lazy" src="assets/inline/04-%E5%AE%89%E5%8D%93%E7%9C%9F%E6%9C%BA%E6%80%A7%E8%83%BD%E9%9D%A2%E6%9D%BF.png" alt="WeChat Mini Game performance panel on an Android phone"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/04-%E5%AE%89%E5%8D%93%E7%9C%9F%E6%9C%BA%E6%80%A7%E8%83%BD%E9%9D%A2%E6%9D%BF.png" alt="WeChat Mini Game performance panel on an Android phone"></p>
 <p><em>Android performance panel from WeChat’s documentation on device monitoring.</em></p>
 <p>Some causes are harder to spot. Compiling a shader for the first time can cause a hitch. Did you warm it up? When a crowd spawns, can you reuse enemy objects from a pool instead of destroying and recreating them?</p>
 <p>Can async loading still stutter? Absolutely. If everything finishes reading and comes back to the main thread at once to initialize, you’re back where you started.</p>
@@ -42,13 +42,13 @@
 <h2 id="part-3">Where did the time go?</h2>
 <p>I’m not trying to intimidate anyone. In practice the rule is simple. <strong>Measure first, then change the code.</strong></p>
 <p>Was it the network, asset parsing, shader compilation or a pile of initialization on the main thread? Attach a profiler. See which stage took those hundreds of milliseconds.</p>
-<p><img loading="lazy" src="assets/inline/05-CPU%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E5%99%A8.png" alt="CPU profiler showing time per function"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/05-CPU%E6%80%A7%E8%83%BD%E5%88%86%E6%9E%90%E5%99%A8.png" alt="CPU profiler showing time per function"></p>
 <p><em>Self Time counts work inside the function itself. Total Time includes functions it calls. Source: WeChat’s device monitoring guide.</em></p>
 <p>Asking AI to optimize a game without knowing where it’s slow is like leaving a clinic with a bag of medicine before the doctor has examined you.</p>
 <p>Look at the numbers, make a trade-off, then measure again.</p>
 <p>If you remember one thing, make it this. <strong>The clock that matters stops when the player can play.</strong></p>
 <p>It’s easy for me to declare victory when loading finishes. The player might still be waiting for the game to respond.</p>
-<p><img loading="lazy" src="assets/inline/06-%E5%A4%A7%E7%9B%98%E6%80%A7%E8%83%BD%E7%9B%91%E6%8E%A7%E6%8C%87%E6%A0%87.png" alt="Example performance dashboard"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/06-%E5%A4%A7%E7%9B%98%E6%80%A7%E8%83%BD%E7%9B%91%E6%8E%A7%E6%8C%87%E6%A0%87.png" alt="Example performance dashboard"></p>
 <p><em>The final rows show when initialization finishes and when the game becomes interactive. Source: WeChat’s performance dashboard documentation.</em></p>
 <hr>
 <p>These are a few things I’ve learned on the job. There’s plenty more. Try asking AI how on-demand loading, deserialization, split packages, shader warmup, object pools and profiling apply to your own project. You might get a more detailed answer than I could give here.</p>

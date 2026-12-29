@@ -35,7 +35,7 @@
 </tr>
 </tbody></table>
 <p>1秒は1,000ミリ秒。60 FPS で一枚の絵が100ミリ秒、つまり0.1秒止まると、普段なら6枚を表示できる時間を使います。</p>
-<p><img loading="lazy" src="assets/inline/frames.png" alt="同じ100ミリ秒に、安定時は6枚、停止時は1枚しか表示されない例"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/frames.png" alt="同じ100ミリ秒に、安定時は6枚、停止時は1枚しか表示されない例"></p>
 <p><em>計算例。10秒で594フレームが各1/60秒、残り1フレームが100ミリ秒なら、合計595フレーム、平均59.5 FPS です。</em></p>
 <p>ロビーで宝箱を開けるときなら、0.1秒くらい気づかないかもしれません。でも左に避けようと指を滑らせても、キャラクターがまだ元の場所にいたら致命的です。</p>
 <p>「カクつく」に続けて聞けるとうれしいのは「第3波で最初に必殺技を使ったときだけ。2回目は大丈夫」。それなら初回に何を準備しているかから調べます。</p>
@@ -43,7 +43,7 @@
 <p>最初の敵に会う前に止まることもあります。きれいな表紙がすぐ出て、バーがいっぱいになり、スタートボタンが現れる。3回押しても無反応です。</p>
 <p>作り手と遊び手が別々のストップウォッチを持っているようなものです。一方は絵が出たときに止め、もう一方はまだボタンの反応を待っています。</p>
 <p>僕ならゲームを開いてから二つの時刻を記録します。最初の絵が出たときと、タップにゲームが応えられたとき。ロビーに入ってから動けるまでにも間があるなら、戦闘への移行も別に測ります。</p>
-<p><img loading="lazy" src="assets/inline/startup-distribution.png" alt="WeChat の起動時間の推移と分布"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/startup-distribution.webp" alt="WeChat の起動時間の推移と分布"></p>
 <p><em>WeChat 開発ドキュメントの<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start.html">起動時系列と主要指標</a>にある過去の例です。対象は最初の表示まで。操作できるまでの時間は別に測ります。</em></p>
 <p>右端の小さな棒に「10+s」とあります。この標本では5.2％、約20回に1回の起動に10秒以上かかっています。</p>
 <p>コードパッケージをダウンロードしたかどうかの選択欄にも注目してください。ゲームを動かすファイルが入っています。同じ端末で午後いっぱい試していると、多くが保存済みです。初めて来た人はこれから取得します。</p>
@@ -67,7 +67,7 @@
 <h2 id="part-5">05 GPU。一面の光を何回描いた？</h2>
 <p>数字の後ろに半透明の光を置くと、単体ではきれいです。敵が密集し、中央に100個重なると、見えるのは白い塊です。</p>
 <p>その中の小さな一点、ピクセルを拡大してみましょう。</p>
-<p><img loading="lazy" src="assets/inline/overdraw.png" alt="半透明の円が重なり、三つの赤い点がそれぞれ1回、2回、3回覆われる"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/overdraw.png" alt="半透明の円が重なり、三つの赤い点がそれぞれ1回、2回、3回覆われる"></p>
 <p><em>この光だけ数えると、左の赤い点は1回、中央は3回覆われます。</em></p>
 <p>半透明なので下の色も少し見えます。2層目で GPU は新しい色と元の色を混ぜ、3層目でもう一度混ぜる。同じ場所に繰り返し描くのがオーバードローです。</p>
 <p>CPU が3個の光を一度に指示しても、GPU は中央の点に3回描くかもしれません。</p>
@@ -140,21 +140,21 @@
 <p>以下の4枚は WeChat 開発ドキュメントの画像です。画面はバージョンで変わります。数値は例で、第3波の戦闘も仮定です。</p>
 <h3>公開前は手元の端末で</h3>
 <p>Android で開発版か体験版を開き、右上の「…」のデバッグ項目から性能モニターを探します。通常の製品版では見えない入口です。</p>
-<p><img loading="lazy" src="assets/inline/android-panel.png" alt="開始画面の FPS を表示する Android 実機モニター"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/android-panel.png" alt="開始画面の FPS を表示する Android 実機モニター"></p>
 <p><em>出典は WeChat の<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">実機性能モニター</a>。</em></p>
 <p>右に60 FPS とありますが、下を見るとまだ始まっていません。パネルを開いたまま第3波まで進め、敵に囲まれる前と必殺技の後を比較します。短い停止は表示に反映されないので、フレームごとの記録を見ます。</p>
 <h3>公開後はどの端末が苦戦しているかを見る</h3>
-<p><img loading="lazy" src="assets/inline/performance-report.png" alt="プラットフォームと端末クラスを選べる性能レポート"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/performance-report.webp" alt="プラットフォームと端末クラスを選べる性能レポート"></p>
 <p><em>出典は WeChat の<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-audit/perf-system-overview.html">全体性能モニター</a>。</em></p>
 <p>まず選択条件を確認します。画像は iOS の高性能機の起動性能です。低価格の Android で戦闘中の問題を見るなら、実行性能に切り替え、Android と該当クラスを選びます。自分の新しいスマホだけでは判断できません。</p>
 <p>最終行の操作可能時間の横線は値が表示されていないという意味で、0秒ではありません。<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-start-reportScene.html">起動シーンの報告</a>を参照し、<code>wx.reportScene</code> でシーン7を報告できます。</p>
 <h3>どの戦闘で止まったかを記録する</h3>
 <p>WeChat の管理画面で、統計 → 基本データ → ゲームログ分析 → ゲーム実行時の性能を開きます。</p>
-<p><img loading="lazy" src="assets/inline/runtime-fps.png" alt="実行時性能分析の時間別平均 FPS"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/runtime-fps.webp" alt="実行時性能分析の時間別平均 FPS"></p>
 <p><em>出典は WeChat の<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-runtime-reportPerformanceScene.html">実行時のシーン報告</a>。</em></p>
 <p>右は1時間ごとの平均 FPS です。時間帯の違いは見えますが、ロビーと第3波を比べるには、事前にシーンを登録し、入ったときに <code>wx.getScenePerformanceManager</code> を利用して記録します。必殺技の0.1秒は実機のフレーム記録で確認します。</p>
 <h3>CPU の時間はこの2列を見る</h3>
-<p><img loading="lazy" src="assets/inline/cpu-profile.png" alt="CPU プロファイラーの Self Time と Total Time"></p>
+<p><img loading="lazy" decoding="async" src="assets/inline/cpu-profile.webp" alt="CPU プロファイラーの Self Time と Total Time"></p>
 <p><em>出典は WeChat の<a href="https://developers.weixin.qq.com/minigame/dev/guide/performance/perf-action-device-monitor.html">実機性能モニター</a>。JavaScript の例です。Unity ならロジックは Unity Profiler、描画バッチは Frame Debugger で確認できます。</em></p>
 <p>相手選びに5ミリ秒、その中で呼んだ経路探索に4ミリ秒かかったとします。相手選びの Total Time は5ミリ秒、関数自身の Self Time は1ミリ秒です。4ミリ秒はすでに5ミリ秒に含まれています。足して9ミリ秒にしたら二重計上です。</p>
 <h2 id="part-10">あの100体は残したい</h2>
