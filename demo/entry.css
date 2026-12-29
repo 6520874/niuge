@@ -1,4 +1,3 @@
-.trialWrap{margin-top:28px}
 .trialPromo{position:relative;isolation:isolate;overflow:hidden;display:flex;justify-content:space-between;align-items:center;padding:20px clamp(24px,4vw,52px);border-radius:15px;background:#0a1b1d;box-shadow:0 5px 14px #0e232411;color:#ffedc4!important;text-decoration:none!important}
 .trialPromo:before,.trialPromo:after{content:"";position:absolute;inset:0;z-index:-1}
 .trialPromo:before{background:url(entry-chapter.webp) 57% 53%/cover;transition:transform .5s}
@@ -13,7 +12,6 @@
 .reader .trialPromo{margin:32px auto;padding:18px 24px}
 .reader .trialPromo strong{font-size:32px}
 @media(max-width:650px){
-.trialWrap{margin-top:18px}
 .trialPromo,.reader .trialPromo{border-radius:11px;min-height:104px;padding:15px}
 .trialPromo small{font-size:11px;letter-spacing:0}
 .trialPromo strong,.reader .trialPromo strong{font-size:clamp(21px,6.3vw,29px);letter-spacing:.03em}
@@ -26,19 +24,29 @@
 
 .trialTrailer {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 196px);
-  align-items: center;
-  gap: clamp(20px, 5vw, 56px);
-  margin-top: 14px;
+  grid-template-columns: minmax(0, 196px) minmax(0, 1fr);
+  grid-template-areas: "video copy" "video actions";
+  grid-template-rows: 1fr 1fr;
+  align-items: start;
+  gap: 18px clamp(22px, 5vw, 56px);
+  margin-block: clamp(16px, 4vw, 36px);
   padding: clamp(16px, 3.5vw, 36px);
   border: 1px solid var(--line);
   border-radius: 15px;
   background: var(--paper);
 }
+.trialTrailerCopy {
+  grid-area: copy;
+  align-self: end;
+}
 .trialTrailer h2 {
   margin-top: 4px;
-  font-size: clamp(23px, 4vw, 36px);
+  font-size: clamp(25px, 5vw, 45px);
   line-height: 1.3;
+}
+.trialTrailerHook {
+  margin-top: 9px;
+  color: var(--muted);
 }
 .trialTrailerLabel {
   color: var(--accent-text);
@@ -46,6 +54,7 @@
   font-weight: 700;
 }
 .trialTrailer video {
+  grid-area: video;
   display: block;
   width: 100%;
   height: auto;
@@ -53,32 +62,126 @@
   border-radius: 10px;
   background: #081719;
 }
-.trialWechat {
-  margin-top: 20px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
+.trialActions {
+  grid-area: actions;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
 }
-.trialWechat h3 {
-  font-size: 16px;
+.trialActions .btn {
+  max-width: 100%;
+  min-height: 48px;
+  white-space: normal;
+  text-align: center;
 }
-.trialWechat p {
-  margin-top: 4px;
+.trialDemoLink {
+  color: var(--muted);
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .24em;
+}
+.trialDemoLink:hover {
+  color: var(--accent-text);
+}
+.trialQr {
+  display: none;
+  grid-area: qr;
+  align-self: center;
+  margin: 0;
+  text-align: center;
   color: var(--muted);
   font-size: 14px;
 }
+.trialQr img,
+.officialAccess > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 8px solid white;
+  border-radius: 10px;
+}
+.trialQr figcaption {
+  margin-top: 5px;
+}
+.officialAccess {
+  display: grid;
+  grid-template-columns: minmax(0, 222px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(14px, 4vw, 30px);
+  margin-block: 20px;
+}
+.officialInstructions > p {
+  color: var(--muted);
+}
+.officialSearch {
+  margin-top: 14px;
+}
+.officialInstructions > a {
+  display: inline-block;
+  margin-top: 8px;
+}
+.officialName {
+  display: grid;
+  grid-template-columns: minmax(0, 230px) auto;
+  gap: 8px 12px;
+  align-items: center;
+  justify-content: start;
+  margin-top: 22px;
+}
+.officialName label {
+  grid-column: 1 / -1;
+  font-weight: 650;
+}
+.officialName input {
+  min-width: 0;
+  height: 46px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding-inline: 12px;
+  background: var(--paper);
+  font-weight: 650;
+}
+.officialStatus {
+  min-height: 1.6em;
+  margin-block: 6px;
+}
+@media (min-width: 850px) {
+  .trialTrailer {
+    grid-template-columns: minmax(0, 196px) minmax(0, 1fr) minmax(0, 166px);
+    grid-template-areas: "video copy qr" "video actions qr";
+  }
+  .trialQr {
+    display: block;
+  }
+}
 @media (max-width: 600px) {
   .trialTrailer {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
-    gap: 12px;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-template-areas: "video copy" "actions actions";
+    gap: 14px 12px;
   }
-  .trialTrailer h2 {
-    font-size: clamp(18px, 5vw, 23px);
+  .trialTrailerCopy {
+    align-self: center;
   }
-  .trialWechat {
-    margin-top: 12px;
-    padding-top: 10px;
+  .trialActions {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
   }
-  .trialWechat h3, .trialWechat p {
-    font-size: 13px;
+  .officialAccess {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .officialAccess > img {
+    max-width: 222px;
+  }
+}
+@media (max-width: 380px) {
+  .officialName {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .officialName .btn {
+    justify-self: start;
   }
 }

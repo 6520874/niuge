@@ -5,21 +5,26 @@
 <meta name="description" content="道长不会死 · The Haunted Village · Browser demo · 90s">
 <meta property="og:title" content="道长不会死 · The Haunted Village · Browser demo"><meta property="og:image" content="https://6520874.github.io/niuge/demo/chapter_preview_0.jpg">
 <meta name="theme-color" content="#081719"><link rel="icon" href="assets/ox.svg">
-<link rel="stylesheet" href="demo/play.css"><script defer src="demo/game.js?v=2"></script><script defer src="feedback.js?v=1"></script></head>
+<link rel="stylesheet" href="demo/play.css?v=3"><script defer src="demo/game.js?v=2"></script><script defer src="feedback.js?v=1"></script></head>
 <body><main id="stage">
 <canvas id="field"></canvas>
 <div id="cover">
 <div id="embers"></div>
 <div class="heading"><div class="line" id="chapter">The Haunted Village · Browser demo</div><h1>道长不会死</h1><div id="objective"></div></div>
 <div id="pair"><i></i><b></b></div>
-<div class="bottom"><button class="gold" id="start" disabled>…</button><div id="tips"></div></div></div>
+<div class="bottom">
+  <a class="gold officialLaunch" href="official.en.html">Play the full game in WeChat</a>
+  <button class="demoStart" id="start" disabled>…</button>
+  <div id="tips"></div>
+</div></div>
 <nav><a href="index.en.html" id="home">←</a>
 <button id="audio"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path id="waves" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path id="mute" d="m16 9 6 6m0-6-6 6"/></svg></button>
 <button id="pause" hidden><svg viewBox="0 0 24 24"><path d="M8 6v12M16 6v12" stroke-width="4"/></svg></button></nav>
 <div id="hud" hidden><div id="stats"><div id="hp"><i></i><span></span></div><div id="xp"><i></i></div><small id="score"></small></div>
 <div id="clock"></div><div id="boss" hidden><span></span><i></i></div><div id="notice"></div>
 <div id="help"></div><button id="veil"></button></div>
-<div id="layer" hidden><div class="panel"><div class="line" id="eyebrow"></div><h2 id="label"></h2><div id="body"></div><div id="options"></div>
-<div id="more" hidden><div id="wechat"></div><button id="copy"></button><a id="author" href="about.en.html"></a></div>
+<div id="layer" hidden><div class="panel"><div class="line" id="eyebrow"></div><h2 id="label"></h2><div id="body"></div>
+<div id="more" hidden><a class="gold officialLaunch" href="official.en.html">Play the full game in WeChat</a><div id="wechat"></div><button id="copy"></button><a id="author" href="about.en.html"></a></div>
+<div id="options"></div>
 <a id="leave" href="index.en.html"></a>
 </div></div></main></body></html>
